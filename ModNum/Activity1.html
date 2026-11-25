@@ -353,11 +353,11 @@ kbd {
 
 <div><pre><code class="language-none">mkdir ./case1
 [or mkdir -p ~/ModNum/case1]</code></pre></div></li>
-<li><p>We need to edit the following files: <code>jobcomp</code>, <code>cppdefs.h</code>, <code>param.h</code>, <code>croco.in</code> so copy them into the folder you just created:</p></li>
+<li><p>We need to have the following files: <code>jobcomp</code>, <code>cppdefs.h</code>, <code>param.h</code>, <code>croco.nml</code> so copy the files corresponding to the BASIN test case into the folder you just created:</p></li>
 <li><div><pre><code class="language-none">cp ~/ModNum/croco/OCEAN/jobcomp ~/ModNum/case1/
-cp ~/ModNum/croco/OCEAN/cppdefs.h ~/ModNum/case1/
-cp ~/ModNum/croco/OCEAN/param.h ~/ModNum/case1/
-cp ~/ModNum/croco/TEST_CASES/croco.in.Basin ~/ModNum/case1/croco.in</code></pre></div></li>
+cp ~/ModNum/croco/TEST_CASES/BASIN/cppdefs_BASIN.h cppdefs.h
+cp ~/ModNum/croco/TEST_CASES/BASIN/param_BASIN.h param.h
+cp ~/ModNum/croco/TEST_CASES/BASIN/croco_BASIN.nml ./</code></pre></div></li>
 <li><p>The model needs a fortran compiler and compatible netcdf libraries</p>
 
 <ul>
@@ -397,11 +397,12 @@ NETCDFINC=&quot;-I/usr/local/include&quot;
 <code>
 SOURCE1=~/ModNum/croco/OCEAN
 </code></p></li>
-<li><p>Edit the <code>cppdefs.h</code> and choose the predefined test case \(\color{red}{Basin}\):</p>
+<li><p>Edit the <code>jobcomp</code> to pick the intel compiler:</p>
 
-<div><pre><code class="language-none">#define BASIN
-...
-#undef REGIONAL</code></pre></div></li>
+<div><pre><code class="language-none">#
+# compiler options
+#
+FC=ifort</code></pre></div></li>
 <li><p>Compile the code:</p>
 
 <div><pre><code class="language-none">./jobcomp</code></pre></div></li>
@@ -412,10 +413,10 @@ SOURCE1=~/ModNum/croco/OCEAN
 <ul>
 <li>Run the model:
 <code>
-   ./croco croco.in
-   [or ./croco croco.in &amp;&gt; basin.out &amp;]
+   ./croco croco_BASIN.nml
+   [or ./croco croco_BASIN.nml &amp;&gt; basin.out &amp;]
 </code></li>
-<li><p>[If you run the model in backgrounf mode (i.e. <code>./croco croco.in &amp;&gt; basin.out &amp;</code>), you can stop it with the unix command  <code>kill -9 PID</code>, where PID is the process ID associated with croco, which you can get with the <code>top</code> unix command.]</p>
+<li><p>[If you run the model in background mode (i.e. <code>./croco croco_BASIN.nml &amp;&gt; basin.out &amp;</code>), you can stop it with the unix command  <code>kill -9 PID</code>, where PID is the process ID associated with croco, which you can get with the <code>top</code> unix command.]</p>
 
 <ul>
 <li><p>Look at model variables:
@@ -429,17 +430,17 @@ ncview basin_his.nc
 </ul></li>
 </ul>
 
-<h2 id="toc_4">Modify the namelist (croco.in)</h2>
+<h2 id="toc_4">Modify the namelist (croco_BASIN.nml)</h2>
 
 <p>See <a href="https://croco-ocean.gitlabpages.inria.fr/croco_doc/tutos/tutos.08.run.html">https://croco-ocean.gitlabpages.inria.fr/croco_doc/tutos/tutos.08.run.html</a></p>
 
 <ul>
-<li><p>Modify the namelist (<code>croco.in</code>) to:</p>
+<li><p>Modify the namelist (<code>croco_BASIN.nml</code>) to:</p>
 
 <ul>
 <li>make the model run for 20 years (you can approximate 1 year = 360 days)</li>
-<li>output of history files every 30 days</li>
-<li>outputs of variables averaged over 5 years</li>
+<li>output history (instantaneous) files every 30 days</li>
+<li>output variables averaged over 5 years</li>
 </ul></li>
 <li><p>Note that you also need to modify the <code>cppdefs.h</code> to output averaged files:
 <img src="./Figure/Basin_averages.png" alt="Alt text" title="a title"></p></li>
@@ -451,8 +452,7 @@ ncview basin_his.nc
 
 <ul>
 <li>We need to edit the file <code>cppdefs.h</code></li>
-<li>Find the part of the file where the BASIN case is defined ( <code>#elif defined BASIN</code> )
-and change <code># undef OPENMP</code> into <code># define OPENMP</code></li>
+<li>Change <code># undef OPENMP</code> into <code># define OPENMP</code></li>
 <li>Edit <code>param.h</code> to choose the number of processors (NPP) you want to use
 <img src="./Figure/openmp.png" alt="Alt text" title="a title"></li>
 <li>Recompile the code:
@@ -474,7 +474,7 @@ setenv OMP_NUM_THREADS 8
 </ul></li>
 <li>run the model:
 <code>
-./croco croco.in
+./croco croco_BASIN.nml
 </code></li>
 </ul>
 

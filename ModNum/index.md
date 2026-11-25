@@ -5,6 +5,7 @@
 ##  Presentations
 
 
+<!---
 
 **[Presentation #1 ][p1]**  
 
@@ -36,8 +37,6 @@
 
 
 
-
-
 **[Presentation #6 ][p6]**  
 
   [p6]: 6_Numerical_modeling.pdf
@@ -48,7 +47,7 @@
 
   [p7]: 7_Numerical_modeling.pdf
   
-<!---
+
 
 **[Presentation #8 ][p8]**  
 
@@ -64,7 +63,7 @@
 
   [t1]: Activity1.html
 
-
+<!---
   
 **[Activity #2 ][t2]**  
 
@@ -92,8 +91,8 @@
   [t6]: Activity5.html
 
 
-
-
+--->
+<!---
 ## Project
 
 **[Project][p0]**  
@@ -101,9 +100,11 @@
   [p0]: projets_modnum2526.pdf
 
 
-
+--->
 ##  Material 
 
+
+<!---
 ###  Code
 
 
@@ -132,7 +133,7 @@
   [c36]: xcroco.py
   
   
-  
+--->
 
 
 ###  Doc
