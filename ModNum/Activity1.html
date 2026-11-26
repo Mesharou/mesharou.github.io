@@ -439,7 +439,9 @@ ncview basin_his.nc
 <li><p>Note that you also need to modify the <code>cppdefs.h</code> to output averaged files by adding:
 ```</p>
 
-<h1 id="toc_5">define AVERAGES</h1>
+<h1 id="toc_5">define USE_CALENDAR</h1>
+
+<h1 id="toc_6">define AVERAGES</h1>
 
 <div><pre><code class="language-none"></code></pre></div></li>
 <li><p>and add in the  <code>croco_BASIN.nml</code> (with your own value for navg):
@@ -453,7 +455,7 @@ avgname = &quot;CROCO_FILES/croco_avg.nc&quot;
 </code></p></li>
 </ul>
 
-<h2 id="toc_6">Run the model using openMP</h2>
+<h2 id="toc_7">Run the model using openMP</h2>
 
 <p>To make the model run faster, we can use several processors in parellel with openMP.</p>
 
@@ -485,7 +487,7 @@ setenv OMP_NUM_THREADS 8
 </code></li>
 </ul>
 
-<h2 id="toc_7">QUESTIONS</h2>
+<h2 id="toc_8">QUESTIONS</h2>
 
 <ul>
 <li>About the configuration: 
