@@ -361,7 +361,7 @@ cp ~/ModNum/croco/TEST_CASES/BASIN/croco_BASIN.nml ~/ModNum/case1/</code></pre><
 <li><p>The model needs a fortran compiler and compatible netcdf libraries</p>
 
 <ul>
-<li>With Linux on IUEM computers:
+<li><p>With Linux on IUEM computers:</p>
 
 <ul>
 <li>First, unload everything:
@@ -376,6 +376,12 @@ module load intel/12.1 netcdf/c-4.4.1.1-intel12 netcdf/fortran-4.4.4-intel12
 <code>
 module list
 </code></li>
+<li><p>Edit the <code>jobcomp</code> to pick the intel compiler:</p>
+
+<div><pre><code class="language-none">#
+# compiler options
+#
+FC=ifort</code></pre></div></li>
 </ul></li>
 <li><p>With MacOS:</p>
 
@@ -384,24 +390,13 @@ module list
 <code>
 brew install gcc netcdf netcdf-fortran
 </code></li>
-<li><p>You may need to edit the jobcomp to specify where to find the netcdf libraries (<em>nf-config doesn’t work with homebrew version of netcdf-fortran</em>)</p>
-
-<div><pre><code class="language-none">NETCDFLIB=&quot;-L/usr/local/lib -lnetcdf -lnetcdff&quot;
-NETCDFINC=&quot;-I/usr/local/include&quot;
-#NETCDFLIB=$(nf-config --flibs)
-#NETCDFINC=-I$(nf-config --includedir)</code></pre></div></li>
+<li>You may need to remove the option &quot;-mcmodel=medium&quot;, not compatible with Apple silicon, from the jobcomp<br></li>
 </ul></li>
 </ul></li>
 <li><p>Go to your case and edit the <code>jobcomp</code> to specify the location of the source code:
 <code>
 SOURCE1=~/ModNum/croco/OCEAN
 </code></p></li>
-<li><p>Edit the <code>jobcomp</code> to pick the intel compiler:</p>
-
-<div><pre><code class="language-none">#
-# compiler options
-#
-FC=ifort</code></pre></div></li>
 <li><p>Compile the code:</p>
 
 <div><pre><code class="language-none">./jobcomp</code></pre></div></li>
@@ -441,11 +436,24 @@ ncview basin_his.nc
 <li>output history (instantaneous) files every 30 days</li>
 <li>output variables averaged over 5 years</li>
 </ul></li>
-<li><p>Note that you also need to modify the <code>cppdefs.h</code> to output averaged files:
-<img src="./Figure/Basin_averages.png" alt="Alt text" title="a title"></p></li>
+<li><p>Note that you also need to modify the <code>cppdefs.h</code> to output averaged files by adding:
+```</p>
+
+<h1 id="toc_5">define AVERAGES</h1>
+
+<div><pre><code class="language-none"></code></pre></div></li>
+<li><p>and add in the  <code>croco_BASIN.nml</code> (with your own value for navg):
+<code>
+&amp;croco_averages
+ntsavg  = 1
+navg    = 72
+nrpfavg = 0
+avgname = &quot;CROCO_FILES/croco_avg.nc&quot;
+/
+</code></p></li>
 </ul>
 
-<h2 id="toc_5">Run the model using openMP</h2>
+<h2 id="toc_6">Run the model using openMP</h2>
 
 <p>To make the model run faster, we can use several processors in parellel with openMP.</p>
 
@@ -477,7 +485,7 @@ setenv OMP_NUM_THREADS 8
 </code></li>
 </ul>
 
-<h2 id="toc_6">QUESTIONS</h2>
+<h2 id="toc_7">QUESTIONS</h2>
 
 <ul>
 <li>About the configuration: 
