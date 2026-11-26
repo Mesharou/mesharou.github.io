@@ -355,9 +355,9 @@ kbd {
 [or mkdir -p ~/ModNum/case1]</code></pre></div></li>
 <li><p>We need to have the following files: <code>jobcomp</code>, <code>cppdefs.h</code>, <code>param.h</code>, <code>croco.nml</code> so copy the files corresponding to the BASIN test case into the folder you just created:</p></li>
 <li><div><pre><code class="language-none">cp ~/ModNum/croco/OCEAN/jobcomp ~/ModNum/case1/
-cp ~/ModNum/croco/TEST_CASES/BASIN/cppdefs_BASIN.h cppdefs.h
-cp ~/ModNum/croco/TEST_CASES/BASIN/param_BASIN.h param.h
-cp ~/ModNum/croco/TEST_CASES/BASIN/croco_BASIN.nml ./</code></pre></div></li>
+cp ~/ModNum/croco/TEST_CASES/BASIN/cppdefs_BASIN.h ~/ModNum/case1/cppdefs.h
+cp ~/ModNum/croco/TEST_CASES/BASIN/param_BASIN.h ~/ModNum/case1/param.h
+cp ~/ModNum/croco/TEST_CASES/BASIN/croco_BASIN.nml ~/ModNum/case1/</code></pre></div></li>
 <li><p>The model needs a fortran compiler and compatible netcdf libraries</p>
 
 <ul>
