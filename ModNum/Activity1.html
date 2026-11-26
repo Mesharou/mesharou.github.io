@@ -436,26 +436,17 @@ ncview basin_his.nc
 <li>output history (instantaneous) files every 30 days</li>
 <li>output variables averaged over 5 years</li>
 </ul></li>
-<li><p>Note that you also need to modify the <code>cppdefs.h</code> to output averaged files by adding:
-```</p>
-
-<h1 id="toc_5">define USE_CALENDAR</h1>
-
-<h1 id="toc_6">define AVERAGES</h1>
-
-<div><pre><code class="language-none"></code></pre></div></li>
-<li><p>and add in the  <code>croco_BASIN.nml</code> (with your own value for navg):
-<code>
-&amp;croco_averages
+<li><p>Note that you also need to modify the <code>cppdefs.h</code> to output averaged files by adding: <code># define AVERAGES</code></p></li>
+<li><p>and add in the  <code>croco_BASIN.nml</code> (with your own value for navg):</p></li>
+<li><div><pre><code class="language-fortran">&amp;croco_averages
 ntsavg  = 1
 navg    = 72
 nrpfavg = 0
 avgname = &quot;CROCO_FILES/croco_avg.nc&quot;
-/
-</code></p></li>
+/</code></pre></div></li>
 </ul>
 
-<h2 id="toc_7">Run the model using openMP</h2>
+<h2 id="toc_5">Run the model using openMP</h2>
 
 <p>To make the model run faster, we can use several processors in parellel with openMP.</p>
 
@@ -487,7 +478,7 @@ setenv OMP_NUM_THREADS 8
 </code></li>
 </ul>
 
-<h2 id="toc_8">QUESTIONS</h2>
+<h2 id="toc_6">QUESTIONS</h2>
 
 <ul>
 <li>About the configuration: 
