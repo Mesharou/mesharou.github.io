@@ -337,7 +337,7 @@ kbd {
 
 <p>We will revisit the results of  <a href="https://www.jgula.fr/ModNum/Stommel48.pdf">Stommel</a> and <a href="https://www.jgula.fr/ModNum/Munk50.pdf">Munk</a> by diagnosing the gyre dynamics through the use of the barotropic vorticity equation. </p>
 
-<p>The barotropic vorticity equation can be computed online using the option <code>DIAGNOSTICS_VRT</code>. The different terms are presented in <a href="http://jgula.fr/ModNum/diagnostics_barotropic_vorticity.pdf">diagnostics_barotropic_vorticity.pdf</a></p>
+<p>The barotropic vorticity equation can be computed online using the option <code>DIAGNOSTICS_VRT</code>. The different terms are presented <a href="https://www.jgula.fr/ModNum/croco_doc/model/model.diag.html#barotropic-vorticity-budget-terms">here</a></p>
 
 <h2 id="toc_2"></h2>
 
@@ -347,11 +347,34 @@ kbd {
 <li><p><strong>Run the BASIN test case from Activity 1 with additional diagnostics and in the Stommel configuration:</strong></p>
 
 <ul>
-<li>Copy the BASIN test case from Activity 1 and create a new test case: (for example case2)</li>
-<li><p>Add diagnostics by including in the file<code>cppdefs.h</code> the following line (in the section corresponding to your BASIN test case):</p>
+<li>Copy the BASIN test case from Activity 1 (including openMP and extended duration) and create a new test case: (for example case2)</li>
+<li><p>Add diagnostics by including in the file<code>cppdefs.h</code> the following line:</p>
 
-<div><pre><code class="language-none"># define DIAGNOSTICS_VRT</code></pre></div></li>
-<li><p>Modify the <code>croco.in</code> to define outputs for the diagnostics (take this one <a href="https://www.jgula.fr/ModNum/croco.in.Basin">croco.in</a>)</p></li>
+<div><pre><code class="language-none"># define DIAGNOSTICS_VRT</code></pre></div>
+
+<ul>
+<li>and add in the  <code>croco_BASIN.nml</code> (see ~/ModNum/croco/croco_full.nml):</li>
+</ul>
+
+<div><pre><code class="language-fortran">! --- Vorticity diagnostics  (CPP: DIAGNOSTICS_VRT) ---
+
+&amp;croco_diags_vrt
+  ! CPP: DIAGNOSTICS_VRT
+  ldefdiags_vrt  = .true.
+  ! Write vorticity budget every nwrtdiags_vrt steps (0 = nwrt).
+  nwrtdiags_vrt  = 0
+  nrpfdiags_vrt  = 0
+  diags_vrtname  = &quot;CROCO_FILES/croco_diags_vrt.nc&quot;
+/
+
+&amp;croco_diags_vrt_avg
+  ! CPP: DIAGNOSTICS_VRT &amp;&amp; AVERAGES
+  ldefdiags_vrt_avg = .true.
+  ntsdiags_vrt_avg  = 1
+  nwrtdiags_vrt_avg = 0
+  nrpfdiags_vrt_avg = 0
+  diags_vrtname_avg = &quot;CROCO_FILES/croco_diags_vrt_avg.nc&quot;
+/</code></pre></div></li>
 <li><p>Remove the non-linear terms (advection) by undefining the following key in the <code>cppdefs.h</code>:</p>
 
 <div><pre><code class="language-none"># undef UV_ADV</code></pre></div></li>
@@ -360,7 +383,7 @@ kbd {
 <li><p><strong>Plot and analyze the barotropic vorticity budget:</strong></p>
 
 <ul>
-<li>Using your preferred language (python , matlab, julia, etc.) plot together the different terms of the barotropic vorticity budget averaged over the last 2 years of the simulation for the BASIN test case from Activity 1 [available in the <code>basin_diags_vrt_avg.nc</code>  file].</li>
+<li>Using your preferred language (python, matlab, julia, JAX, etc.) plot the different terms of the barotropic vorticity budget averaged over the last 2 years of the simulation [available in the <code>basin_diags_vrt_avg.nc</code>  file]. See the example below: <img src="Figure/bvort.png" alt=""></li>
 <li>What is the first order balance over the interior of the gyres?</li>
 <li>What about the western boundary current?</li>
 </ul>
@@ -377,19 +400,7 @@ kbd {
 <li><p>Plot the different terms of the barotropic vorticity budget averaged over the last 2 years of the simulation. Compare them with the previous one.</p></li>
 </ul>
 
-<h2 id="toc_5">Viscous boundary layer (Munk, 1950)</h2>
-
-<ul>
-<li><p>Put back the beta-effect. But use now a weaker drag and no-slip lateral conditions (in the <code>croco.in</code>)</p>
-
-<div><pre><code class="language-none">bottom_drag:     RDRG(m/s),      RDRG2, Zob [m],  Cdb_min, Cdb_max
-                 3.e-4             0.      0.         0.      0.
-gamma2:
-                 -1.</code></pre></div></li>
-<li><p>Plot the different terms of the barotropic vorticity budget averaged over the last 2 years of the simulation. Compare them with the previous one.</p></li>
-</ul>
-
-<h2 id="toc_6">Non-linear effects</h2>
+<h2 id="toc_5">Non-linear effects</h2>
 
 <ul>
 <li><p>Starting form the previous case, put back the non-linear terms (advection) by defining the following key in the <code>cppdefs.h</code></p>
@@ -398,15 +409,18 @@ gamma2:
 <li><p>Plot the different terms of the barotropic vorticity budget averaged over the last 2 years of the simulation. Compare them with the previous one.</p></li>
 </ul>
 
-<h2 id="toc_7">Make it more turbulent</h2>
+<h2 id="toc_6">Make it more turbulent</h2>
 
 <ul>
 <li><p>Decrease the explicit dissipation in the <code>croco.in</code></p>
 
-<div><pre><code class="language-none">lateral_visc:   VISC2    [m^2/sec ]
-         100.  0.
-tracer_diff2: TNU2       [m^2/sec]
-         100. 0.</code></pre></div></li>
+<div><pre><code class="language-none">&amp;croco_lateral_visc
+visc2 = 100.
+visc4 = 0.
+/
+&amp;croco_tracer_diff2
+tnu2 = 1*100.
+/</code></pre></div></li>
 <li><p>Edit the file <code>param.h</code> and increase the number of points:</p>
 
 <div><pre><code class="language-none">#if defined BASIN
@@ -417,7 +431,7 @@ parameter (LLm0=120,   MMm0=100,   N=10)</code></pre></div></li>
 </ul></li>
 </ul>
 
-<h2 id="toc_8">Additional question</h2>
+<h2 id="toc_7">Additional question</h2>
 
 <ul>
 <li>You can similarly check the kinetic energy budget for the gyre by using the option <code>DIAGNOSTICS_KE</code></li>
