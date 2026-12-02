@@ -1,0 +1,831 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>15.2. Detailed OASIS implementation &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=32e37178"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'model/model.coupling.codechart';</script>
+    <link rel="icon" href="../_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="15.3. Coupled variables" href="model.coupling.variables.html" />
+    <link rel="prev" title="15.1. OASIS philosophy" href="model.coupling.general.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../model.html">Model Documentation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.numerics.html">4. Numerics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.timestepping.html">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.parallel.html">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.river.html">9. Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.tide.html">10. Tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.stogen.html">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.obst.html">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="model.coupling.html">15. Coupling CROCO with other models</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.diag.html">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.test.html">17. Testing CROCO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.bench.html">17.1. Test Script</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.test_cases.html">17.2. Review of test cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sediment.html">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.appendices.html">18. Appendices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.cppdefs.h.html">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutos.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.07.compil.html">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.17.NBQ.html">16. NBQ Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.17.NBQ1.html">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.html">17. Coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/model/model.coupling.codechart.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Detailed OASIS implementation</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-croco">15.2.1. In CROCO</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-ww3">15.2.2. In WW3</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-wrf">15.2.3. In WRF</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="detailed-oasis-implementation">
+<h1><span class="section-number">15.2. </span>Detailed OASIS implementation<a class="headerlink" href="#detailed-oasis-implementation" title="Link to this heading">#</a></h1>
+<section id="in-croco">
+<h2><span class="section-number">15.2.1. </span>In CROCO<a class="headerlink" href="#in-croco" title="Link to this heading">#</a></h2>
+<p>The following routines are built specifically for coupling with OASIS and contain
+calls to OASIS intrinsic functions:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cpl_prism_init.F</span></code>: Manage the initialization phase of OASIS3-MCT : local MPI
+communicator</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cpl_prism_define.F</span></code>: Manage the definition phase of OASIS3-MCT: domain
+partition, name of exchanged fields as read in the namcouple</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cpl_prism_grid.F</span></code>: Manage the definition of grids for the coupler</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cpl_prism_put.F</span></code>: Manage the sending of arrays from CROCO to the OASIS3-MCT coupler</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cpl_prism_getvar.F</span></code>: Manage the generic reception from OASIS3-MCT.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cpl_prism_get.F</span></code>: Manage the specificity of each received variable: C-grid
+position, and field unit transformations</p></li>
+</ul>
+<p>These routines are called in the code:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">main.F</span></code>: Initialization, and finalization phases</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_initial.F</span></code>: Definition phase</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">zoom.F</span></code>: Initialization phase for AGRIF nested simulations</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">step.F</span></code>: Exchanges (sending and reception) of coupling variables</p></li>
+</ul>
+<p>Other CROCO routines have also been slightly modified to introduce coupling:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">testkeys.F</span></code>: To enable automatic linking to OASIS3-MCT libraries during
+compilation with jobcomp</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code>: Definition of the <code class="docutils literal notranslate"><span class="pre">OA_COUPLING</span></code> and <code class="docutils literal notranslate"><span class="pre">OW_COUPLING</span></code> cpp-keys,
+and the other related and requested cpp-keys, as <code class="docutils literal notranslate"><span class="pre">MPI</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">set_global_definitions.h</span></code>: Definition of cpp-keys in case of coupling
+(<code class="docutils literal notranslate"><span class="pre">undef</span> <span class="pre">OPENMP</span></code>, <code class="docutils literal notranslate"><span class="pre">define</span> <span class="pre">MPI</span></code>, <code class="docutils literal notranslate"><span class="pre">define</span> <span class="pre">MPI_COMM_WORLD</span> <span class="pre">ocean_grid_comm</span></code>:
+MPI_COMM_WORLD generic MPI communicator is redefined as the local MPI communicator
+ocean_grid_comm, <code class="docutils literal notranslate"><span class="pre">undef</span> <span class="pre">BULK_FLUX</span></code>: no bulk OA parametrization)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mpi_roms.h</span></code>: Newly added to define variables related to OASIS3-MCT operations.
+It manages the MPI communicator, using either the generic MPI_COMM_WORLD, either
+the local MPI communicator created by OASIS3-MCT</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">read_inp.F</span></code>: Not reading atmospheric forcing files (<code class="docutils literal notranslate"><span class="pre">croco_frc.nc</span></code> and/or
+<code class="docutils literal notranslate"><span class="pre">croco_blk.nc</span></code>) in OA coupled mode</p></li>
+</ul>
+<p>A schematic picture of the calls in CROCO is (with # name.F indicating the routine we enter in):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># main.F
+if !defined AGRIF
+call cpl_prism_init
+else
+call Agrif_MPI_Init
+endif
+...
+call read_inp
+...
+call_get_initial
+       # get_initial.F
+       ...
+       call cpl_prism_define
+               # cpl_prism_define.F
+               call prism_def_partition_proto
+               call cpl_prism_grid
+               call prism_def_var_proto
+               call prism_enddef_proto
+       oasis_time=0
+# main.F
+...
+DO 1:NT
+call step
+       # step.F
+       if ( (iif==-1).and.(oasis_time&gt;=0).and.(nbstep3d&lt;ntimes) ) then
+               call cpl_prism_get(oasis_time)
+                       # cpl_prism_get.F
+                       call cpl_prism_getvar
+       endif
+       call prestep3d
+               call get_vbc
+               ...
+       call step2d
+       ...
+       call step3d_uv
+       call step3d_t
+       iif = -1
+       nbstep3d = nbstep3d + 1
+       if (iif==-1) then
+                if (oasis_time&gt;=0.and.(nbstep3d&lt;ntimes)) then
+                       call cpl_prism_put (oasis_time)
+                       oasis_time = oasis_time + dt
+               endif
+       endif
+# main.F
+END DO
+...
+call prism_terminate_proto
+...
+</pre></div>
+</div>
+</section>
+<section id="in-ww3">
+<h2><span class="section-number">15.2.2. </span>In WW3<a class="headerlink" href="#in-ww3" title="Link to this heading">#</a></h2>
+<p>The following routines have been built specifically for coupling with OASIS:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">w3oacpmd.ftn</span></code>: main coupling module with calls to oasis intrinsic functions</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">w3agcmmd.ftn</span></code>: module for coupling with an atmospheric model</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">w3ogcmmd.ftn</span></code>: module for coupling with an ocean model</p></li>
+</ul>
+<p>The following routines have been modified for coupling with OASIS:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">w3fldsmd.ftn</span></code>: routine that manages the input fields and therefore receives fields from the coupler</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">w3wdatmd.ftn</span></code>: routine that manages the data structure for wave model, and therefore time for coupling</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">w3wavemd.ftn</span></code>: actual wave model, here is located the sending of coupled variables</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ww3_shel.ftn</span></code>: main routine managing the wave model, definition/initialization/partition phases are located here</p></li>
+</ul>
+<p>A schematic picture of the calls in WW3 is given here:</p>
+<img alt="../_images/cpl_in_ww3.png" src="../_images/cpl_in_ww3.png" />
+</section>
+<section id="in-wrf">
+<h2><span class="section-number">15.2.3. </span>In WRF<a class="headerlink" href="#in-wrf" title="Link to this heading">#</a></h2>
+<p>The routines specifically built for coupling are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">module_cpl_oasis3.F</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">module_cpl.F</span></code></p></li>
+</ul>
+<p>Implementation of coupling with the ocean implies modifications in the following routines:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">phys/module_bl_mynn.F</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">phys/module_bl_ysu.F</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">phys/module_pbl_driver.F</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">phys/module_surface_driver.F</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">phys/module_sf_sfclay.F</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">phys/module_sf_sfclayrev.F</span></code></p></li>
+</ul>
+<p>Implementation of coupling with waves implies modifications in the following routines:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Regristry/Registry.EM_COMMON</span></code>: CHA_COEF added</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dyn/module_first_rk_step_part1.F</span></code>: CHA_COEF=grid%cha_coef declaration added</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">frame/module_cpl.F</span></code>: rcv CHA_COEF added</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">phys/module_sf_sfclay.F</span></code> and <code class="docutils literal notranslate"><span class="pre">..._sfclayrev.F</span></code>: introduction of wave coupled case: isftcflx=5 as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>! SJ: change charnock coefficient as a function of waves, and hence roughness
+! length
+  IF ( ISFTCFLX.EQ.5 ) THEN
+    ZNT(I)=CHA_COEF(I)*UST(I)*UST(I)/G+0.11*1.5E-5/UST(I)
+  ENDIF
+</pre></div>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">phys/module_surface_driver.F</span></code>: CHA_COEF added in calls to sfclay and sfclayrev and “CALL cpl_rcv” for CHA_COEF</p></li>
+</ul>
+<p>Schematic picture of WRF architecture and calls to the coupling dependencies:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># main/wrf.F</span>
+<span class="n">CALL</span> <span class="n">wrf_init</span>
+
+   <span class="c1"># main/module_wrf_top.F</span>
+   <span class="n">CALL</span> <span class="n">wrf_dm_initialize</span>
+
+      <span class="c1"># frame/module_dm.F</span>
+      <span class="n">CALL</span> <span class="n">cpl_init</span><span class="p">(</span> <span class="n">mpi_comm_here</span> <span class="p">)</span>
+      <span class="n">CALL</span> <span class="n">cpl_abort</span><span class="p">(</span> <span class="s1">'wrf_abort'</span><span class="p">,</span> <span class="s1">'look for abort message in rsl* files'</span> <span class="p">)</span>
+
+   <span class="n">CALL</span> <span class="n">cpl_defdomain</span><span class="p">(</span> <span class="n">head_grid</span> <span class="p">)</span>
+
+<span class="c1"># main/wrf.F</span>
+<span class="n">CALL</span> <span class="n">wrf_run</span>
+
+   <span class="c1"># main/module_wrf_top.F</span>
+   <span class="n">CALL</span> <span class="n">integrate</span> <span class="p">(</span> <span class="n">head_grid</span> <span class="p">)</span>
+
+      <span class="c1"># frame/module_integrate.F</span>
+      <span class="n">CALL</span> <span class="n">cpl_defdomain</span><span class="p">(</span> <span class="n">new_nest</span> <span class="p">)</span>
+      <span class="n">CALL</span> <span class="n">solve_interface</span> <span class="p">(</span> <span class="n">grid_ptr</span> <span class="p">)</span>
+
+         <span class="c1"># share/solve_interface.F</span>
+         <span class="n">CALL</span> <span class="n">solve_em</span> <span class="p">(</span> <span class="n">grid</span> <span class="p">,</span> <span class="n">config_flags</span> <span class="o">...</span> <span class="p">)</span>
+
+            <span class="c1"># dyn_em/solve_em.F</span>
+            <span class="n">curr_secs2</span>  <span class="c1"># time for the coupler</span>
+            <span class="n">CALL</span> <span class="n">cpl_store_input</span><span class="p">(</span> <span class="n">grid</span><span class="p">,</span> <span class="n">config_flags</span> <span class="p">)</span>
+            <span class="n">CALL</span> <span class="n">cpl_settime</span><span class="p">(</span> <span class="n">curr_secs2</span> <span class="p">)</span>
+            <span class="n">CALL</span> <span class="n">first_rk_step_part1</span>
+
+               <span class="c1"># dyn_em/module_first_rk_step_part1.F</span>
+               <span class="n">CALL</span> <span class="n">surface_driver</span><span class="p">(</span> <span class="o">...</span> <span class="p">)</span>
+
+                  <span class="c1"># phys/module_surface_driver.F</span>
+                  <span class="n">CALL</span> <span class="n">cpl_rcv</span><span class="p">(</span> <span class="nb">id</span><span class="p">,</span> <span class="o">...</span> <span class="p">)</span>
+                  <span class="n">u_phytmp</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">kts</span><span class="p">,</span><span class="n">j</span><span class="p">)</span><span class="o">=</span><span class="n">u_phytmp</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">kts</span><span class="p">,</span><span class="n">j</span><span class="p">)</span><span class="o">-</span><span class="n">uoce</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">)</span>
+                  <span class="n">v_phytmp</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">kts</span><span class="p">,</span><span class="n">j</span><span class="p">)</span><span class="o">=</span><span class="n">v_phytmp</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">kts</span><span class="p">,</span><span class="n">j</span><span class="p">)</span><span class="o">-</span><span class="n">voce</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">)</span>
+
+                  <span class="n">CALL</span> <span class="n">SFCLAY</span><span class="p">(</span> <span class="o">...</span> <span class="n">cha_coef</span> <span class="o">...</span><span class="p">)</span>
+                     <span class="c1"># phys/module_sf_sfclay.F</span>
+                     <span class="n">CALL</span> <span class="n">SFCLAY1D</span>
+                     <span class="n">IF</span> <span class="p">(</span> <span class="n">ISFTCFLX</span><span class="o">.</span><span class="n">EQ</span><span class="mf">.5</span> <span class="p">)</span> <span class="n">THEN</span>
+                       <span class="n">ZNT</span><span class="p">(</span><span class="n">I</span><span class="p">)</span><span class="o">=</span><span class="n">CHA_COEF</span><span class="p">(</span><span class="n">I</span><span class="p">)</span><span class="o">*</span><span class="n">UST</span><span class="p">(</span><span class="n">I</span><span class="p">)</span><span class="o">*</span><span class="n">UST</span><span class="p">(</span><span class="n">I</span><span class="p">)</span><span class="o">/</span><span class="n">G</span><span class="o">+</span><span class="mf">0.11</span><span class="o">*</span><span class="mf">1.5E-5</span><span class="o">/</span><span class="n">UST</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+                     <span class="n">ENDIF</span>
+
+                  <span class="n">CALL</span> <span class="n">SFCLAYREV</span><span class="p">(</span> <span class="o">...</span> <span class="n">cha_coef</span> <span class="o">...</span><span class="p">)</span>
+                     <span class="c1"># phys/module\_sf\_sfclayrev.F</span>
+                     <span class="n">CALL</span> <span class="n">SFCLAYREV1D</span>
+                     <span class="n">IF</span> <span class="p">(</span> <span class="n">ISFTCFLX</span><span class="o">.</span><span class="n">EQ</span><span class="mf">.5</span> <span class="p">)</span> <span class="n">THEN</span>
+                       <span class="n">ZNT</span><span class="p">(</span><span class="n">I</span><span class="p">)</span><span class="o">=</span><span class="n">CHA_COEF</span><span class="p">(</span><span class="n">I</span><span class="p">)</span><span class="o">*</span><span class="n">UST</span><span class="p">(</span><span class="n">I</span><span class="p">)</span><span class="o">*</span><span class="n">UST</span><span class="p">(</span><span class="n">I</span><span class="p">)</span><span class="o">/</span><span class="n">G</span><span class="o">+</span><span class="mf">0.11</span><span class="o">*</span><span class="mf">1.5E-5</span><span class="o">/</span><span class="n">UST</span><span class="p">(</span><span class="n">I</span><span class="p">)</span>
+                     <span class="n">ENDIF</span>
+
+               <span class="c1"># dyn_em/module_first_rk_step_part1.F</span>
+               <span class="n">CALL</span> <span class="n">pbl_driver</span><span class="p">(</span> <span class="o">...</span> <span class="p">)</span>
+
+                  <span class="c1"># phys/module_pbl_driver.F</span>
+                  <span class="n">CALL</span> <span class="n">ysu</span><span class="p">(</span> <span class="o">...</span> <span class="n">uoce</span><span class="p">,</span><span class="n">voce</span><span class="p">,</span> <span class="o">...</span> <span class="p">)</span>
+                     <span class="c1"># module_bl_ysu.F</span>
+                     <span class="n">call</span> <span class="n">ysu2d</span> <span class="p">(</span> <span class="o">...</span> <span class="n">uox</span><span class="p">,</span><span class="n">vox</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+                     <span class="n">wspd1</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">=</span> <span class="n">sqrt</span><span class="p">(</span> <span class="p">(</span><span class="n">ux</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span><span class="o">-</span><span class="n">uox</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="o">*</span><span class="p">(</span><span class="n">ux</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span><span class="o">-</span><span class="n">uox</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+                                    <span class="o">+</span> <span class="p">(</span><span class="n">vx</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span><span class="o">-</span><span class="n">vox</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="o">*</span><span class="p">(</span><span class="n">vx</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span><span class="o">-</span><span class="n">vox</span><span class="p">(</span><span class="n">i</span><span class="p">))</span> <span class="p">)</span><span class="o">+</span><span class="mf">1.e-9</span>
+                     <span class="n">f1</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span> <span class="o">=</span> <span class="n">ux</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span><span class="o">+</span><span class="n">uox</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">*</span><span class="n">ust</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">g</span><span class="o">/</span><span class="k">del</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">dt2</span><span class="o">/</span><span class="n">wspd1</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+                     <span class="n">f2</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span> <span class="o">=</span> <span class="n">vx</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span><span class="o">+</span><span class="n">vox</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">*</span><span class="n">ust</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="o">*</span><span class="n">g</span><span class="o">/</span><span class="k">del</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">dt2</span><span class="o">/</span><span class="n">wspd1</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+
+                  <span class="n">CALL</span> <span class="n">mynn_bl_driver</span><span class="p">(</span> <span class="o">...</span> <span class="n">uoce</span><span class="p">,</span><span class="n">voce</span><span class="p">,</span> <span class="o">...</span> <span class="p">)</span>
+                     <span class="c1"># module_bl_mynn.F</span>
+                     <span class="n">d</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">=</span><span class="n">u</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="o">+</span><span class="n">dtz</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="o">*</span><span class="n">uoce</span><span class="o">*</span><span class="n">ust</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="n">wspd</span>
+                     <span class="n">d</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">=</span><span class="n">v</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="o">+</span><span class="n">dtz</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="o">*</span><span class="n">voce</span><span class="o">*</span><span class="n">ust</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="n">wspd</span>
+
+            <span class="c1"># dyn_em/solve_em.F</span>
+            <span class="n">CALL</span> <span class="n">first_rk_step_part2</span>
+
+      <span class="c1"># frame/module_integrate.F</span>
+      <span class="n">CALL</span> <span class="n">cpl_snd</span><span class="p">(</span> <span class="n">grid_ptr</span> <span class="p">)</span>
+
+   <span class="c1"># Check where this routine is called...</span>
+   <span class="c1"># frame/module_io_quilt.F  # for IO server (used with namelist variable: nio_tasks_per_group</span>
+   <span class="n">CALL</span> <span class="n">cpl_set_dm_communicator</span><span class="p">(</span> <span class="n">mpi_comm_local</span> <span class="p">)</span>
+   <span class="n">CALL</span> <span class="n">cpl_finalize</span><span class="p">()</span>
+
+<span class="c1"># main/wrf.F</span>
+<span class="n">CALL</span> <span class="n">wrf_finalize</span>
+    <span class="c1">#main/module_wrf_top.F</span>
+    <span class="n">CALL</span> <span class="n">cpl_finalize</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="model.coupling.general.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">15.1. </span>OASIS philosophy</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="model.coupling.variables.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">15.3. </span>Coupled variables</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-croco">15.2.1. In CROCO</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-ww3">15.2.2. In WW3</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-wrf">15.2.3. In WRF</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

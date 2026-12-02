@@ -1,0 +1,1399 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>17.1. Test Script &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=32e37178"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'model/model.bench';</script>
+    <link rel="icon" href="../_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="17.2. Review of test cases" href="model.test_cases.html" />
+    <link rel="prev" title="17. Testing CROCO" href="model.test.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../model.html">Model Documentation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.numerics.html">4. Numerics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.timestepping.html">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.parallel.html">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.river.html">9. Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.tide.html">10. Tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.stogen.html">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.obst.html">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.coupling.html">15. Coupling CROCO with other models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.codechart.html">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.diag.html">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="model.test.html">17. Testing CROCO</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">17.1. Test Script</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.test_cases.html">17.2. Review of test cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sediment.html">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.appendices.html">18. Appendices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.cppdefs.h.html">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutos.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.07.compil.html">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.17.NBQ.html">16. NBQ Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.17.NBQ1.html">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.html">17. Coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/model/model.bench.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Test Script</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">17.1.1. Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#requirements">17.1.2. Requirements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage">17.1.3. Usage</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-the-tests">17.1.3.1. Running the tests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#script-options">17.1.3.2. Script options</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#use-a-specific-configuration-file">17.1.3.2.1. Use a specific configuration file</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#select-cases-variants-host">17.1.3.2.2. Select cases, variants, host</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#select-the-modes-to-run">17.1.3.2.3. Select the modes to run</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#build-options">17.1.3.2.4. Build options</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#run-options">17.1.3.2.5. Run options</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#check-options">17.1.3.2.6. Check options</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-options">17.1.3.2.7. Performance options</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#working-and-results-directories-options">17.1.3.2.8. Working and results directories options</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reporting">17.1.3.2.9. Reporting</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#html-navigation">17.1.3.2.10. Html navigation</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#debug-option">17.1.3.2.11. Debug option</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#restart-option">17.1.3.2.12. Restart option</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-files-structures">17.1.4. Configuration files structures</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#imports">17.1.4.1. Imports</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#case">17.1.4.2. Case</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variant">17.1.4.3. Variant</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#host">17.1.4.4. Host</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#case-configuration-patching">17.1.4.5. Case Configuration patching</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-in-variant-configuration">17.1.4.6. Variables in variant configuration</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#not-implemented-yet">17.1.5. Not implemented yet</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#frequently-asked-questions-faq">17.1.6. Frequently Asked Questions (FAQ)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#can-i-use-intel-compiler">17.1.6.1. Can I use intel compiler ?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#does-cvtk-option-available-with-debug-and-restart">17.1.6.2. Does –cvtk option available with –debug and –restart ?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-can-i-run-a-simple-analytical-case">17.1.6.3. How can I run a simple analytical case ?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-can-i-run-a-realist-case">17.1.6.4. How can I run a realist case ?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#can-i-define-a-new-test-based-on-an-existing-configuration">17.1.6.5. Can I define a new test based on an existing configuration ?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#can-i-define-a-new-test-not-based-on-an-existing-configuration">17.1.6.6. Can I define a new test NOT based on an existing configuration ?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-can-i-get-help">17.1.6.7. How can I get help ?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion">17.1.7. Conclusion</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="test-script">
+<h1><span class="section-number">17.1. </span>Test Script<a class="headerlink" href="#test-script" title="Link to this heading">#</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This section describes how to use the script for testing the CROCO code on
+different configurations and hosts.</p>
+</div>
+<section id="introduction">
+<h2><span class="section-number">17.1.1. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>This script allows executing and evaluating the performance of the CROCO code
+on various setups:</p>
+<ul class="simple">
+<li><p><strong>Execution modes</strong>: Sequential, MPI, OpenMP, debug or standard optimizations</p></li>
+<li><p><strong>Hosts</strong>: Runs on different architectures</p></li>
+<li><p><strong>Tests performed</strong>:</p>
+<ul>
+<li><p>Checking parallel reproducibility</p></li>
+<li><p>Checking restartability</p></li>
+<li><p>Non-regression testing by comparing with a reference version</p></li>
+<li><p>Performance analysis (scalability, execution time)</p></li>
+<li><p>Visualization of physical results</p></li>
+</ul>
+</li>
+</ul>
+<p>It uses the concepts of :</p>
+<ul class="simple">
+<li><p><strong>cases</strong> : The cases to run (BASIN, SOLITON…) and some case size changing
+the grid size (eg. BASIN-LARGE, BASIN-HUGE).</p></li>
+<li><p><strong>variants</strong> : The parallelization mode (openmp, mpi, gpu) with specification
+on the resources to use because CROCO needs to be rebuilt for every case du to
+some currently static definitions in the CROCO code on the use of those
+resources.</p></li>
+<li><p><strong>hosts</strong> : The specific adaptation to make for the host you are running on.</p></li>
+</ul>
+<p>All the options are passed through <cite>json</cite> files wholly configurable.</p>
+<p>The benchmarking script is used to compare CROCO on various tests
+configurations including the ones provided in the TEST_CASES directory
+and listed in the <a class="reference internal" href="model.test_cases.html#testcasesreview"><span class="std std-ref">review of test cases</span></a>.
+Each test case is defined by its own setup files
+(<code class="docutils literal notranslate"><span class="pre">cppdefs_&lt;CASE&gt;.h</span></code>, <code class="docutils literal notranslate"><span class="pre">param_&lt;CASE&gt;.h</span></code> and <code class="docutils literal notranslate"><span class="pre">croco_&lt;CASE&gt;.nml</span></code>) located
+in its <code class="docutils literal notranslate"><span class="pre">TEST_CASES/&lt;CASE&gt;/</span></code> subdirectory.</p>
+<p>The benchmarking script is in BENCH folder : <code class="docutils literal notranslate"><span class="pre">BENCH/bench-croco.py</span></code>. A lot of
+options are available and detailed in this documentation.</p>
+</section>
+<section id="requirements">
+<h2><span class="section-number">17.1.2. </span>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h2>
+<p>As it will build CROCO for you, you will need to have the basic CROCO
+dependencies available (see
+<a class="reference internal" href="../tutos/tutos.00.env.html#crocosystemrequirements"><span class="std std-ref">CROCO system requirements</span></a>).
+Including MPI, OPENMP or OPENACC if you want to use it.</p>
+<p>Additionaly, you will have to install python packages listed in
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>. Be careful to use a python version &gt;= 3.10.</p>
+<p>If you already have an activated venv</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+<p>Otherwise you first needs to create a <code class="docutils literal notranslate"><span class="pre">virtualenv</span></code> :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># only the first time</span>
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
+<span class="c1"># for every terminal used to run the bench script</span>
+<span class="nb">source</span><span class="w"> </span>venv/bin/activate
+<span class="c1"># only once</span>
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+</section>
+<section id="usage">
+<h2><span class="section-number">17.1.3. </span>Usage<a class="headerlink" href="#usage" title="Link to this heading">#</a></h2>
+<section id="running-the-tests">
+<h3><span class="section-number">17.1.3.1. </span>Running the tests<a class="headerlink" href="#running-the-tests" title="Link to this heading">#</a></h3>
+<p>To execute the script with a predefined set of configurations:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># simplest way</span>
+./bench-croco.py
+
+<span class="c1"># use your own config file</span>
+./bench-croco.py<span class="w"> </span>-C<span class="w"> </span>config-mine.jsonc
+</pre></div>
+</div>
+<p>It will run the <cite>cases</cite> and <cite>variants</cite> combination defined in
+<cite>default_selection</cite> of the config file.</p>
+<p>You can also choose by hand some of those :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># just a single</span>
+./bench-croco.py<span class="w"> </span>--case<span class="w"> </span>BASIN<span class="w"> </span>--variants<span class="w"> </span>sequential
+
+<span class="c1"># or many</span>
+./bench-croco.py<span class="w"> </span>--case<span class="w"> </span>BASIN,BASIN-LARGE<span class="w"> </span>--variants<span class="w"> </span>sequential,openmp-4,mpi-4
+</pre></div>
+</div>
+</section>
+<section id="script-options">
+<h3><span class="section-number">17.1.3.2. </span>Script options<a class="headerlink" href="#script-options" title="Link to this heading">#</a></h3>
+<p>The testing script comes with a lot of options, you can list them all with the
+following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>-h
+</pre></div>
+</div>
+<p>More details on each capability are given in the following sections.</p>
+<section id="use-a-specific-configuration-file">
+<h4><span class="section-number">17.1.3.2.1. </span>Use a specific configuration file<a class="headerlink" href="#use-a-specific-configuration-file" title="Link to this heading">#</a></h4>
+<p>The default configuration file is <code class="docutils literal notranslate"><span class="pre">BENCH/config.jsonc</span></code>. It contains all the
+available cases, variants and host. If you want to run a new test case
+configuration, you will have to add it in this file.</p>
+<p>A specific configuration file can be provided.</p>
+<p>Example :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># use your own config file</span>
+./bench-croco.py<span class="w"> </span>-C<span class="w"> </span>config-mine.jsonc
+<span class="c1"># or equivalent</span>
+./bench-croco.py<span class="w"> </span>--config<span class="w"> </span>config-mine.jsonc
+</pre></div>
+</div>
+<p>Details on the configuration file are in
+<a class="reference internal" href="#config-file"><span class="std std-ref">configuration file section</span></a>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Configuration file can be splitted in subdirectory mode by merging several
+subfiles.</p>
+<p>In the main <cite>config.jsonc</cite> file, the inclusion is described by the <cite>imports</cite>
+section.</p>
+<p>See also <a class="reference internal" href="#config-file-imports"><span class="std std-ref">imports section</span></a>.</p>
+</div>
+</section>
+<section id="select-cases-variants-host">
+<h4><span class="section-number">17.1.3.2.2. </span>Select cases, variants, host<a class="headerlink" href="#select-cases-variants-host" title="Link to this heading">#</a></h4>
+<p>The default cases run are BASIN and BASIN-LARGE.
+You can select the case you want to run.</p>
+<p>Example :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># use a specific case</span>
+./bench-croco.py<span class="w"> </span>-c<span class="w"> </span>CANYON_STRAT
+<span class="c1"># or equivalent</span>
+./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span>CANYON_STRAT
+</pre></div>
+</div>
+<p>The default variants run are &#64;cpu which is a <a class="reference internal" href="#meta-variant"><span class="std std-ref">meta_variant</span></a>
+defined in the configuration file. You can select a specific variant you want
+to run.</p>
+<p>Example for the variant mpi-2 (MPI using 2 cores) :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># use a specific variant</span>
+./bench-croco.py<span class="w"> </span>-v<span class="w"> </span>mpi-2
+<span class="c1"># or equivalent</span>
+./bench-croco.py<span class="w"> </span>--variants<span class="w"> </span>mpi-2
+</pre></div>
+</div>
+<p id="configure-your-host">If you want to adjust options to your host, you can specify a host.
+If you want to add your specific host, you can add it in the configuration file
+or in a new file in the hosts directory.</p>
+<p>Example to use “bigfoot” host options:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># use your own config file</span>
+./bench-croco.py<span class="w"> </span>--host<span class="w"> </span>bigfoot
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Wildcards</strong></p>
+<p>You can also use wildcards for <cite>case</cite> and <cite>variant</cite> to select them. For
+example below to run all BASIN* cases and all OpenMP variants :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span><span class="s1">'BASIN*'</span><span class="w"> </span>--variants<span class="w"> </span><span class="s1">'openmp-*'</span>
+</pre></div>
+</div>
+</div>
+<div class="admonition tip" id="meta-variant">
+<p class="admonition-title">Tip</p>
+<p><strong>Meta variants</strong></p>
+<p>You will notice in the <cite>config.jsonc</cite> file the definition of <cite>meta_variants</cite>
+which allow you to define sets of variants which you might use often for
+your run.</p>
+<p>For example :</p>
+<div class="highlight-json-object notranslate"><div class="highlight"><pre><span></span><span class="nt">"meta_variants"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="nt">"@debug"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"sequential"</span><span class="p">,</span><span class="w"> </span><span class="s2">"mpi-2"</span><span class="p">,</span><span class="w"> </span><span class="s2">"mpi-4"</span><span class="p">,</span><span class="w"> </span><span class="s2">"openmp-2"</span><span class="p">,</span><span class="w"> </span><span class="s2">"openmp-4"</span><span class="p">],}</span>
+</pre></div>
+</div>
+<p>Then you can just use them easily:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span>BASIN<span class="w"> </span>--variants<span class="w"> </span>@debug
+</pre></div>
+</div>
+<p>And you can remove some of the elements by using ‘-’ :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span>BASIN<span class="w"> </span>--variants<span class="w"> </span>@debug,-openmp-4
+</pre></div>
+</div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p><strong>Meta case</strong></p>
+<p>If you want to simply run all available cases and all variants, you can
+just:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span>@all<span class="w"> </span>--variants<span class="w"> </span>@all
+<span class="c1"># you can remove some of the elements by using '-' :</span>
+./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span>@all,-BASIN-LARGE<span class="w"> </span>--variants<span class="w"> </span>@all
+<span class="c1"># you can also use wildcard in the expr for removing :</span>
+./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span><span class="s1">'@all,-BASIN-*'</span><span class="w"> </span>--variants<span class="w"> </span><span class="s1">'@all,-openmp-*'</span>
+</pre></div>
+</div>
+<p>You can also defined your own meta-case in your specific configuration file.</p>
+</div>
+</section>
+<section id="select-the-modes-to-run">
+<h4><span class="section-number">17.1.3.2.3. </span>Select the modes to run<a class="headerlink" href="#select-the-modes-to-run" title="Link to this heading">#</a></h4>
+<p>The script run in steps. The available steps are :</p>
+<ul class="simple">
+<li><p>build : code compilation for each case and variant</p></li>
+<li><p>run : run simulation for each case and variant</p></li>
+<li><p>check : perform comparison with a reference</p></li>
+<li><p>plotperf : performance plot to show runtime of each variant</p></li>
+<li><p>trackperf : track performance runtime of each variant and cases in one
+summary file</p></li>
+<li><p>plotphy : physical plot using python script specified in case config</p></li>
+<li><p>plotraw : plot raw map of variables at start/middle/end of simulation.</p></li>
+<li><p>animraw : same plot as mesh with an animation over the simulation.</p></li>
+</ul>
+<p>The default steps are build,run,check,plotperf.</p>
+<p>You can specify the steps you want to run.</p>
+<p>Example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span>BASIN<span class="w"> </span>-s<span class="w"> </span>build,run
+<span class="c1">#or</span>
+./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span>BASIN<span class="w"> </span>--steps<span class="w"> </span>build,run
+</pre></div>
+</div>
+</section>
+<section id="build-options">
+<h4><span class="section-number">17.1.3.2.4. </span>Build options<a class="headerlink" href="#build-options" title="Link to this heading">#</a></h4>
+<p>The first step run by the script is the build one.</p>
+<p>For each case and each variant, CROCO will be compiled in the corresponding
+<a class="reference internal" href="#rundir"><span class="std std-ref">rundir</span></a>.</p>
+<p>The script use jobcomp script to build croco executable. Example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span>BASIN<span class="w"> </span>-s<span class="w"> </span>build
+</pre></div>
+</div>
+<p>If you rebuild a case you have already built, the script won’t rebuild it.
+To force a rebuild, you can add <code class="docutils literal notranslate"><span class="pre">-r</span></code> or <code class="docutils literal notranslate"><span class="pre">--rebuild</span></code> in the command line.
+Example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span>BASIN<span class="w"> </span>-s<span class="w"> </span>build<span class="w"> </span>--rebuild
+</pre></div>
+</div>
+<p>By default, the script use <code class="docutils literal notranslate"><span class="pre">-j</span> <span class="pre">4</span></code> option to compile in parallel.
+You can adjust this behavior with the option <code class="docutils literal notranslate"><span class="pre">-j</span></code> or <code class="docutils literal notranslate"><span class="pre">--jobs</span></code> in the
+command line.</p>
+<p>Example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span>BASIN<span class="w"> </span>-s<span class="w"> </span>build<span class="w"> </span>--jobs<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Note that with AGRIF activated, code won’t compile in parallel as -j
+option is set to 1 in jobcomp.</p>
+</div>
+</section>
+<section id="run-options">
+<h4><span class="section-number">17.1.3.2.5. </span>Run options<a class="headerlink" href="#run-options" title="Link to this heading">#</a></h4>
+<p>By default, <strong>each run is done only one time</strong>. To do performance tests, you can
+perform each run several time by specifying the number of times you need in
+the command line using <code class="docutils literal notranslate"><span class="pre">-R</span></code> or <code class="docutils literal notranslate"><span class="pre">--runs</span></code> options.</p>
+<p>Example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span>BASIN<span class="w"> </span>-R<span class="w"> </span><span class="m">5</span>
+</pre></div>
+</div>
+<p>If you run tests on an host without sufficient resources to run a specific
+variant, this one can be automatically skipped by adding the option <code class="docutils literal notranslate"><span class="pre">-a</span></code>
+or <code class="docutils literal notranslate"><span class="pre">--auto-skip</span></code> in the command line.</p>
+<p>Example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span>@all<span class="w"> </span>--variants<span class="w"> </span>@all<span class="w"> </span>-r<span class="w"> </span>--auto-skip
+</pre></div>
+</div>
+<p id="data-root-path">Some tests requires external datasets (mostly large Netcdf files).
+This is the case for the predefined configurations REGIONAL and COASTAL.
+You can download the needed datasets to run test in the Download
+section:  <a class="reference external" href="https://www.croco-ocean.org/download/">https://www.croco-ocean.org/download/</a>.</p>
+<p>Once you have the files on the host you are running, you can specify its path
+in the command line using <code class="docutils literal notranslate"><span class="pre">--data-root-path</span></code>.
+In this case, specified path should contain cases specific directories
+(croco_files_path in <a class="reference internal" href="#case-config-file"><span class="std std-ref">case config file</span></a>).</p>
+<p>Example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span>BENGUELA_LR*<span class="w"> </span>--data-root-path<span class="w"> </span>/my/data/path
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The option <code class="docutils literal notranslate"><span class="pre">--data-root-path</span></code> is not required for all analytical cases
+which does not need large external datasets.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>You can run BENGUELA_LR* and VILAINE configurations using datasets available
+here : <a class="reference external" href="https://data-croco.ifremer.fr/CI/CI_CROCO.tar.gz">https://data-croco.ifremer.fr/CI/CI_CROCO.tar.gz</a></p>
+<p>Once you have download the archive, extract it and put in
+<code class="docutils literal notranslate"><span class="pre">--data-root-path</span></code> the path toward the directory</p>
+</div>
+</section>
+<section id="check-options">
+<h4><span class="section-number">17.1.3.2.6. </span>Check options<a class="headerlink" href="#check-options" title="Link to this heading">#</a></h4>
+<p>When all cases and variants are done, you can perform the check step.</p>
+<p>For each case, this step will compare netcdf file resulting of each variant with
+the file resulting of the reference variant (by default sequential).</p>
+<p>You can specify another variant than sequential using <code class="docutils literal notranslate"><span class="pre">--compare-to</span></code> option.</p>
+<p>Example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>-v<span class="w"> </span>sequential-ifort,mpi-ifort-4<span class="w"> </span>--compare-to<span class="w"> </span>sequential-ifort
+</pre></div>
+</div>
+<p>By default, comparison is made over netcdf results file. A more precise option
+is available through the option <code class="docutils literal notranslate"><span class="pre">--cvtk</span></code>. This enable usage of CVTK_DEBUG
+cppkey for comparison with a reference and track difference directly in the
+code.</p>
+<p>For some reason, the reference sequential run can cost a lot to produce if the
+case is large. In order not to redo it all the time, you can use two approach :</p>
+<p>The simpler one consist in making the run a first time to get the reference data
+generated then to run without <cite>sequential</cite>:</p>
+<p>Example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># first time</span>
+./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span>@all<span class="w"> </span>--variants<span class="w"> </span>@all
+<span class="c1"># others</span>
+./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span>@all<span class="w"> </span>--variants<span class="w"> </span><span class="s1">'@all,-sequential'</span>
+</pre></div>
+</div>
+<p>The other approach consist in producing a reference directory which can be
+zipped and uploaded somewhere. This can be done using <code class="docutils literal notranslate"><span class="pre">--build-ref</span></code> and then
+<code class="docutils literal notranslate"><span class="pre">--use-ref</span></code> options.</p>
+<p>Example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># first time</span>
+./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span>@all<span class="w"> </span>--variants<span class="w"> </span>@all<span class="w"> </span>--build-ref<span class="w"> </span>./croco-refs-2025-02
+<span class="c1"># others</span>
+./bench-croco.py<span class="w"> </span>--cases<span class="w"> </span>@all<span class="w"> </span>--variants<span class="w"> </span>@all<span class="w"> </span>--use-ref<span class="w"> </span>./croco-refs-2025-02
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>An existing reference directory will be kept by default.
+The option <code class="docutils literal notranslate"><span class="pre">--force-ref</span></code> allow you to overwrite it.</p>
+</div>
+</section>
+<section id="performance-options">
+<h4><span class="section-number">17.1.3.2.7. </span>Performance options<a class="headerlink" href="#performance-options" title="Link to this heading">#</a></h4>
+<p>When all cases and variants are done, you can perform the plotperf and the
+trackperf steps.</p>
+<p>In order to perform correct performance measurement you can ask <cite>bench-croco.py</cite>
+to repeat several times the run to get some error bars.</p>
+<p>By default it makes only a single run per case/variant.</p>
+<p>You can set it to 5 by using <cite>-R</cite> or <cite>–runs</cite> options:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>--case<span class="w"> </span>BASIN<span class="w"> </span>--variants<span class="w"> </span>@all<span class="w"> </span>--runs<span class="w"> </span><span class="m">5</span>
+</pre></div>
+</div>
+<p>By default, when plotting and tracking performance results, the scripts will
+search for all results corresponding to the case in the result directory.
+You can avoid loading previous results by using <code class="docutils literal notranslate"><span class="pre">-N</span></code> or <code class="docutils literal notranslate"><span class="pre">--no-previous</span></code>.
+The loaded previous results are saved in a specific directory named
+<cite>imported_previous_runs</cite>.</p>
+<p>When plotting performance results (step plotperf), the script saved figures in
+each case directory illustrating runtime distribution.</p>
+<p>When tracking performance results (step trackperf), the script saved a CSV file
+with the summary of mean runtimes for each case and variant and the
+corresponding run date.
+To load an history of runtime, you can specify
+a previous tracking summary file using <cite>-l</cite> or <cite>–load-perf</cite>.
+In this case, the new summary will concatenate previous and new runtimes.</p>
+<p>Example of usage :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>--case<span class="w"> </span>BASIN<span class="w"> </span>--variants<span class="w"> </span>@all<span class="w"> </span>-s<span class="w"> </span>build,run,trackperf<span class="w"> </span>-l<span class="w"> </span>history.csv
+</pre></div>
+</div>
+<p>Example of summary file created :</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>date,case,variant,mean
+2025-06-17_07-32-21,BASIN,sequential,32.57498380698962
+2025-06-17_07-32-21,BASIN,mpi-4,14.954413424013184
+2025-06-17_07-44-06,BASIN,sequential,32.80613322299905
+2025-06-17_07-44-06,BASIN,mpi-4,16.081577548990026
+</pre></div>
+</div>
+</section>
+<section id="working-and-results-directories-options">
+<span id="rundir"></span><h4><span class="section-number">17.1.3.2.8. </span>Working and results directories options<a class="headerlink" href="#working-and-results-directories-options" title="Link to this heading">#</a></h4>
+<p>The script will build CROCO for each <cite>case/variant</cite> in the workdir (<cite>./rundir</cite>
+by default). You can specify another directory using <code class="docutils literal notranslate"><span class="pre">-w</span></code> or
+<code class="docutils literal notranslate"><span class="pre">--workdir</span></code> option.</p>
+<p>The results are stored in <cite>./results</cite> (by default).
+You can specify another directory using <code class="docutils literal notranslate"><span class="pre">--results</span></code> option.</p>
+<p>The script will keep the results of each run by <cite>{hostname}-{date}</cite> but you can
+also ask the script to add a given name if you are making different tries
+<cite>{title}-{hostname}-{date}</cite> .</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># while you are developping your optimizations (trash dir)</span>
+./bench-croco.py<span class="w"> </span>--title<span class="w"> </span>dev
+<span class="c1"># Produce clean final perf ready for paper</span>
+./bench-croco.py<span class="w"> </span>--title<span class="w"> </span>final-perf
+</pre></div>
+</div>
+<p>You can also remove date from the folder name by using
+<code class="docutils literal notranslate"><span class="pre">--no_date_in_result_dir</span></code> option.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>--title<span class="w"> </span>mytest<span class="w"> </span>--no_date_in_result_dir
+</pre></div>
+</div>
+</section>
+<section id="reporting">
+<h4><span class="section-number">17.1.3.2.9. </span>Reporting<a class="headerlink" href="#reporting" title="Link to this heading">#</a></h4>
+<p>If you want to run <cite>bench-croco.py</cite> for validation and get a summary report
+on what is valid or not, you can simply add <code class="docutils literal notranslate"><span class="pre">--report</span></code> to the command line :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>--case<span class="w"> </span>@all<span class="w"> </span>--variants<span class="w"> </span>@all<span class="w"> </span>-r<span class="w"> </span>--report
+</pre></div>
+</div>
+<p>You will get an output like :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>-------------------------------<span class="w"> </span>REPORT<span class="w"> </span>SUMMARY<span class="w"> </span>---------------------------------
+CASE-VARIANT<span class="w">                      </span>Build<span class="w">     </span>Run<span class="w">           </span>Check<span class="w">   </span>Plotphy
+SOLITON-sequential<span class="w">                </span>None<span class="w">      </span>True<span class="w">          </span>True<span class="w">    </span>None
+SOLITON-openmp-2<span class="w">                  </span>None<span class="w">      </span>True<span class="w">          </span>True<span class="w">    </span>None
+SOLITON-LARGE-sequential<span class="w">          </span>None<span class="w">      </span>True<span class="w">          </span>True<span class="w">    </span>None
+SOLITON-LARGE-openmp-2<span class="w">            </span>None<span class="w">      </span>True<span class="w">          </span>True<span class="w">    </span>None
+</pre></div>
+</div>
+<p>Plus the results stored in <cite>status_report.json</cite>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The option <code class="docutils literal notranslate"><span class="pre">--report</span></code> automatically add the option <code class="docutils literal notranslate"><span class="pre">--continue</span></code> which
+allows the script to continue instead of stopping on first error.</p>
+<p>You can therefore used <code class="docutils literal notranslate"><span class="pre">--continue</span></code> without <code class="docutils literal notranslate"><span class="pre">--report</span></code> option.</p>
+</div>
+</section>
+<section id="html-navigation">
+<h4><span class="section-number">17.1.3.2.10. </span>Html navigation<a class="headerlink" href="#html-navigation" title="Link to this heading">#</a></h4>
+<p>You can ask <cite>bench-croco.py</cite> to generate a html treeview report by
+adding <code class="docutils literal notranslate"><span class="pre">--html</span></code>.</p>
+<p>You can also ask for a general html report of all the results directory with
+the option <code class="docutils literal notranslate"><span class="pre">--globalhtml</span></code>. In this case bench steps are not run and the
+scripts will only browse all the previous runs in the results directory.</p>
+</section>
+<section id="debug-option">
+<h4><span class="section-number">17.1.3.2.11. </span>Debug option<a class="headerlink" href="#debug-option" title="Link to this heading">#</a></h4>
+<p>You can add <code class="docutils literal notranslate"><span class="pre">--debug</span></code> option to your command line. This will add debug
+compilation option defined in the <a class="reference internal" href="#host-config-file"><span class="std std-ref">host config file</span></a>.</p>
+<p>To avoid long unnecessary simulations, this will also limit the number of time
+steps to <strong>6</strong> and modify the CROCO output to write every timesteps.</p>
+<p>This option is helpfull for CROCO developpers.</p>
+</section>
+<section id="restart-option">
+<h4><span class="section-number">17.1.3.2.12. </span>Restart option<a class="headerlink" href="#restart-option" title="Link to this heading">#</a></h4>
+<p>You can add <code class="docutils literal notranslate"><span class="pre">--restart</span></code> option to your command line. This will run the
+reference variant once and after all the variant in restarted mode using the
+restart file generatad by the reference variant.</p>
+<p>The check steps will then verify the restartability of the case.</p>
+<p>To avoid long unnecessary simulations, this will also limit the number of time
+steps to <strong>6</strong>.</p>
+</section>
+</section>
+</section>
+<section id="configuration-files-structures">
+<h2><span class="section-number">17.1.4. </span>Configuration files structures<a class="headerlink" href="#configuration-files-structures" title="Link to this heading">#</a></h2>
+<p id="config-file">The configuration file <code class="docutils literal notranslate"><span class="pre">config.jsonc</span></code> contains all the available cases,
+variants and hosts known by <cite>bench-croco.py</cite> script.</p>
+<p>If you want to add a new case, a new variant or a new host, you must add it in
+the configuration.</p>
+<section id="imports">
+<span id="config-file-imports"></span><h3><span class="section-number">17.1.4.1. </span>Imports<a class="headerlink" href="#imports" title="Link to this heading">#</a></h3>
+<p>You will notice at the head of the configuration file the <cite>imports</cite> section
+which allow to split the config file in multiple sub files and merge them
+at loading time.</p>
+<div class="highlight-json-object notranslate"><div class="highlight"><pre><span></span><span class="c1">///////////////////////////// IMPORTS ///////////////////////////////////////</span>
+<span class="nt">"imports"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"hosts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"config.d/hosts/*"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"cases"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"config.d/cases/*"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"variants"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"config.d/variants/*"</span><span class="p">],</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<p>This is usefull for exemple for the <cite>hosts</cite> and <cite>cases</cite> definitions as it
+permits a user to define its own hosts without requirement to patch the files
+tracked by git and to keep its definition for himself until he finally decide
+to commit it.</p>
+</section>
+<section id="case">
+<span id="case-config-file"></span><h3><span class="section-number">17.1.4.2. </span>Case<a class="headerlink" href="#case" title="Link to this heading">#</a></h3>
+<p>For each case configuration, a specific file is added in the config.d/cases/ directory.
+You can browse this directory to explore how cases are configured.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>For one configuration, you can put several cases to
+change cppkeys or domain definition.</p>
+<p>For example, for REGIONAL configuration, several cases are defined :</p>
+<ul class="simple">
+<li><p>BENGUELA_LR_TIDES_BULK</p></li>
+<li><p>BENGUELA_LR_AGRIF_2WAY</p></li>
+<li><p>…</p></li>
+</ul>
+</div>
+<p>Each case can contains the following keys :</p>
+<ul class="simple">
+<li><p>title: string, the title you will have in plot</p></li>
+<li><p>case: string, the cppkeys activated for the case</p></li>
+<li><p>splitting: dict, used with mpi or openmp variants to distribute resources
+along xi/eta axis. Note that if a splitting is not available for the number
+of processors you ask, the variant will be automatically skipped</p></li>
+<li><p>patches: dict, see <a class="reference internal" href="#patching-files"><span class="std std-ref">Case Configuration patching</span></a></p></li>
+<li><p>check_outputs: list of strings, list of files used for check step
+(example : [“basin_his.nc”])</p></li>
+<li><p>croco_files_path: string[<strong>optionnal</strong>], path toward external dataset in
+the given <a class="reference internal" href="#data-root-path"><span class="std std-ref">data_root_path</span></a></p></li>
+<li><p>plotphy : dict, [<strong>optionnal</strong>], used with plotphy step to produce a
+physical plot, must contains : <cite>plotphy_script</cite> (string, name of the python
+script to use) and <cite>plotphy_script_input</cite> (string, name of the file to use in
+script argument) and optionnaly <cite>plotphy_script_options</cite> (string, arguments
+passed to <cite>plotphy_script</cite>)</p></li>
+<li><p>nml_file: string[<strong>optionnal</strong>], namelist file of the case, default is
+<code class="docutils literal notranslate"><span class="pre">TEST_CASES/&lt;CASE&gt;/croco_&lt;CASE&gt;.nml</span></code></p></li>
+<li><p>cppdefs_file: string[<strong>optionnal</strong>], pre-resolved single-case cppdefs.h to
+use for the build, default is <code class="docutils literal notranslate"><span class="pre">TEST_CASES/&lt;CASE&gt;/cppdefs_&lt;CASE&gt;.h</span></code></p></li>
+<li><p>param_file: string[<strong>optionnal</strong>], pre-resolved single-case param.h to use
+for the build, default is <code class="docutils literal notranslate"><span class="pre">TEST_CASES/&lt;CASE&gt;/param_&lt;CASE&gt;.h</span></code></p></li>
+<li><p>unsupported: list of strings[<strong>optionnal</strong>], list of unsupported option or
+variant (example : [“restart”,”openmp”]).</p></li>
+<li><p>cppkeys: dict[<strong>optionnal</strong>], to list cppkeys to activate or deactivate for
+this case.</p></li>
+</ul>
+</section>
+<section id="variant">
+<h3><span class="section-number">17.1.4.3. </span>Variant<a class="headerlink" href="#variant" title="Link to this heading">#</a></h3>
+<p>Each variant can contains the following keys :</p>
+<ul class="simple">
+<li><p>configure: variant options to add to the configure command line</p></li>
+<li><p>tuning_familly: “gnu”, “intel” or “nvfortran”</p></li>
+<li><p>environ : if a specific environment variable is needed</p></li>
+<li><p>command_prefix : if a prefix is needed</p></li>
+<li><p>unpack : to avoid to repeat for each threads number variables can be unpacked
+at runtime (See also <a class="reference internal" href="#variable"><span class="std std-ref">Variables</span></a>)</p></li>
+<li><p>requires : to defined the number of cpu/gpu needed</p></li>
+</ul>
+<p>Sequential, mpi-<em>, openmp-</em> and openacc variants are already defined,
+in config.d/variants directory.</p>
+</section>
+<section id="host">
+<span id="host-config-file"></span><h3><span class="section-number">17.1.4.4. </span>Host<a class="headerlink" href="#host" title="Link to this heading">#</a></h3>
+<p>Each host configuration can contains the following keys :</p>
+<ul class="simple">
+<li><p>resources: to list the cpu and gpu available on the host</p></li>
+<li><p>tuning: to list options [extra, standard, debug, mpi_option] for gnu, intel
+and nvfortran</p></li>
+<li><p>environ[<strong>optionnal</strong>]: if you need specific variable</p></li>
+<li><p>hwloc_bind[<strong>optionnal</strong>]: if you need options for openmp or mpi</p></li>
+</ul>
+<p>A default configuraion is given in config.jsonc in host &#64;default.</p>
+</section>
+<section id="case-configuration-patching">
+<span id="patching-files"></span><h3><span class="section-number">17.1.4.5. </span>Case Configuration patching<a class="headerlink" href="#case-configuration-patching" title="Link to this heading">#</a></h3>
+<p>You will notice in the cases configuration files (<cite>config.d/cases/*</cite>) that there
+is a patching part which explain how to modify the CROCO
+configuration files to get the case setted up.</p>
+<p>As an example, the patching to increase the domain size can be done by :</p>
+<div class="highlight-json-object notranslate"><div class="highlight"><pre><span></span><span class="nt">"patches"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="c1">// Define a file to patch</span>
+<span class="nt">"param.h"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Patch mode</span>
+<span class="w">    </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"replace"</span><span class="p">,</span>
+<span class="w">    </span><span class="c1">// What to replace (expected to be present)</span>
+<span class="w">    </span><span class="nt">"what"</span><span class="p">:</span><span class="w">    </span><span class="s2">"      integer, parameter :: LLm0 = 60"</span><span class="p">,</span>
+<span class="w">    </span><span class="c1">// By what to replace</span>
+<span class="w">    </span><span class="nt">"by"</span><span class="p">:</span><span class="w">      </span><span class="s2">"      integer, parameter :: LLm0 = 200"</span><span class="p">,</span>
+<span class="w">    </span><span class="c1">// Description to be printed in the terminal when applied</span>
+<span class="w">    </span><span class="nt">"descr"</span><span class="p">:</span><span class="w">   </span><span class="s2">"Set LLm0 = 200"</span>
+<span class="p">},</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>It can also contains an array of patch elements if needs to change
+several things in the same file.</p>
+<p>Example :</p>
+<div class="highlight-json-object notranslate"><div class="highlight"><pre><span></span><span class="nt">"patches"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Change the size of the mesh</span>
+<span class="w">    </span><span class="nt">"param.h"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span>
+<span class="w">        </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"replace"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"what"</span><span class="p">:</span><span class="w">    </span><span class="s2">"      integer, parameter :: LLm0 = 60"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"by"</span><span class="p">:</span><span class="w">      </span><span class="s2">"      integer, parameter :: LLm0 = 200"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"descr"</span><span class="p">:</span><span class="w">   </span><span class="s2">"Set LLm0 = 200"</span>
+<span class="w">    </span><span class="p">},{</span>
+<span class="w">        </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"replace"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"what"</span><span class="p">:</span><span class="w">    </span><span class="s2">"      integer, parameter :: MMm0 = 50"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"by"</span><span class="p">:</span><span class="w">      </span><span class="s2">"      integer, parameter :: MMm0 = 200"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"descr"</span><span class="p">:</span><span class="w">   </span><span class="s2">"Set MMm0 = 200"</span>
+<span class="w">    </span><span class="p">}],</span>
+<span class="w">    </span><span class="c1">// Change the time step in the case namelist</span>
+<span class="w">    </span><span class="nt">"TEST_CASES/BASIN/croco_BASIN.nml"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"replace"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"what"</span><span class="p">:</span><span class="w">    </span><span class="s2">" dt = 9600"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"by"</span><span class="p">:</span><span class="w">      </span><span class="s2">" dt = 2400"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"descr"</span><span class="p">:</span><span class="w">   </span><span class="s2">"Set stepping (dt=2400)"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+</div>
+<p>Available mode of patching are :</p>
+<ul class="simple">
+<li><p>replace</p></li>
+<li><p>insert-before</p></li>
+<li><p>insert-after</p></li>
+<li><p>insert-after-before</p></li>
+<li><p>insert-at-begin</p></li>
+<li><p>insert-at-end</p></li>
+</ul>
+<p>Each patch must be filled with a dictionnary called <cite>rule</cite> with the following
+keys :</p>
+<ul class="simple">
+<li><p>“mode” (str, required): One of listed modes above.</p></li>
+<li><p>“what” (str, required): The line to match (after normalization) for certain
+operations.</p></li>
+<li><p>“by” (str): Line used in ‘replace’ mode.</p></li>
+<li><p>“insert” (str or list): Line(s) to insert in ‘insert-before’, ‘insert-after’,
+‘insert-after-before’ modes.</p></li>
+<li><p>“after” (str, required for ‘insert-after-before’): The line after which to
+insert.</p></li>
+<li><p>“before” (str, required for ‘insert-after-before’): The line before which to
+insert.</p></li>
+<li><p>“descr” (str, optional): Description of the rule for logging</p></li>
+</ul>
+</section>
+<section id="variables-in-variant-configuration">
+<span id="variable"></span><h3><span class="section-number">17.1.4.6. </span>Variables in variant configuration<a class="headerlink" href="#variables-in-variant-configuration" title="Link to this heading">#</a></h3>
+<p>You might notice in the configuration file the use of some variables to be
+replaced at parsing time on the form of : <cite>{tuning.gnu}</cite> or <cite>{task}</cite>.</p>
+<p>It avoids duplicating too many entries in the file (ex: mpi-2, mpi-4, mpi-8…).</p>
+<p>You will mostly find them at two places :</p>
+<ul class="simple">
+<li><p>On the cases to unpack kind of template not to fully duplicate all cases for
+OpenMP and MPI.</p></li>
+<li><p>To inject some values from <cite>host</cite> into the <cite>jobcomp-configure</cite> call.</p></li>
+<li><p>To inject the mpi extra options in <cite>command_prefix</cite>.</p></li>
+</ul>
+</section>
+</section>
+<section id="not-implemented-yet">
+<h2><span class="section-number">17.1.5. </span>Not implemented yet<a class="headerlink" href="#not-implemented-yet" title="Link to this heading">#</a></h2>
+<p>The script can not perform XIOS and coupled cases using OASIS yet.</p>
+<p>Theses features are planned to be add in the future.</p>
+</section>
+<section id="frequently-asked-questions-faq">
+<h2><span class="section-number">17.1.6. </span>Frequently Asked Questions (FAQ)<a class="headerlink" href="#frequently-asked-questions-faq" title="Link to this heading">#</a></h2>
+<p>Below are some frequently asked questions about the CROCO test script.</p>
+<section id="can-i-use-intel-compiler">
+<h3><span class="section-number">17.1.6.1. </span>Can I use intel compiler ?<a class="headerlink" href="#can-i-use-intel-compiler" title="Link to this heading">#</a></h3>
+<p>Yes you can, you will only have to check the tuning option for intel are given
+in host file and that the variant you used have the “tuning_familly”: “intel”.
+And of course intel compiler must be available in the host you used.</p>
+</section>
+<section id="does-cvtk-option-available-with-debug-and-restart">
+<h3><span class="section-number">17.1.6.2. </span>Does –cvtk option available with –debug and –restart ?<a class="headerlink" href="#does-cvtk-option-available-with-debug-and-restart" title="Link to this heading">#</a></h3>
+<p>Yes you can run tests with all these options at the same time. Therefore,
+if the run failed due to non reproducibility or non restartability with
+<code class="docutils literal notranslate"><span class="pre">--cvtk</span></code> option, the <code class="docutils literal notranslate"><span class="pre">--continue</span></code> or <code class="docutils literal notranslate"><span class="pre">--report</span></code> options will not work
+and the script will exit at the first fail.</p>
+</section>
+<section id="how-can-i-run-a-simple-analytical-case">
+<h3><span class="section-number">17.1.6.3. </span>How can I run a simple analytical case ?<a class="headerlink" href="#how-can-i-run-a-simple-analytical-case" title="Link to this heading">#</a></h3>
+<p>One of the most simple use of the script is :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>-c<span class="w"> </span>BASIN<span class="w"> </span>-v<span class="w"> </span>sequential
+</pre></div>
+</div>
+<p>This command is running the BASIN case in sequential.
+If you encounter errors, check if the default host is corresponding to
+your machine. If not, you can configure your own host.
+See also :
+<a class="reference internal" href="#configure-your-host"><span class="std std-ref">host</span></a></p>
+<p>For a list of available analytical cases, you can search in config.d/cases
+the JSONC files for each configurations.</p>
+<p>You can also search in the <a class="reference internal" href="model.test_cases.html#testcasesreview"><span class="std std-ref">review of test cases</span></a>.</p>
+</section>
+<section id="how-can-i-run-a-realist-case">
+<h3><span class="section-number">17.1.6.4. </span>How can I run a realist case ?<a class="headerlink" href="#how-can-i-run-a-realist-case" title="Link to this heading">#</a></h3>
+<p>Code is provide with realist configurations defined in files
+regional.jsonc and coastal.jsonc.
+To run them, you will need external datasets available at the url
+<a class="reference external" href="https://data-croco.ifremer.fr/CI/CI_CROCO.tar.gz">https://data-croco.ifremer.fr/CI/CI_CROCO.tar.gz</a>.</p>
+<p>Once you have download the archive, extract it and put in
+<code class="docutils literal notranslate"><span class="pre">--data-root-path</span></code> the path toward the directory</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bench-croco.py<span class="w"> </span>-c<span class="w"> </span>BENGUELA_LR*,VILAINE<span class="w"> </span>-v<span class="w"> </span>mpi-4<span class="w"> </span>--data-root-path<span class="w"> </span>/my/data/path
+</pre></div>
+</div>
+<p>See also : <a class="reference internal" href="#data-root-path"><span class="std std-ref">data_root_path</span></a></p>
+</section>
+<section id="can-i-define-a-new-test-based-on-an-existing-configuration">
+<h3><span class="section-number">17.1.6.5. </span>Can I define a new test based on an existing configuration ?<a class="headerlink" href="#can-i-define-a-new-test-based-on-an-existing-configuration" title="Link to this heading">#</a></h3>
+<p>Yes.</p>
+<p>If your configuration fit with one already provided in the TEST_CASES
+directory, you will need to add your sub-test in the jsonc file corresponding
+to the configuration (example basin.jsonc or canyon.jsonc). Then you will
+have to complete the <a class="reference internal" href="#case-config-file"><span class="std std-ref">case config file</span></a>.</p>
+<p>For example, you can choose wich cppkeys you want to activate or deactivate</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">"cppkeys"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">"FRC_BRY"</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+    <span class="s2">"BULK_FLUX"</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+    <span class="s2">"GLS_MIXING"</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+    <span class="s2">"LMD_MIXING"</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<p>You can also specify other setup files (namelist, cppdefs.h or param.h) if
+the default ones for this configuration do not fit your needs.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">"nml_file"</span><span class="p">:</span> <span class="s2">"TEST_CASES/MY_CASE/croco_My_awesome_case.nml"</span><span class="p">,</span>
+<span class="s2">"cppdefs_file"</span><span class="p">:</span> <span class="s2">"TEST_CASES/MY_CASE/cppdefs_My_awesome_case.h"</span><span class="p">,</span>
+<span class="s2">"param_file"</span><span class="p">:</span> <span class="s2">"TEST_CASES/MY_CASE/param_My_awesome_case.h"</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>If you need external datasets, do not forget to put the path in</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">"croco_files_path"</span><span class="p">:</span> <span class="s2">"MY_PATH"</span><span class="p">,</span>
+</pre></div>
+</div>
+</section>
+<section id="can-i-define-a-new-test-not-based-on-an-existing-configuration">
+<h3><span class="section-number">17.1.6.6. </span>Can I define a new test NOT based on an existing configuration ?<a class="headerlink" href="#can-i-define-a-new-test-not-based-on-an-existing-configuration" title="Link to this heading">#</a></h3>
+<p>Yes.</p>
+<p>If your test is a whole new configuration, you will have to :</p>
+<ul class="simple">
+<li><p>create a new <code class="docutils literal notranslate"><span class="pre">TEST_CASES/&lt;CASE&gt;/</span></code> subdirectory containing the setup
+files of the case : <code class="docutils literal notranslate"><span class="pre">cppdefs_&lt;CASE&gt;.h</span></code>, <code class="docutils literal notranslate"><span class="pre">param_&lt;CASE&gt;.h</span></code> and
+<code class="docutils literal notranslate"><span class="pre">croco_&lt;CASE&gt;.nml</span></code></p></li>
+<li><p>add corresponding <a class="reference internal" href="#case-config-file"><span class="std std-ref">case config file</span></a> in
+config.d/cases.</p></li>
+</ul>
+</section>
+<section id="how-can-i-get-help">
+<h3><span class="section-number">17.1.6.7. </span>How can I get help ?<a class="headerlink" href="#how-can-i-get-help" title="Link to this heading">#</a></h3>
+<p>For further assistance, refer to the documentation or contact the development
+team.</p>
+</section>
+</section>
+<section id="conclusion">
+<h2><span class="section-number">17.1.7. </span>Conclusion<a class="headerlink" href="#conclusion" title="Link to this heading">#</a></h2>
+<p>This script provides full automation of CROCO tests, simplifying performance
+evaluation and simulation validation.</p>
+<p>For any questions, post on the user forum or contact the development team.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="model.test.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">17. </span>Testing CROCO</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="model.test_cases.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">17.2. </span>Review of test cases</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">17.1.1. Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#requirements">17.1.2. Requirements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage">17.1.3. Usage</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-the-tests">17.1.3.1. Running the tests</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#script-options">17.1.3.2. Script options</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#use-a-specific-configuration-file">17.1.3.2.1. Use a specific configuration file</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#select-cases-variants-host">17.1.3.2.2. Select cases, variants, host</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#select-the-modes-to-run">17.1.3.2.3. Select the modes to run</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#build-options">17.1.3.2.4. Build options</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#run-options">17.1.3.2.5. Run options</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#check-options">17.1.3.2.6. Check options</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-options">17.1.3.2.7. Performance options</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#working-and-results-directories-options">17.1.3.2.8. Working and results directories options</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reporting">17.1.3.2.9. Reporting</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#html-navigation">17.1.3.2.10. Html navigation</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#debug-option">17.1.3.2.11. Debug option</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#restart-option">17.1.3.2.12. Restart option</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-files-structures">17.1.4. Configuration files structures</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#imports">17.1.4.1. Imports</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#case">17.1.4.2. Case</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variant">17.1.4.3. Variant</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#host">17.1.4.4. Host</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#case-configuration-patching">17.1.4.5. Case Configuration patching</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-in-variant-configuration">17.1.4.6. Variables in variant configuration</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#not-implemented-yet">17.1.5. Not implemented yet</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#frequently-asked-questions-faq">17.1.6. Frequently Asked Questions (FAQ)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#can-i-use-intel-compiler">17.1.6.1. Can I use intel compiler ?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#does-cvtk-option-available-with-debug-and-restart">17.1.6.2. Does –cvtk option available with –debug and –restart ?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-can-i-run-a-simple-analytical-case">17.1.6.3. How can I run a simple analytical case ?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-can-i-run-a-realist-case">17.1.6.4. How can I run a realist case ?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#can-i-define-a-new-test-based-on-an-existing-configuration">17.1.6.5. Can I define a new test based on an existing configuration ?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#can-i-define-a-new-test-not-based-on-an-existing-configuration">17.1.6.6. Can I define a new test NOT based on an existing configuration ?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-can-i-get-help">17.1.6.7. How can I get help ?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion">17.1.7. Conclusion</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,820 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Running the model &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=32e37178"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutos/old/tutos.run.additional.croco.in.options';</script>
+    <link rel="icon" href="../../_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../../_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../model.html">Model Documentation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.numerics.html">4. Numerics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.timestepping.html">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.parallel.html">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.river.html">9. Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.tide.html">10. Tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.stogen.html">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../model/model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.modules.obst.html">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.coupling.html">15. Coupling CROCO with other models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.coupling.codechart.html">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.diag.html">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.test.html">17. Testing CROCO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.bench.html">17.1. Test Script</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../model/model.test_cases.html">17.2. Review of test cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.sediment.html">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.appendices.html">18. Appendices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.appendices.cppdefs.h.html">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutos.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.07.compil.html">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.17.NBQ.html">16. NBQ Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.17.NBQ1.html">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.18.coupling.html">17. Coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../ref.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/tutos/old/tutos.run.additional.croco.in.options.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Running the model</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#edit-croco-in">Edit croco.in</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="running-the-model">
+<h1>Running the model<a class="headerlink" href="#running-the-model" title="Link to this heading">#</a></h1>
+<section id="edit-croco-in">
+<h2>Edit croco.in<a class="headerlink" href="#edit-croco-in" title="Link to this heading">#</a></h2>
+<ul>
+<li><p>You can eventually adjust some parameters:</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">rho0</span><span class="p">:</span>
+      <span class="mf">1025.</span><span class="n">d0</span>
+
+<span class="n">lateral_visc</span><span class="p">:</span>   <span class="n">VISC2</span><span class="p">,</span>    <span class="n">VISC4</span>    <span class="p">[</span><span class="n">m</span><span class="o">^</span><span class="mi">2</span><span class="o">/</span><span class="n">sec</span> <span class="k">for</span> <span class="nb">all</span><span class="p">]</span>
+                 <span class="mf">0.</span>       <span class="mf">0.</span>
+
+<span class="n">tracer_diff2</span><span class="p">:</span> <span class="n">TNU2</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">NT</span><span class="p">)</span>           <span class="p">[</span><span class="n">m</span><span class="o">^</span><span class="mi">2</span><span class="o">/</span><span class="n">sec</span> <span class="k">for</span> <span class="nb">all</span><span class="p">]</span>
+               <span class="mi">30</span><span class="o">*</span><span class="mf">0.</span><span class="n">d0</span>
+
+<span class="n">tracer_diff4</span><span class="p">:</span> <span class="n">TNU4</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">NT</span><span class="p">)</span>           <span class="p">[</span><span class="n">m</span><span class="o">^</span><span class="mi">4</span><span class="o">/</span><span class="n">sec</span> <span class="k">for</span> <span class="nb">all</span><span class="p">]</span>
+               <span class="mi">30</span><span class="o">*</span><span class="mf">0.</span><span class="n">d11</span>
+
+<span class="n">vertical_mixing</span><span class="p">:</span> <span class="n">Akv_bak</span><span class="p">,</span> <span class="n">Akt_bak</span> <span class="p">[</span><span class="n">m</span><span class="o">^</span><span class="mi">2</span><span class="o">/</span><span class="n">sec</span><span class="p">]</span>
+                   <span class="mf">0.</span><span class="n">d0</span>    <span class="mi">30</span><span class="o">*</span><span class="mf">0.</span><span class="n">d0</span>
+
+<span class="n">bottom_drag</span><span class="p">:</span>     <span class="n">RDRG</span> <span class="p">[</span><span class="n">m</span><span class="o">/</span><span class="n">s</span><span class="p">],</span>  <span class="n">RDRG2</span><span class="p">,</span>  <span class="n">Zob</span> <span class="p">[</span><span class="n">m</span><span class="p">],</span>  <span class="n">Cdb_min</span><span class="p">,</span> <span class="n">Cdb_max</span>
+                 <span class="mf">3.0</span><span class="n">d</span><span class="o">-</span><span class="mi">04</span>      <span class="mf">0.</span><span class="n">d</span><span class="o">-</span><span class="mi">3</span>    <span class="mf">0.</span><span class="n">d</span><span class="o">-</span><span class="mi">3</span>     <span class="mf">1.</span><span class="n">d</span><span class="o">-</span><span class="mi">4</span>    <span class="mf">1.</span><span class="n">d</span><span class="o">-</span><span class="mi">1</span>
+
+<span class="n">gamma2</span><span class="p">:</span>
+                 <span class="mf">1.</span><span class="n">d0</span>
+
+<span class="n">sponge</span><span class="p">:</span>          <span class="n">X_SPONGE</span> <span class="p">[</span><span class="n">m</span><span class="p">],</span>    <span class="n">V_SPONGE</span> <span class="p">[</span><span class="n">m</span><span class="o">^</span><span class="mi">2</span><span class="o">/</span><span class="n">sec</span><span class="p">]</span>
+                    <span class="n">XXX</span>               <span class="n">XXX</span>
+
+<span class="n">nudg_cof</span><span class="p">:</span>    <span class="n">TauT_in</span><span class="p">,</span> <span class="n">TauT_out</span><span class="p">,</span> <span class="n">TauM_in</span><span class="p">,</span> <span class="n">TauM_out</span>  <span class="p">[</span><span class="n">days</span> <span class="k">for</span> <span class="nb">all</span><span class="p">]</span>
+                <span class="mf">1.</span>      <span class="mf">360.</span>      <span class="mf">3.</span>      <span class="mf">360.</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>You can evenutally set different diagnostic outputs:</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">diagnostics</span><span class="p">:</span>   <span class="n">ldefdia</span>   <span class="n">nwrtdia</span>    <span class="n">nrpfdia</span> <span class="o">/</span><span class="n">filename</span>
+                  <span class="n">T</span>        <span class="mi">72</span>         <span class="mi">0</span>
+    <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_dia</span><span class="o">.</span><span class="n">nc</span>
+
+<span class="n">diag_avg</span><span class="p">:</span> <span class="n">ldefdia_avg</span>  <span class="n">ntsdia_avg</span>  <span class="n">nwrtdia_avg</span>  <span class="n">nprfdia_avg</span> <span class="o">/</span><span class="n">filename</span>
+               <span class="n">T</span>          <span class="mi">1</span>           <span class="mi">72</span>            <span class="mi">0</span>
+    <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_dia_avg</span><span class="o">.</span><span class="n">nc</span>
+
+<span class="n">diag3D_history_fields</span><span class="p">:</span>    <span class="n">diag_tracers3D</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">NT</span><span class="p">)</span>
+                            <span class="mi">30</span><span class="o">*</span><span class="n">T</span>
+
+<span class="n">diag2D_history_fields</span><span class="p">:</span>    <span class="n">diag_tracers2D</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">NT</span><span class="p">)</span>
+                            <span class="mi">30</span><span class="o">*</span><span class="n">T</span>
+
+<span class="n">diag3D_average_fields</span><span class="p">:</span>    <span class="n">diag_tracers3D_avg</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">NT</span><span class="p">)</span>
+                            <span class="mi">30</span><span class="o">*</span><span class="n">T</span>
+
+<span class="n">diag2D_average_fields</span><span class="p">:</span>    <span class="n">diag_tracers2D_avg</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">NT</span><span class="p">)</span>
+                            <span class="mi">30</span><span class="o">*</span><span class="n">T</span>
+
+<span class="n">diagnosticsM</span><span class="p">:</span>   <span class="n">ldefdiaM</span>   <span class="n">nwrtdiaM</span>    <span class="n">nrpfdiaM</span> <span class="o">/</span><span class="n">filename</span>
+                   <span class="n">T</span>          <span class="mi">72</span>          <span class="mi">0</span>
+    <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_diaM</span><span class="o">.</span><span class="n">nc</span>
+
+<span class="n">diagM_avg</span><span class="p">:</span> <span class="n">ldefdiaM_avg</span>  <span class="n">ntsdiaM_avg</span>  <span class="n">nwrtdiaM_avg</span>  <span class="n">nprfdiaM_avg</span> <span class="o">/</span><span class="n">filename</span>
+               <span class="n">T</span>          <span class="mi">1</span>           <span class="mi">72</span>            <span class="mi">0</span>
+    <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_diaM_avg</span><span class="o">.</span><span class="n">nc</span>
+
+<span class="n">diagM_history_fields</span><span class="p">:</span> <span class="n">diag_momentum</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">)</span>
+                            <span class="n">T</span> <span class="n">T</span>
+
+<span class="n">diagM_average_fields</span><span class="p">:</span> <span class="n">diag_momentum_avg</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">)</span>
+                            <span class="n">T</span> <span class="n">T</span>
+
+
+<span class="n">diags_vrt</span><span class="p">:</span>   <span class="n">ldefdiags_vrt</span><span class="p">,</span> <span class="n">nwrtdiags_vrt</span><span class="p">,</span> <span class="n">nrpfdiags_vrt</span> <span class="o">/</span><span class="n">filename</span>
+                   <span class="n">T</span>          <span class="mi">72</span>        <span class="mi">0</span>
+    <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_diags_vrt</span><span class="o">.</span><span class="n">nc</span>
+
+<span class="n">diags_vrt_avg</span><span class="p">:</span> <span class="n">ldefdiags_vrt_avg</span>  <span class="n">ntsdiags_vrt_avg</span>  <span class="n">nwrtdiags_vrt_avg</span>  <span class="n">nprfdiags_vrt_avg</span> <span class="o">/</span><span class="n">filename</span>
+               <span class="n">T</span>          <span class="mi">1</span>          <span class="mi">72</span>          <span class="mi">0</span>
+    <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_diags_vrt_avg</span><span class="o">.</span><span class="n">nc</span>
+
+<span class="n">diags_vrt_history_fields</span><span class="p">:</span> <span class="n">diags_vrt</span>
+                            <span class="n">T</span>
+
+<span class="n">diags_vrt_average_fields</span><span class="p">:</span> <span class="n">diags_vrt_avg</span>
+                            <span class="n">T</span>
+
+
+<span class="n">diags_ek</span><span class="p">:</span>   <span class="n">ldefdiags_ek</span><span class="p">,</span> <span class="n">nwrtdiags_ek</span><span class="p">,</span> <span class="n">nrpfdiags_ek</span> <span class="o">/</span><span class="n">filename</span>
+                   <span class="n">T</span>          <span class="mi">72</span>        <span class="mi">0</span>
+    <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_diags_ek</span><span class="o">.</span><span class="n">nc</span>
+
+<span class="n">diags_ek_avg</span><span class="p">:</span> <span class="n">ldefdiags_ek_avg</span>  <span class="n">ntsdiags_ek_avg</span>  <span class="n">nwrtdiags_ek_avg</span>  <span class="n">nprfdiags_ek_avg</span> <span class="o">/</span><span class="n">filename</span>
+               <span class="n">T</span>          <span class="mi">1</span>           <span class="mi">72</span>          <span class="mi">0</span>
+    <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_diags_ek_avg</span><span class="o">.</span><span class="n">nc</span>
+
+<span class="n">diags_ek_history_fields</span><span class="p">:</span> <span class="n">diags_ek</span>
+                            <span class="n">T</span>
+
+<span class="n">diags_ek_average_fields</span><span class="p">:</span> <span class="n">diags_ek_avg</span>
+                            <span class="n">T</span>
+
+<span class="n">surf</span><span class="p">:</span>   <span class="n">ldefsurf</span><span class="p">,</span> <span class="n">nwrtsurf</span><span class="p">,</span> <span class="n">nrpfsurf</span> <span class="o">/</span><span class="n">filename</span>
+                   <span class="n">T</span>          <span class="mi">4</span>        <span class="mi">0</span>
+    <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_surf</span><span class="o">.</span><span class="n">nc</span>
+
+<span class="n">surf_avg</span><span class="p">:</span> <span class="n">ldefsurf_avg</span>  <span class="n">ntssurf_avg</span>  <span class="n">nwrtsurf_avg</span>  <span class="n">nprfsurf_avg</span> <span class="o">/</span><span class="n">filename</span>
+               <span class="n">T</span>          <span class="mi">1</span>           <span class="mi">4</span>          <span class="mi">0</span>
+    <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_surf_avg</span><span class="o">.</span><span class="n">nc</span>
+
+<span class="n">surf_history_fields</span><span class="p">:</span> <span class="n">surf</span>
+                            <span class="n">T</span>
+
+<span class="n">surf_average_fields</span><span class="p">:</span> <span class="n">surf_avg</span>
+                            <span class="n">T</span>
+
+
+<span class="n">diags_pv</span><span class="p">:</span>   <span class="n">ldefdiags_pv</span><span class="p">,</span> <span class="n">nwrtdiags_pv</span><span class="p">,</span> <span class="n">nrpfdiags_pv</span> <span class="o">/</span><span class="n">filename</span>
+                   <span class="n">T</span>          <span class="mi">72</span>        <span class="mi">0</span>
+    <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_diags_pv</span><span class="o">.</span><span class="n">nc</span>
+
+<span class="n">diags_pv_avg</span><span class="p">:</span> <span class="n">ldefdiags_pv_avg</span>  <span class="n">ntsdiags_pv_avg</span>  <span class="n">nwrtdiags_pv_avg</span>  <span class="n">nprfdiags_pv_avg</span> <span class="o">/</span><span class="n">filename</span>
+               <span class="n">T</span>          <span class="mi">1</span>           <span class="mi">72</span>          <span class="mi">0</span>
+    <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_diags_pv_avg</span><span class="o">.</span><span class="n">nc</span>
+
+<span class="n">diags_pv_history_fields</span><span class="p">:</span> <span class="n">diags_pv</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">NT</span><span class="p">)</span>
+                            <span class="mi">30</span><span class="o">*</span><span class="n">T</span>
+
+<span class="n">diags_pv_average_fields</span><span class="p">:</span> <span class="n">diags_pv_avg</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">NT</span><span class="p">)</span>
+                            <span class="mi">30</span><span class="o">*</span><span class="n">T</span>
+
+
+<span class="n">diags_eddy</span><span class="p">:</span>   <span class="n">ldefdiags_eddy</span><span class="p">,</span> <span class="n">nwrtdiags_eddy</span><span class="p">,</span> <span class="n">nrpfdiags_eddy</span> <span class="o">/</span><span class="n">filename</span>
+                   <span class="n">T</span>          <span class="mi">72</span>        <span class="mi">0</span>
+    <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_diags_eddy</span><span class="o">.</span><span class="n">nc</span>
+
+<span class="n">diags_eddy_avg</span><span class="p">:</span> <span class="n">ldefdiags_eddy_avg</span>  <span class="n">ntsdiags_eddy_avg</span>  <span class="n">nwrtdiags_eddy_avg</span>  <span class="n">nprfdiags_eddy_avg</span> <span class="o">/</span><span class="n">filename</span>
+               <span class="n">T</span>          <span class="mi">1</span>           <span class="mi">72</span>          <span class="mi">0</span>
+    <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_diags_eddy_avg</span><span class="o">.</span><span class="n">nc</span>
+
+<span class="n">diags_eddy_history_fields</span><span class="p">:</span> <span class="n">diags_eddy</span>
+                            <span class="n">T</span>
+
+<span class="n">diags_eddy_average_fields</span><span class="p">:</span> <span class="n">diags_eddy_avg</span>
+                            <span class="n">T</span>
+
+
+<span class="n">diagnostics_bio</span><span class="p">:</span>   <span class="n">ldefdiabio</span>   <span class="n">nwrtdiabio</span>    <span class="n">nrpfdiabio</span> <span class="o">/</span><span class="n">filename</span>
+                        <span class="n">T</span>          <span class="mi">72</span>             <span class="mi">0</span>
+    <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_diabio</span><span class="o">.</span><span class="n">nc</span>
+
+<span class="n">diagbio_avg</span><span class="p">:</span> <span class="n">ldefdiabio_avg</span>  <span class="n">ntsdiabio_avg</span>  <span class="n">nwrtdiabio_avg</span>  <span class="n">nprfdiabio_avg</span> <span class="o">/</span><span class="n">filename</span>
+                  <span class="n">T</span>              <span class="mi">1</span>              <span class="mi">72</span>              <span class="mi">0</span>
+    <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_diabio_avg</span><span class="o">.</span><span class="n">nc</span>
+
+<span class="n">diagbioFlux_history_fields</span><span class="p">:</span>    <span class="n">wrtdiabioFlux</span>
+                                 <span class="mi">50</span><span class="o">*</span><span class="n">T</span>
+
+<span class="n">diagbioVSink_history_fields</span><span class="p">:</span>   <span class="n">wrtdiabioVSink</span>
+                                 <span class="mi">50</span><span class="o">*</span><span class="n">T</span>
+
+<span class="n">diagbioGasExc_history_fields</span><span class="p">:</span>  <span class="n">wrtdiabioGasExc</span>
+                                 <span class="mi">50</span><span class="o">*</span><span class="n">T</span>
+
+<span class="n">diagbioFlux_average_fields</span><span class="p">:</span>    <span class="n">wrtdiabioFlux_avg</span>
+                                  <span class="mi">50</span><span class="o">*</span><span class="n">T</span>
+
+<span class="n">diagbioVSink_average_fields</span><span class="p">:</span>   <span class="n">wrtdiabioVSink_avg</span>
+                                  <span class="mi">50</span><span class="o">*</span><span class="n">T</span>
+
+<span class="n">diagbioGasExc_average_fields</span><span class="p">:</span>  <span class="n">wrtdiabioGasExc_avg</span>
+                                  <span class="mi">50</span><span class="o">*</span><span class="n">T</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>If you use a biology forcing file:</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">biology</span><span class="p">:</span>   <span class="n">forcing</span> <span class="n">file</span>
+             <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_frcbio</span><span class="o">.</span><span class="n">nc</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>If you use the sediment module, you need to specify namelist file:</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sediments</span><span class="p">:</span> <span class="nb">input</span> <span class="n">file</span>
+           <span class="n">sediment</span><span class="o">.</span><span class="ow">in</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>Choose which variables to output (T or F flag) for sediment module and bottom boundary layer:</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sediment_history_fields</span><span class="p">:</span> <span class="n">bed_thick</span> <span class="n">bed_poros</span> <span class="n">bed_fra</span><span class="p">(</span><span class="n">sand</span><span class="p">,</span><span class="n">silt</span><span class="p">)</span>
+                            <span class="mi">20</span><span class="o">*</span><span class="n">F</span>
+
+<span class="n">bbl_history_fields</span><span class="p">:</span> <span class="n">Abed</span> <span class="n">Hripple</span> <span class="n">Lripple</span> <span class="n">Zbnot</span> <span class="n">Zbapp</span> <span class="n">Bostrw</span>
+                     <span class="n">T</span>      <span class="n">F</span>       <span class="n">F</span>      <span class="n">T</span>     <span class="n">F</span>     <span class="n">T</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>If you are using station:</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">stations</span><span class="p">:</span> <span class="n">LDEFSTA</span><span class="p">,</span> <span class="n">NSTA</span><span class="p">,</span> <span class="n">NRPFSTA</span> <span class="o">/</span> <span class="n">inpname</span><span class="p">,</span> <span class="n">hisname</span>
+             <span class="n">T</span>      <span class="mi">400</span>      <span class="mi">0</span>
+                                    <span class="n">stations</span><span class="o">.</span><span class="ow">in</span>
+     <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">stations</span><span class="o">.</span><span class="n">nc</span>
+<span class="n">station_fields</span><span class="p">:</span>  <span class="n">Grdvar</span> <span class="n">Temp</span> <span class="n">Salt</span> <span class="n">Rho</span> <span class="n">Vel</span>
+                   <span class="n">T</span>     <span class="n">T</span>    <span class="n">T</span>    <span class="n">T</span>   <span class="n">T</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>To add rivers in your domain:</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">psource</span><span class="p">:</span>   <span class="n">Nsrc</span>  <span class="n">Isrc</span>  <span class="n">Jsrc</span>  <span class="n">Dsrc</span>  <span class="n">Qbar</span> <span class="p">[</span><span class="n">m3</span><span class="o">/</span><span class="n">s</span><span class="p">]</span>    <span class="n">Lsrc</span>        <span class="n">Tsrc</span>
+            <span class="mi">2</span>
+                  <span class="mi">3</span>    <span class="mi">54</span>     <span class="mi">1</span>    <span class="mf">200.</span>            <span class="n">T</span> <span class="n">T</span>      <span class="mf">5.</span> <span class="mf">0.</span>
+                  <span class="mi">3</span>    <span class="mi">40</span>     <span class="mi">0</span>    <span class="mf">200.</span>            <span class="n">T</span> <span class="n">T</span>      <span class="mf">5.</span> <span class="mf">0.</span>
+
+<span class="n">psource_ncfile</span><span class="p">:</span>   <span class="n">Nsrc</span>  <span class="n">Isrc</span>  <span class="n">Jsrc</span>  <span class="n">Dsrc</span> <span class="n">qbardir</span>  <span class="n">Lsrc</span>  <span class="n">Tsrc</span>   <span class="n">runoff</span> <span class="n">file</span> <span class="n">name</span>
+    <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_runoff</span><span class="o">.</span><span class="n">nc</span>
+                 <span class="mi">2</span>
+                        <span class="mi">24</span>  <span class="mi">35</span>  <span class="mi">0</span>  <span class="o">-</span><span class="mi">1</span>   <span class="mi">30</span><span class="o">*</span><span class="n">T</span>   <span class="mf">5.0</span>  <span class="mf">0.0</span>
+                        <span class="mi">35</span>  <span class="mi">13</span>  <span class="mi">1</span>  <span class="o">-</span><span class="mi">1</span>   <span class="mi">30</span><span class="o">*</span><span class="n">T</span>   <span class="mf">5.0</span>  <span class="mf">0.0</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>To use online interpolation of bulk forcing:</p>
+<blockquote>
+<div><div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">online</span><span class="p">:</span>    <span class="n">byear</span>  <span class="n">bmonth</span> <span class="n">recordsperday</span> <span class="n">byearend</span> <span class="n">bmonthend</span> <span class="o">/</span> <span class="n">data</span> <span class="n">path</span>
+           <span class="mi">2000</span>   <span class="mi">1</span>      <span class="mi">4</span>             <span class="mi">2000</span>     <span class="mi">3</span>
+<span class="n">DATA</span><span class="o">/</span><span class="n">CFSR_Benguela_LR</span><span class="o">/</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#edit-croco-in">Edit croco.in</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

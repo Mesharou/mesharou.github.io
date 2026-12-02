@@ -1,0 +1,3005 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>18.1. CPP keys files &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css?v=7f9a90b1" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=32e37178"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'model/model.appendices.cppdefs.h';</script>
+    <link rel="icon" href="../_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="18.2. Parameter files" href="model.appendices.param.h.html" />
+    <link rel="prev" title="18. Appendices" href="model.appendices.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../model.html">Model Documentation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.numerics.html">4. Numerics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.timestepping.html">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.parallel.html">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.river.html">9. Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.tide.html">10. Tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.stogen.html">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.obst.html">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.coupling.html">15. Coupling CROCO with other models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.codechart.html">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.diag.html">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.test.html">17. Testing CROCO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.bench.html">17.1. Test Script</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.test_cases.html">17.2. Review of test cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sediment.html">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="model.appendices.html">18. Appendices</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutos.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.07.compil.html">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.17.NBQ.html">16. NBQ Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.17.NBQ1.html">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.html">17. Coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/model/model.appendices.cppdefs.h.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>CPP keys files</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parallelization-and-i-o-server">18.1.1. Parallelization and I/O Server</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calendar">18.1.2. Calendar</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logging">18.1.3. Logging</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#non-hydrostatic-option">18.1.4. Non-Hydrostatic Option</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nesting-agrif">18.1.5. Nesting (AGRIF)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coupling">18.1.6. Coupling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#open-boundary-conditions-direction-flags">18.1.7. Open Boundary Conditions — Direction Flags</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#open-boundary-conditions-scheme-choices">18.1.8. Open Boundary Conditions — Scheme Choices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tides">18.1.9. Tides</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">18.1.10. Applications</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stochastic-ensemble">18.1.11. Stochastic / Ensemble</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grid-configuration">18.1.12. Grid Configuration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-dynamics">18.1.13. Model Dynamics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#equation-of-state">18.1.14. Equation of State</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lateral-forcing-climatology-open-boundary">18.1.15. Lateral Forcing (Climatology &amp; Open Boundary)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#surface-forcing">18.1.16. Surface Forcing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lateral-momentum-advection">18.1.17. Lateral Momentum Advection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lateral-momentum-mixing">18.1.18. Lateral Momentum Mixing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vertical-momentum-advection">18.1.19. Vertical Momentum Advection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vertical-velocity-advection-w">18.1.20. Vertical Velocity Advection (W)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lateral-tracer-advection">18.1.21. Lateral Tracer Advection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lateral-tracer-mixing">18.1.22. Lateral Tracer Mixing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vertical-tracer-advection">18.1.23. Vertical Tracer Advection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#semi-implicit-vertical-advection">18.1.24. Semi-Implicit Vertical Advection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sponge-layers">18.1.25. Sponge Layers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bottom-stress">18.1.26. Bottom Stress</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vertical-mixing">18.1.27. Vertical Mixing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wave-current-interactions">18.1.28. Wave-Current Interactions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wave-maker">18.1.29. Wave Maker</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bottom-forcing">18.1.30. Bottom Forcing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analytical-forcing">18.1.31. Analytical Forcing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#point-sources-rivers">18.1.32. Point Sources — Rivers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#input-output">18.1.33. Input / Output</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#restart">18.1.34. Restart</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diagnostics">18.1.35. Diagnostics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#biology">18.1.36. Biology</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stations-output">18.1.37. Stations Output</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usgs-sediment-model">18.1.38. USGS Sediment Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mustang-sediment-model">18.1.39. MUSTANG Sediment Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bottom-boundary-layer-bbl-options">18.1.40. Bottom Boundary Layer (BBL) Options</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="cpp-keys-files">
+<span id="cppdefs"></span><h1><span class="section-number">18.1. </span>CPP keys files<a class="headerlink" href="#cpp-keys-files" title="Link to this heading">#</a></h1>
+<p>This file defines the CPP keys used by the C-preprocessor when
+compiling CROCO.
+The C-preprocessor selects the different parts of the Fortran
+code that must be compiled depending on the defined CPP options.
+These options are separated into two parts:
+the basic option keys in <code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code>
+and the advanced options keys in <code class="docutils literal notranslate"><span class="pre">cppdefs_dev.h</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A key listed with a parent key in the <strong>Requires</strong> column is only meaningful when
+that parent key is defined. Keys noted as “auto-derived” in the <strong>Description</strong>
+column are automatically derived from other keys and should not be set directly.</p>
+</div>
+<section id="parallelization-and-i-o-server">
+<h2><span class="section-number">18.1.1. </span>Parallelization and I/O Server<a class="headerlink" href="#parallelization-and-i-o-server" title="Link to this heading">#</a></h2>
+<p>Only one of <code class="docutils literal notranslate"><span class="pre">OPENMP</span></code> / <code class="docutils literal notranslate"><span class="pre">MPI</span></code> / <code class="docutils literal notranslate"><span class="pre">OPENACC</span></code> may be defined at a time.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OPENMP</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Open-MP shared-memory parallelism</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MPI</span></code></p></td>
+<td><p>/</p></td>
+<td><p>MPI distributed-memory parallelism</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PARALLEL_FILES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MPI</span></code></p></td>
+<td><p>Parallel I/O: each MPI task writes its own file</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NC4PAR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MPI</span></code></p></td>
+<td><p>NetCDF-4 parallel I/O (requires HDF5/NC4)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MPI_NOLAND</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MPI</span></code></p></td>
+<td><p>Skip land-only tiles (load balancing)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MPI_TIME</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MPI</span></code></p></td>
+<td><p>Time MPI communications</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">XIOS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MPI</span></code></p></td>
+<td><p>Use the external XIOS I/O server (needs MPI)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OPENACC</span></code></p></td>
+<td><p>/</p></td>
+<td><p>OpenACC GPU</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Output :</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FILLVAL</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Write fill value in masked land points</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="calendar">
+<h2><span class="section-number">18.1.2. </span>Calendar<a class="headerlink" href="#calendar" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">USE_CALENDAR</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Absolute date/time mode</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="logging">
+<h2><span class="section-number">18.1.3. </span>Logging<a class="headerlink" href="#logging" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LOGFILE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Redirect STDOUT to a dedicated <code class="docutils literal notranslate"><span class="pre">croco.log</span></code> file</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="non-hydrostatic-option">
+<h2><span class="section-number">18.1.4. </span>Non-Hydrostatic Option<a class="headerlink" href="#non-hydrostatic-option" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NBQ</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Non-Boussinesq (non-hydrostatic) solver</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NBQ_PRECISE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NBQ</span></code></p></td>
+<td><p>More precise NBQ time-stepping (slower)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NOT_NBQ_AM4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NBQ</span></code></p></td>
+<td><p>Disable AM4 time filter in the NBQ solver</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ACOUSTIC_FORCING</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NBQ</span></code></p></td>
+<td><p>Activate acoustic source forcing in NBQ mode (ACOUSTIC test case)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CROCO_QH</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Quasi-hydrostatic option (advanced)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="nesting-agrif">
+<h2><span class="section-number">18.1.5. </span>Nesting (AGRIF)<a class="headerlink" href="#nesting-agrif" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AGRIF</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Adaptive Mesh Refinement / nesting (1-way by default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AGRIF_2WAY</span></code></p></td>
+<td><p>/</p></td>
+<td><p>2-way nesting: update parent solution from child</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="coupling">
+<h2><span class="section-number">18.1.6. </span>Coupling<a class="headerlink" href="#coupling" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">OA_COUPLING</span></code> and <code class="docutils literal notranslate"><span class="pre">OW_COUPLING</span></code> both require OASIS-MCT and MPI.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OA_COUPLING</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Ocean-Atmosphere coupling via OASIS-MCT  (auto-activates <code class="docutils literal notranslate"><span class="pre">READ_PATM</span></code> and <code class="docutils literal notranslate"><span class="pre">OBC_PATM</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OA_GRID_UV</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OA_COUPLING</span></code></p></td>
+<td><p>Interpolate coupling fields on U/V grids</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OW_COUPLING</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Ocean-Wave coupling via OASIS-MCT (WAVEWATCH III)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OW_COUPLING_FULL</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OW_COUPLING</span></code></p></td>
+<td><p>Full wave-current coupling (otherwise one-way)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_SMFLUX</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OW_COUPLING</span></code></p></td>
+<td><p>Apply wave-induced surface momentum flux</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="open-boundary-conditions-direction-flags">
+<h2><span class="section-number">18.1.7. </span>Open Boundary Conditions — Direction Flags<a class="headerlink" href="#open-boundary-conditions-direction-flags" title="Link to this heading">#</a></h2>
+<p>Define the sides of the domain that have open boundaries.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OBC_EAST</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Open eastern boundary</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OBC_WEST</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Open western boundary</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OBC_NORTH</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Open northern boundary</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OBC_SOUTH</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Open southern boundary</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="open-boundary-conditions-scheme-choices">
+<h2><span class="section-number">18.1.8. </span>Open Boundary Conditions — Scheme Choices<a class="headerlink" href="#open-boundary-conditions-scheme-choices" title="Link to this heading">#</a></h2>
+<p>Choose one scheme per variable class (M2, M3, T).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OBC_M2CHARACT</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Characteristic methods for barotropic velocities</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OBC_M2ORLANSKI</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Radiative OBC for barotropic velocities</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OBC_M2SPECIFIED</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Specified (Dirichlet) OBC for barotropic velocities</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OBC_VOLCONS</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Enforce volume conservation at open boundaries  (use with <code class="docutils literal notranslate"><span class="pre">OBC_M2ORLANSKI</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OBC_SPECIFIED_WEST</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Specified (Dirichlet) OBC on western boundary</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OBC_M3ORLANSKI</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Radiative OBC for baroclinic velocities</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OBC_M3SPECIFIED</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Specified OBC for baroclinic velocities</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OBC_TORLANSKI</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Radiative OBC for tracers</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OBC_TSPECIFIED</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Specified OBC for tracers</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OBC_TUPWIND</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Upwind OBC for tracers</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="tides">
+<h2><span class="section-number">18.1.9. </span>Tides<a class="headerlink" href="#tides" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">TIDES</span></code> activates the tidal forcing machinery;
+sub-keys select which tidal fields are processed.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TIDES</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Activate tidal forcing at open boundaries</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SSH_TIDES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TIDES</span></code></p></td>
+<td><p>Read and apply tidal sea-level data; if neither <code class="docutils literal notranslate"><span class="pre">ZCLIMATOLOGY</span></code> nor <code class="docutils literal notranslate"><span class="pre">Z_FRC_BRY</span></code> is
+already set, auto-activates <code class="docutils literal notranslate"><span class="pre">ZCLIMATOLOGY</span></code> + <code class="docutils literal notranslate"><span class="pre">ANA_SSH</span></code> as the default</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UV_TIDES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TIDES</span></code></p></td>
+<td><p>Read and apply tidal current data; if neither <code class="docutils literal notranslate"><span class="pre">M2CLIMATOLOGY</span></code> nor <code class="docutils literal notranslate"><span class="pre">M2_FRC_BRY</span></code> is
+already set, auto-activates <code class="docutils literal notranslate"><span class="pre">M2CLIMATOLOGY</span></code> + <code class="docutils literal notranslate"><span class="pre">ANA_M2CLIMA</span></code> as the default</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POT_TIDES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TIDES</span></code></p></td>
+<td><p>Include tidal potential forcing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TIDES_MAS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TIDES</span></code></p></td>
+<td><p>Harmonic composition to build tide elevation from SHOM (Simon method); requires
+<code class="docutils literal notranslate"><span class="pre">USE_CALENDAR</span></code>; auto-activates <code class="docutils literal notranslate"><span class="pre">MASKING</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TIDERAMP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TIDES</span></code></p></td>
+<td><p>Ramp tidal forcing over 1 day at start</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OBC_REDUCED_PHYSICS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TIDES</span></code></p></td>
+<td><p>Compute tidal velocity from tidal elevation when tidal current is not available (undef <code class="docutils literal notranslate"><span class="pre">UV_TIDES</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="applications">
+<h2><span class="section-number">18.1.10. </span>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BIOLOGY</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Biogeochemical modeling (choose model in the Biology section below)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STATIONS</span></code></p></td>
+<td><p>/</p></td>
+<td><p>High-frequency output at fixed station points</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PASSIVE_TRACER</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Add one passive (non-reactive) tracer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SUBSTANCE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Other way to add tracers (required for MUSTANG)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MUSTANG</span></code></p></td>
+<td><p>/</p></td>
+<td><p>MUSTANG sediment dynamics model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code></p></td>
+<td><p>/</p></td>
+<td><p>USGS sediment transport model</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BBL</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Bottom Boundary Layer parameterization</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OBSTRUCTION</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Sub-grid flow obstruction (e.g. seagrass)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="stochastic-ensemble">
+<h2><span class="section-number">18.1.11. </span>Stochastic / Ensemble<a class="headerlink" href="#stochastic-ensemble" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">STOGEN</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Stochastic forcing generator</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ENSEMBLE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Ensemble mode</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="grid-configuration">
+<h2><span class="section-number">18.1.12. </span>Grid Configuration<a class="headerlink" href="#grid-configuration" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CURVGRID</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Curvilinear coordinate transformation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SPHERICAL</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Longitude/latitude grid positioning</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MASKING</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Land masking</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WET_DRY</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Wetting-and-drying scheme</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NEW_S_COORD</span></code></p></td>
+<td><p>/</p></td>
+<td><p>New (Song &amp; Haidvogel 1994) vertical S-coordinates</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EW_PERIODIC</span></code></p></td>
+<td><p>/</p></td>
+<td><p>East-West periodic boundary conditions</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NS_PERIODIC</span></code></p></td>
+<td><p>/</p></td>
+<td><p>North-South periodic boundary conditions</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="model-dynamics">
+<h2><span class="section-number">18.1.13. </span>Model Dynamics<a class="headerlink" href="#model-dynamics" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SOLVE3D</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Solve 3D primitive equations (baroclinic)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UV_COR</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Coriolis terms in momentum equations</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UV_ADV</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Advection terms in momentum equations</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NO_FRCFILE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Run without any external forcing files</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NO_TEMPERATURE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Suppress temperature tracer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NO_TRACER</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Suppress all tracers (barotropic only)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CONST_TRACERS</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Freeze tracers (hold T/S constant; no tracer advection or diffusion)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ZONAL_NUDGING</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Zonal mean flow nudging (used with JET)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Barotropic time filter (choose one; <code class="docutils literal notranslate"><span class="pre">M2FILTER_POWER</span></code> is the default):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">M2FILTER_POWER</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Power-law barotropic time filter (default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">M2FILTER_COSINE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Cosine-shaped barotropic time filter</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">M2FILTER_FLAT</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Flat (top-hat) barotropic time filter</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">M2FILTER_NONE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Disable the smoothed time-averaging weights and switch the barotropic mode to a generalized, tunable AB3-AM4 forward-backward time-stepping scheme instead (weighted by the <code class="docutils literal notranslate"><span class="pre">m2filter_alpha</span></code> namelist parameter)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Pressure gradient formulation (advanced; default is the density-Jacobian formulation with cubic
+polynomial fit <span id="id1">[<a class="reference internal" href="../ref.html#id106" title="Alexander F. Shchepetkin and James C. McWilliams. A method for computing horizontal pressure-gradient force in an oceanic model with a nonaligned vertical coordinate. Journal of Geophysical Research, 108(C3):3090, 2003. URL: http://doi.wiley.com/10.1029/2001JC001047 (visited on 2023-06-07), doi:10.1029/2001JC001047.">Shchepetkin and McWilliams, 2003</a>]</span>):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PGF_BASIC_JACOBIAN</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Cheaper standard Jacobian formulation (for smooth topography)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WJ_GRADP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PGF_BASIC_JACOBIAN</span></code></p></td>
+<td><p>Weighted-Jacobian formulation weight (e.g. <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">define</span> <span class="pre">WJ_GRADP</span> <span class="pre">0.125</span></code>); requires <code class="docutils literal notranslate"><span class="pre">PGF_BASIC_JACOBIAN</span></code> (has no effect otherwise)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PGF_FLAT_BOTTOM</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Cheaper pressure gradient for flat-bottom cases (drops z-grid x/y gradient terms; only used without <code class="docutils literal notranslate"><span class="pre">PGF_BASIC_JACOBIAN</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="equation-of-state">
+<h2><span class="section-number">18.1.14. </span>Equation of State<a class="headerlink" href="#equation-of-state" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SALINITY</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Salinity as an active tracer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NONLIN_EOS</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Nonlinear equation of state</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SPLIT_EOS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NONLIN_EOS</span></code></p></td>
+<td><p>Split EOS into adiabatic and compressible parts to reduce pressure-gradient errors</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RESET_RHO0</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Reset background density rho0 to the initial volume-averaged sigma-t (+1000), to minimize
+Boussinesq errors; auto-enabled by default with linear EOS (undefined <code class="docutils literal notranslate"><span class="pre">NONLIN_EOS</span></code>)
+(see <code class="docutils literal notranslate"><span class="pre">NO_RESET_RHO0</span></code>) (auto-derived)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NO_RESET_RHO0</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Disable the automatic <code class="docutils literal notranslate"><span class="pre">RESET_RHO0</span></code> behavior when using linear EOS</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GRAVITY</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Override default gravity constant (9.81 m/s²); set as <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">define</span> <span class="pre">GRAVITY</span> <span class="pre">&lt;value&gt;</span></code> in the param.h file</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="lateral-forcing-climatology-open-boundary">
+<h2><span class="section-number">18.1.15. </span>Lateral Forcing (Climatology &amp; Open Boundary)<a class="headerlink" href="#lateral-forcing-climatology-open-boundary" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">CLIMATOLOGY</span></code> activates processing of 3D climatological files used for interior nudging.
+<code class="docutils literal notranslate"><span class="pre">FRC_BRY</span></code> activates open-boundary forcing files.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CLIMATOLOGY</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Process 2D/3D climatological data for nudging and open boundary forcing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ZCLIMATOLOGY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLIMATOLOGY</span></code></p></td>
+<td><p>Process sea-level climatology</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">M2CLIMATOLOGY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLIMATOLOGY</span></code></p></td>
+<td><p>Process barotropic velocity climatology</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">M3CLIMATOLOGY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLIMATOLOGY</span></code></p></td>
+<td><p>Process baroclinic velocity climatology</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TCLIMATOLOGY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLIMATOLOGY</span></code></p></td>
+<td><p>Process tracer (T, S, …) climatology</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ZNUDGING</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLIMATOLOGY</span></code></p></td>
+<td><p>Nudging layer for sea level</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">M2NUDGING</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLIMATOLOGY</span></code></p></td>
+<td><p>Nudging layer for barotropic velocities</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">M3NUDGING</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLIMATOLOGY</span></code></p></td>
+<td><p>Nudging layer for baroclinic velocities</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TNUDGING</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLIMATOLOGY</span></code></p></td>
+<td><p>Nudging layer for tracers</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ROBUST_DIAG</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLIMATOLOGY</span></code></p></td>
+<td><p>Strong tracer nudging over the whole domain (diagnostic / relaxation simulations)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FRC_BRY</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Process 1D/2D boundary forcing files</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Z_FRC_BRY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FRC_BRY</span></code></p></td>
+<td><p>Open-boundary forcing for sea level</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">M2_FRC_BRY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FRC_BRY</span></code></p></td>
+<td><p>Open-boundary forcing for barotropic velocities</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">M3_FRC_BRY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FRC_BRY</span></code></p></td>
+<td><p>Open-boundary forcing for baroclinic velocities</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">T_FRC_BRY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FRC_BRY</span></code></p></td>
+<td><p>Open-boundary forcing for tracers</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="surface-forcing">
+<h2><span class="section-number">18.1.16. </span>Surface Forcing<a class="headerlink" href="#surface-forcing" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code> computes air-sea fluxes from atmospheric variables (default: COARE3p0 with gustiness).
+Without <code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code>, prescribed flux fields and <code class="docutils literal notranslate"><span class="pre">QCORRECTION</span></code> are used instead.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Bulk air-sea flux formulation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BULK_ECUMEV0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code></p></td>
+<td><p>ECUME_v0 parameterization (mutually exclusive with other <code class="docutils literal notranslate"><span class="pre">BULK_</span></code> schemes)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BULK_ECUMEV6</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code></p></td>
+<td><p>ECUME_v6 parameterization (mutually exclusive with other <code class="docutils literal notranslate"><span class="pre">BULK_</span></code> schemes)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BULK_WASP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code></p></td>
+<td><p>WASP parameterization (mutually exclusive with other <code class="docutils literal notranslate"><span class="pre">BULK_</span></code> schemes)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BULK_GUSTINESS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code></p></td>
+<td><p>Add gustiness correction to wind speed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BULK_LW</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code></p></td>
+<td><p>Long-wave radiation feedback from model SST</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SST_SKIN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code></p></td>
+<td><p>Prognostic skin SST <span id="id2">[<a class="reference internal" href="../ref.html#id87" title="Xubin Zeng and Anton Beljaars. A prognostic scheme of sea surface skin temperature for modeling and data assimilation: SEA SURFACE SKIN TEMPERATURE SCHEME. Geophysical Research Letters, 32(14):n/a–n/a, July 2005. URL: http://doi.wiley.com/10.1029/2005GL023030 (visited on 2023-06-08), doi:10.1029/2005GL023030.">Zeng and Beljaars, 2005</a>]</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_DIURNAL_SW</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code></p></td>
+<td><p>Analytical diurnal cycle of shortwave radiation (use only if forcing has no diurnal cycle)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ONLINE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code></p></td>
+<td><p>Read native atm files and interpolate online to the CROCO grid (default: cubic)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AROME</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ONLINE</span></code></p></td>
+<td><p>AROME high-resolution atmospheric model input</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ERA_ECMWF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ONLINE</span></code></p></td>
+<td><p>ERA / ECMWF reanalysis input</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BULK_MONTH_1DIGIT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ONLINE</span></code></p></td>
+<td><p>Use a single-digit month in online bulk forcing file names</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">READ_PATM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code></p></td>
+<td><p>Read surface atmospheric pressure</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OBC_PATM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">READ_PATM</span></code></p></td>
+<td><p>Apply atmospheric pressure gradient at open boundaries</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ABL1D</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code></p></td>
+<td><p>1D ABL model (column model coupled to ocean); auto-activates <code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_ABL_LSDATA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ABL1D</span></code></p></td>
+<td><p>Analytical large-scale ABL data</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_ABL_VGRID</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ABL1D</span></code></p></td>
+<td><p>Analytical ABL vertical grid</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STRESS_AT_RHO_POINTS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ABL1D</span></code></p></td>
+<td><p>Compute surface stress at rho points (auto-derived)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ABL_NUDGING</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ABL1D</span></code></p></td>
+<td><p>Nudge ABL towards large-scale data (auto-derived)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ABL_NUDGING_DYN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ABL1D</span></code></p></td>
+<td><p>Nudge dynamics (wind) (auto-derived)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ABL_NUDGING_TRA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ABL1D</span></code></p></td>
+<td><p>Nudge thermodynamics (temperature) (auto-derived)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ABL_DYN_RESTORE_EQ</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ABL1D</span></code></p></td>
+<td><p>Restore ABL dynamics towards equilibrium</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ABL_NO_OCEAN_FEEDBACK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ABL1D</span></code></p></td>
+<td><p>Suppress ocean SST feedback to the ABL (one-way ABL → ocean coupling, used in the KILPATRICK test case)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">QCORRECTION</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Linear bulk SST correction of heat flux (only used without <code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SFLX_CORR</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Freshwater flux correction towards model SSS (only used without <code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SFLX_CORR_COEF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SFLX_CORR</span></code></p></td>
+<td><p>Prescribed correction coefficient (only used without <code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SFLUX_CFB</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Current feedback on wind stress; if <code class="docutils literal notranslate"><span class="pre">BULK_FLUX</span></code>
+additionally activates <code class="docutils literal notranslate"><span class="pre">CFB_STRESS</span></code>/<code class="docutils literal notranslate"><span class="pre">CFB_WIND_TRA</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SEA_ICE_NOFLUX</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Zero flux under sea ice</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RAIN_FLUX</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Add rain-induced E-P (evaporation minus precipitation) flux into the mass budget (requires <code class="docutils literal notranslate"><span class="pre">SALINITY</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="lateral-momentum-advection">
+<h2><span class="section-number">18.1.17. </span>Lateral Momentum Advection<a class="headerlink" href="#lateral-momentum-advection" title="Link to this heading">#</a></h2>
+<p>Choose exactly one horizontal advection scheme for momentum. Default (none defined): 3rd-order upstream (UP3).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UV_HADV_UP3</span></code></p></td>
+<td><p>/</p></td>
+<td><p>3rd-order upstream biased advection (default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UV_HADV_UP5</span></code></p></td>
+<td><p>/</p></td>
+<td><p>5th-order upstream biased advection</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UV_HADV_C2</span></code></p></td>
+<td><p>/</p></td>
+<td><p>2nd-order centred (use with explicit mixing)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UV_HADV_C4</span></code></p></td>
+<td><p>/</p></td>
+<td><p>4th-order centred (use with explicit mixing)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UV_HADV_C6</span></code></p></td>
+<td><p>/</p></td>
+<td><p>6th-order centred (use with explicit mixing)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UV_HADV_WENO5</span></code></p></td>
+<td><p>/</p></td>
+<td><p>5th-order WENO quasi-monotone advection</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NO_M2_HADV_UP3</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Disable automatic UP3 advection for 2D (barotropic-only) runs (used in the SOLITON test case)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="lateral-momentum-mixing">
+<h2><span class="section-number">18.1.18. </span>Lateral Momentum Mixing<a class="headerlink" href="#lateral-momentum-mixing" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UV_VIS2</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Laplacian horizontal viscosity</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UV_VIS_SMAGO</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UV_VIS2</span></code></p></td>
+<td><p>Smagorinsky parameterization of viscosity (2D)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UV_VIS4</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Bilaplacian horizontal viscosity</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UV_VIS_SMAGO_3D</span></code></p></td>
+<td><p>/</p></td>
+<td><p>3D Smagorinsky parameterization</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UV_MIX_GEO</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Mix momentum on geopotential (z) surfaces</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UV_MIX_S</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Mix momentum on iso-sigma surfaces</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="vertical-momentum-advection">
+<h2><span class="section-number">18.1.19. </span>Vertical Momentum Advection<a class="headerlink" href="#vertical-momentum-advection" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UV_VADV_SPLINES</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Splines vertical advection for momentum (default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UV_VADV_WENO5</span></code></p></td>
+<td><p>/</p></td>
+<td><p>WENO5 vertical advection for momentum</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UV_VADV_C2</span></code></p></td>
+<td><p>/</p></td>
+<td><p>2nd-order centered vertical advection for momentum</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="vertical-velocity-advection-w">
+<h2><span class="section-number">18.1.20. </span>Vertical Velocity Advection (W)<a class="headerlink" href="#vertical-velocity-advection-w" title="Link to this heading">#</a></h2>
+<p>Only relevant with NBQ or wave-resolving simulations. Set automatically by <code class="docutils literal notranslate"><span class="pre">cppdefs_dev.h</span></code> when <code class="docutils literal notranslate"><span class="pre">UV_HADV_WENO5</span></code> is defined.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">W_HADV_WENO5</span></code></p></td>
+<td><p>/</p></td>
+<td><p>5th-order WENOZ horizontal advection for W (default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">W_HADV_UP3</span></code></p></td>
+<td><p>/</p></td>
+<td><p>3rd-order upwind horizontal advection for W</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">W_HADV_UP5</span></code></p></td>
+<td><p>/</p></td>
+<td><p>5th-order upwind horizontal advection for W</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">W_HADV_C2</span></code></p></td>
+<td><p>/</p></td>
+<td><p>2nd-order centered horizontal advection for W</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">W_HADV_C4</span></code></p></td>
+<td><p>/</p></td>
+<td><p>4th-order centered horizontal advection for W</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">W_HADV_C6</span></code></p></td>
+<td><p>/</p></td>
+<td><p>6th-order centered horizontal advection for W</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">W_VADV_WENO5</span></code></p></td>
+<td><p>/</p></td>
+<td><p>5th-order WENOZ vertical advection for W (default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">W_VADV_SPLINES</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Splines vertical advection for W</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">W_VADV_C2</span></code></p></td>
+<td><p>/</p></td>
+<td><p>2nd-order centered vertical advection for W</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="lateral-tracer-advection">
+<h2><span class="section-number">18.1.21. </span>Lateral Tracer Advection<a class="headerlink" href="#lateral-tracer-advection" title="Link to this heading">#</a></h2>
+<p>Choose exactly one horizontal advection scheme for tracers.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TS_HADV_UP3</span></code></p></td>
+<td><p>/</p></td>
+<td><p>3rd-order upstream biased advection</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TS_HADV_RSUP3</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Rotated split 3rd-order upstream biased (recommended)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TS_HADV_RSUP5</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Rotated split 5th-order upstream biased, reduced dispersion/diffusion</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TS_HADV_UP5</span></code></p></td>
+<td><p>/</p></td>
+<td><p>5th-order upstream biased advection</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TS_HADV_C4</span></code></p></td>
+<td><p>/</p></td>
+<td><p>4th-order centred advection</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TS_HADV_C6</span></code></p></td>
+<td><p>/</p></td>
+<td><p>6th-order centred advection</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TS_HADV_WENO5</span></code></p></td>
+<td><p>/</p></td>
+<td><p>5th-order WENOZ quasi-monotone for all tracers</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BIO_HADV_WENO5</span></code></p></td>
+<td><p>/</p></td>
+<td><p>5th-order WENOZ for passive/biology/sediment tracers only (auto-set when <code class="docutils literal notranslate"><span class="pre">PASSIVE_TRACER</span></code>, <code class="docutils literal notranslate"><span class="pre">BIOLOGY</span></code>, <code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code> or <code class="docutils literal notranslate"><span class="pre">MUSTANG</span></code> is defined)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="lateral-tracer-mixing">
+<h2><span class="section-number">18.1.22. </span>Lateral Tracer Mixing<a class="headerlink" href="#lateral-tracer-mixing" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TS_DIF2</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Laplacian horizontal diffusion of tracers</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TS_DIF4</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Bilaplacian horizontal diffusion of tracers</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TS_MIX_ISO</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Mix along isopycnal (isoneutral) surfaces</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TS_MIX_GEO</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Mix along geopotential (z) surfaces</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TS_MIX_S</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Mix along iso-sigma surfaces</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TS_MIX_IMP</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Stabilizing correction for rotated diffusion (use with <code class="docutils literal notranslate"><span class="pre">TS_MIX_ISO</span></code> or <code class="docutils literal notranslate"><span class="pre">TS_MIX_GEO</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="vertical-tracer-advection">
+<h2><span class="section-number">18.1.23. </span>Vertical Tracer Advection<a class="headerlink" href="#vertical-tracer-advection" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TS_VADV_SPLINES</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Splines vertical advection for tracers (default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TS_VADV_WENO5</span></code></p></td>
+<td><p>/</p></td>
+<td><p>WENO5 vertical advection for tracers</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TS_VADV_C2</span></code></p></td>
+<td><p>/</p></td>
+<td><p>2nd-order centered vertical advection for tracers</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="semi-implicit-vertical-advection">
+<h2><span class="section-number">18.1.24. </span>Semi-Implicit Vertical Advection<a class="headerlink" href="#semi-implicit-vertical-advection" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">VADV_ADAPT_IMP</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Adaptive semi-implicit vertical advection</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VADV_ADAPT_PRED</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VADV_ADAPT_IMP</span></code></p></td>
+<td><p>Apply the adaptive semi-implicit scheme to both the predictor and corrector steps (default: corrector step only)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="sponge-layers">
+<h2><span class="section-number">18.1.25. </span>Sponge Layers<a class="headerlink" href="#sponge-layers" title="Link to this heading">#</a></h2>
+<p>Enhance viscosity and diffusivity near open boundaries to damp spurious reflections.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SPONGE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Sponge layers near lateral open boundaries</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NO_SPONGE_GRID</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SPONGE</span></code></p></td>
+<td><p>Disable reading sponge coefficients from the grid file (use analytical values, used for INNERSHELF)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SPONGE_GRID</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SPONGE</span></code></p></td>
+<td><p>Read sponge width/value from the grid file (auto-derived: on by default unless <code class="docutils literal notranslate"><span class="pre">NO_SPONGE_GRID</span></code> is set)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SPONGE_DIF2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SPONGE</span></code></p></td>
+<td><p>Enhanced tracer diffusivity in the sponge layer (auto-derived, on by default)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SPONGE_VIS2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SPONGE</span></code></p></td>
+<td><p>Enhanced momentum viscosity in the sponge layer (auto-derived, on by default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SPONGE_SED</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SPONGE</span></code></p></td>
+<td><p>Enhanced sediment diffusivity in the sponge layer (auto-derived when <code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code> is defined)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="bottom-stress">
+<h2><span class="section-number">18.1.26. </span>Bottom Stress<a class="headerlink" href="#bottom-stress" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LIMIT_BSTRESS</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Limit bottom stress to prevent negative transport (auto-derived: on by default, unless
+<code class="docutils literal notranslate"><span class="pre">NO_LIMIT_BSTRESS</span></code> or <code class="docutils literal notranslate"><span class="pre">BSTRESS_FAST</span></code> is set; mutually exclusive with <code class="docutils literal notranslate"><span class="pre">BSTRESS_FAST</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NO_LIMIT_BSTRESS</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Disable the bottom stress limiter (overrides <code class="docutils literal notranslate"><span class="pre">LIMIT_BSTRESS</span></code> default, used for INNERSHELF)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BSTRESS_FAST</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Compute bottom stress at 3D fast (baroclinic) time steps; also auto-activates <code class="docutils literal notranslate"><span class="pre">M3FAST</span></code>
+(and thus <code class="docutils literal notranslate"><span class="pre">SOLVE3D</span></code>, <code class="docutils literal notranslate"><span class="pre">M2FILTER_NONE</span></code>) and disables <code class="docutils literal notranslate"><span class="pre">LIMIT_BSTRESS</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="vertical-mixing">
+<h2><span class="section-number">18.1.27. </span>Vertical Mixing<a class="headerlink" href="#vertical-mixing" title="Link to this heading">#</a></h2>
+<p>Choose exactly one of <code class="docutils literal notranslate"><span class="pre">LMD_MIXING</span></code> or <code class="docutils literal notranslate"><span class="pre">GLS_MIXING</span></code> (or neither for analytical mixing).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BODYFORCE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Apply surface and bottom stresses as body forces instead of boundary conditions</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_VMIX</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical viscosity/diffusivity (no TKE scheme)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LMD_MIXING</span></code></p></td>
+<td><p>/</p></td>
+<td><p>KPP: Large-McWilliams-Doney turbulence closure</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LMD_SKPP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LMD_MIXING</span></code></p></td>
+<td><p>KPP surface boundary layer mixing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LMD_BKPP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LMD_MIXING</span></code></p></td>
+<td><p>KPP bottom boundary layer mixing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LMD_RIMIX</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LMD_MIXING</span></code></p></td>
+<td><p>Shear-instability interior mixing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LMD_CONVEC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LMD_MIXING</span></code></p></td>
+<td><p>Convective adjustment interior mixing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LMD_NONLOCAL</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LMD_MIXING</span></code></p></td>
+<td><p>Nonlocal (counter-gradient) transport in SKPP</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LMD_DDMIX</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LMD_MIXING</span></code></p></td>
+<td><p>Double-diffusion interior mixing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LMD_LANGMUIR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LMD_MIXING</span></code></p></td>
+<td><p>Langmuir-cell parameterization</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GLS_MIXING</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Generic Length Scale turbulence scheme</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GLS_MIXING_3D</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GLS_MIXING</span></code></p></td>
+<td><p>Full 3D GLS (vs. columnar 1D version); auto-activates <code class="docutils literal notranslate"><span class="pre">GLS_MIXING</span></code> (and
+<code class="docutils literal notranslate"><span class="pre">UV_VIS2</span></code>/<code class="docutils literal notranslate"><span class="pre">VIS_COEF_3D</span></code>, disables <code class="docutils literal notranslate"><span class="pre">TS_DIF2</span></code>/<code class="docutils literal notranslate"><span class="pre">DIF_COEF_3D</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GLS_KOMEGA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GLS_MIXING</span></code></p></td>
+<td><p>K-omega closure (choose one of the two GLS closures below; K-epsilon is the default if neither is defined)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GLS_KEPSILON</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GLS_MIXING</span></code></p></td>
+<td><p>K-epsilon closure (default GLS closure)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GLS_COASTAL_ROUGHNESS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GLS_MIXING</span></code></p></td>
+<td><p>Enhanced bottom roughness near coastal boundaries</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Stability function for the GLS closure (choose one; <code class="docutils literal notranslate"><span class="pre">CANUTO_A</span></code> is the default):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CANUTO_A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GLS_MIXING</span></code></p></td>
+<td><p>Canuto et al. (2001) stability function, version A (default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CANUTO_B</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GLS_MIXING</span></code></p></td>
+<td><p>Canuto et al. (2001) stability function, version B</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GibLau_78</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GLS_MIXING</span></code></p></td>
+<td><p>Gibson &amp; Launder (1978) stability function</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MelYam_82</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GLS_MIXING</span></code></p></td>
+<td><p>Mellor &amp; Yamada (1982) stability function</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">KanCla_94</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GLS_MIXING</span></code></p></td>
+<td><p>Kantha &amp; Clayson (1994) stability function</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Luyten_96</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GLS_MIXING</span></code></p></td>
+<td><p>Luyten et al. (1996) stability function</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Cheng_02</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GLS_MIXING</span></code></p></td>
+<td><p>Cheng et al. (2002) stability function</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="wave-current-interactions">
+<h2><span class="section-number">18.1.28. </span>Wave-Current Interactions<a class="headerlink" href="#wave-current-interactions" title="Link to this heading">#</a></h2>
+<p>Wave forcing source (choose one; also used with <code class="docutils literal notranslate"><span class="pre">BBL</span></code> or <code class="docutils literal notranslate"><span class="pre">MUSTANG</span></code> independently of <code class="docutils literal notranslate"><span class="pre">MRL_WCI</span></code>):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_OFFLINE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Read pre-computed wave fields from a file (default when <code class="docutils literal notranslate"><span class="pre">MRL_WCI</span></code> is active without
+another source; also force-undefines <code class="docutils literal notranslate"><span class="pre">WAVE_ROLLER</span></code> in that auto-default case)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_WWAVE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical (constant) wave forcing (Hs, Tp, Dir)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Internal WKB spectral wave model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WKB_OBC_NORTH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code></p></td>
+<td><p>WKB open boundary – north side</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WKB_OBC_SOUTH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code></p></td>
+<td><p>WKB open boundary – south side</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WKB_OBC_WEST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code></p></td>
+<td><p>WKB open boundary – west side</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WKB_OBC_EAST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code></p></td>
+<td><p>WKB open boundary – east side</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_ROLLER</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code></p></td>
+<td><p>Wave roller model</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_FRICTION</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code></p></td>
+<td><p>Bottom friction</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_BRY_WKB</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code></p></td>
+<td><p>Analytical wave boundary forcing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WKB_SHORELIKE_BRY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code></p></td>
+<td><p>Shorelike (zero-energy) inner boundary condition for WKB</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WKB_ADD_DIFF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code></p></td>
+<td><p>Extra WKB diffusion term (auto-derived: always defined when <code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code> is active)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WKB_ADD_DIFFRACTION</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code></p></td>
+<td><p>Wave diffraction term (auto-derived: always defined when <code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code> is active)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WKB_KZ_FILTER</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code></p></td>
+<td><p>Vertical-diffusivity filter for WKB (force-undefined when <code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code> and <code class="docutils literal notranslate"><span class="pre">MRL_CEW</span></code>
+are both active)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WKB_TIME_FILTER</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code></p></td>
+<td><p>Time filter for WKB (force-undefined when <code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code> and <code class="docutils literal notranslate"><span class="pre">MRL_CEW</span></code> are both active)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_IO</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Enable wave-field NetCDF I/O (auto-derived: defined when any of <code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">OW_COUPLING</span></code>, <code class="docutils literal notranslate"><span class="pre">ANA_WWAVE</span></code>, or (<code class="docutils literal notranslate"><span class="pre">WAVE_OFFLINE</span></code> and <code class="docutils literal notranslate"><span class="pre">MRL_WCI</span></code>) is active)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Wave breaking parameterization (used with <code class="docutils literal notranslate"><span class="pre">MRL_WCI</span></code> or <code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code>; choose one):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_BREAK_CT93</span></code></p></td>
+<td><p>/</p></td>
+<td><p><span id="id3">Thornton and Guza [<a class="reference internal" href="../ref.html#id119" title="Edward B. Thornton and R. T. Guza. Transformation of wave height distribution. Journal of Geophysical Research, 88(C10):5925, 1983. URL: http://doi.wiley.com/10.1029/JC088iC10p05925 (visited on 2023-06-06), doi:10.1029/JC088iC10p05925.">1983</a>]</span> wave breaking (default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_BREAK_TG86</span></code></p></td>
+<td><p>/</p></td>
+<td><p><span id="id4">Church and Thornton [<a class="reference internal" href="../ref.html#id120" title="John Casey Church and Edward B. Thornton. Effects of breaking wave induced turbulence within a longshore current model. Coastal Engineering, 20(1-2):1–28, July 1993. URL: https://linkinghub.elsevier.com/retrieve/pii/037838399390053B (visited on 2023-06-06), doi:10.1016/0378-3839(93)90053-B.">1993</a>]</span> wave breaking</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_BREAK_TG86A</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Alternate Church-Thornton formulation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_BREAK_R93</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Roelvink (1993) wave breaking formulation</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_BREAK_BJ78</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Battjes &amp; Janssen (1978) wave breaking formulation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Wave-current interaction model:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MRL_WCI</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Wave-Current Interaction model (Mellor-type)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STOKES_DRIFT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MRL_WCI</span></code></p></td>
+<td><p>Stokes drift (auto-derived: always defined when <code class="docutils literal notranslate"><span class="pre">MRL_WCI</span></code> is active)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MRL_CEW</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MRL_WCI</span></code></p></td>
+<td><p>Wave-driven longshore current energetics</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_STREAMING</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MRL_WCI</span></code></p></td>
+<td><p>Bottom wave streaming (wave-induced current)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_RAMP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MRL_WCI</span></code></p></td>
+<td><p>Ramp wave forcing at start</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_DRY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MRL_WCI</span></code></p></td>
+<td><p>Suppress wave forcing in cells shallower than <code class="docutils literal notranslate"><span class="pre">D_wavedry</span></code> (requires <code class="docutils literal notranslate"><span class="pre">WET_DRY</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="wave-maker">
+<h2><span class="section-number">18.1.29. </span>Wave Maker<a class="headerlink" href="#wave-maker" title="Link to this heading">#</a></h2>
+<p>Wave-resolving internal wave generation (ideal cases, e.g. SANDBAR, SWASH, RIP).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_MAKER</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Wave-maker boundary source</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_JONSWAP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WAVE_MAKER</span></code></p></td>
+<td><p>JONSWAP spectrum input (auto-defines <code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_SPECTRUM</span></code>; also the default chosen if
+<code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_SPECTRUM</span></code> is set directly without picking JONSWAP or GAUSSIAN)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_GAUSSIAN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WAVE_MAKER</span></code></p></td>
+<td><p>Gaussian spectrum input (auto-defines <code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_SPECTRUM</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_SPECTRUM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WAVE_MAKER</span></code></p></td>
+<td><p>Multi-frequency spectrum input (auto-derived from <code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_JONSWAP</span></code> or
+<code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_GAUSSIAN</span></code>; can also be set directly, in which case <code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_JONSWAP</span></code>
+is force-defaulted in; if none of these three is set, <code class="docutils literal notranslate"><span class="pre">WAVE_MAKER</span></code> falls back to
+<code class="docutils literal notranslate"><span class="pre">STOKES_WAVES</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_BICHROMATIC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WAVE_MAKER</span></code></p></td>
+<td><p>Bichromatic (two-frequency) wave input (e.g. SWASH GLOBEX B2/B3)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_DSPREAD</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WAVE_MAKER</span></code></p></td>
+<td><p>Directional spreading</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_DSPREAD_PER</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_DSPREAD</span></code></p></td>
+<td><p>Corrects wave direction for N/S periodicity (auto-derived: defined when
+<code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_DSPREAD</span></code> and <code class="docutils literal notranslate"><span class="pre">NS_PERIODIC</span></code> are both active)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STOKES_WAVES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WAVE_MAKER</span></code></p></td>
+<td><p>Monochromatic Stokes-wave maker (auto-derived: defined when <code class="docutils literal notranslate"><span class="pre">WAVE_MAKER</span></code> is active but
+none of <code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_JONSWAP</span></code>, <code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_GAUSSIAN</span></code> or <code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_SPECTRUM</span></code> is
+chosen)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">WAVE_MAKER_INTERNAL</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Internal (immersed) wave maker</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="bottom-forcing">
+<h2><span class="section-number">18.1.30. </span>Bottom Forcing<a class="headerlink" href="#bottom-forcing" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_BSFLUX</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical bottom salinity flux (typically 0)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_BTFLUX</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical bottom temperature flux (typically 0)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="analytical-forcing">
+<h2><span class="section-number">18.1.31. </span>Analytical Forcing<a class="headerlink" href="#analytical-forcing" title="Link to this heading">#</a></h2>
+<p>Use these keys when running test cases without external NetCDF files. Each <code class="docutils literal notranslate"><span class="pre">ANA_</span></code> key replaces a file read with an inline Fortran function.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_GRID</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical grid (no grid NetCDF file)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_INITIAL</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical initial conditions</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_BRY</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical open boundary conditions</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_SSH</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical sea level (replaces <code class="docutils literal notranslate"><span class="pre">ZCLIMATOLOGY</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_M2CLIMA</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical barotropic velocity climatology</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_M3CLIMA</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical baroclinic velocity climatology</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_TCLIMA</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical tracer climatology</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_SMFLUX</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical surface momentum (wind) flux</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_SRFLUX</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical shortwave radiation flux</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_STFLUX</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical surface heat flux</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_SSFLUX</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical surface salinity flux</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_SST</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical SST (for <code class="docutils literal notranslate"><span class="pre">QCORRECTION</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_TIDES</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical tidal forcing (RIP / TIDAL_FLAT)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_JET</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical jet initial condition (JET case)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_MORPHODYN</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical morphodynamic forcing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_PSOURCE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Analytical vertical profiles for point sources</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="point-sources-rivers">
+<h2><span class="section-number">18.1.32. </span>Point Sources — Rivers<a class="headerlink" href="#point-sources-rivers" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PSOURCE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>River / point-source mass and tracer input</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PSOURCE_NCFILE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Read time-varying river transports from NetCDF</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PSOURCE_NCFILE_TS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PSOURCE_NCFILE</span></code></p></td>
+<td><p>Read time-varying river concentrations from NetCDF</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PSOURCE_MASS</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Inject river as vertical volume flux at rho points (instead of flux through u,v faces);
+mutually exclusive with <code class="docutils literal notranslate"><span class="pre">PSOURCE</span></code> (auto-undefines it)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="input-output">
+<h2><span class="section-number">18.1.33. </span>Input / Output<a class="headerlink" href="#input-output" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AVERAGES</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Time-averaged output fields</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AVERAGES_K</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Time-averaged vertical mixing fields</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OUTPUTS_SURFACE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Surface-only output snapshot fields</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HOURLY_VELOCITIES</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Additional hourly velocity output</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="restart">
+<h2><span class="section-number">18.1.34. </span>Restart<a class="headerlink" href="#restart" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EXACT_RESTART</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Write extra fields for exact bit-reproducible restart</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="diagnostics">
+<h2><span class="section-number">18.1.35. </span>Diagnostics<a class="headerlink" href="#diagnostics" title="Link to this heading">#</a></h2>
+<p>Budget diagnostics for tracers, momentum, vorticity, energy, etc.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DO_NOT_OVERWRITE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Keep existing diagnostic files (append mode)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RESTART_DIAGS</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Restart diagnostic accumulation from file</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_TS</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Tracer equation budget terms</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_TS_ADV</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_TS</span></code></p></td>
+<td><p>Use advective (flux) formulation</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_TS_MLD</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_TS</span></code></p></td>
+<td><p>Integrate budgets over the mixed layer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_TS_MLD_DENS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_TS_MLD</span></code></p></td>
+<td><p>Use density criterion for MLD</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_TSVAR</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Tracer variance budget (auto-activates <code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_TS</span></code> and <code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_TS_ADV</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_UV</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Momentum equation budget terms</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_VRT</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Depth-mean vorticity budget</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_KE</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Kinetic energy budget</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_BARO</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Barotropic kinetic energy</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_PV</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Potential vorticity budget</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_DISS</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Dissipation (auto-activates <code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_PV</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_EDDY</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Reynolds-stress eddy terms</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="biology">
+<h2><span class="section-number">18.1.36. </span>Biology<a class="headerlink" href="#biology" title="Link to this heading">#</a></h2>
+<p>Exactly one biogeochemical model must be chosen when <code class="docutils literal notranslate"><span class="pre">BIOLOGY</span></code> is defined.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BIOLOGY</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Biogeochemical modeling</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PISCES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BIOLOGY</span></code></p></td>
+<td><p>24-component PISCES biogeochemical model</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DIURNAL_INPUT_SRFLX</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PISCES</span></code></p></td>
+<td><p>Diurnal cycle modulation of shortwave input</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">key_pisces</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PISCES</span></code></p></td>
+<td><p>Activates PISCES code (auto-derived)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">key_ligand</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PISCES</span></code></p></td>
+<td><p>Include ligand cycling (auto-derived)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">key_pisces_quota</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PISCES</span></code></p></td>
+<td><p>Quota-based nutrient model</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">key_pisces_npzd</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PISCES</span></code></p></td>
+<td><p>Simplified NPZD-PISCES variant</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">key_sediment</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PISCES</span></code></p></td>
+<td><p>PISCES sediment module</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BIO_NChlPZD</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BIOLOGY</span></code></p></td>
+<td><p>5-component NPZD model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OXYGEN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BIO_NChlPZD</span></code></p></td>
+<td><p>Oxygen tracer</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BIO_N2ChlPZD2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BIOLOGY</span></code></p></td>
+<td><p>7-component NPZD model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BIO_BioEBUS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BIOLOGY</span></code></p></td>
+<td><p>12-component NPZD model (EBUS-oriented)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NITROUS_OXIDE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BIO_BioEBUS</span></code></p></td>
+<td><p>N2O tracer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_BIO</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BIOLOGY</span></code></p></td>
+<td><p>Store biological flux diagnostics; force-undefined under <code class="docutils literal notranslate"><span class="pre">PISCES</span></code> when <code class="docutils literal notranslate"><span class="pre">XIOS</span></code> is
+also defined</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">key_trc_diaadd</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_BIO</span></code></p></td>
+<td><p>Additional PISCES tracer diagnostics (auto-derived from <code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_BIO</span></code>, requires
+<code class="docutils literal notranslate"><span class="pre">PISCES</span></code>; also force-undefined under <code class="docutils literal notranslate"><span class="pre">PISCES``+``XIOS</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="stations-output">
+<h2><span class="section-number">18.1.37. </span>Stations Output<a class="headerlink" href="#stations-output" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">STATIONS</span></code></p></td>
+<td><p>/</p></td>
+<td><p>High-frequency output at fixed station points</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ALL_SIGMA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STATIONS</span></code></p></td>
+<td><p>Output all sigma levels at stations</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="usgs-sediment-model">
+<h2><span class="section-number">18.1.38. </span>USGS Sediment Model<a class="headerlink" href="#usgs-sediment-model" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code></p></td>
+<td><p>/</p></td>
+<td><p>USGS sediment transport model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SUSPLOAD</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code></p></td>
+<td><p>Suspended load transport</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code></p></td>
+<td><p>Bedload transport</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Bedload transport formula (choose one; default is <code class="docutils literal notranslate"><span class="pre">BEDLOAD_VANDERA</span></code> with wave forcing,
+<code class="docutils literal notranslate"><span class="pre">BEDLOAD_WULIN</span></code> otherwise):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD_VANDERA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD</span></code></p></td>
+<td><p>Van der A formulation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD_MPM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD</span></code></p></td>
+<td><p>Meyer-Peter-Muller formulation <span id="id5">[<a class="reference internal" href="../ref.html#id138" title="E. Meyer-Peter and R. Müller. Formulas for bed-load transport. pages 39-64, 1948.">Meyer-Peter and Müller, 1948</a>]</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD_WULIN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD</span></code></p></td>
+<td><p>Wu &amp; Lin formulation <span id="id6">[<a class="reference internal" href="../ref.html#id19" title="Weiming Wu and Qianru Lin. Nonuniform sediment transport under non-breaking waves and currents. Coastal Engineering, 90:1–11, August 2014. URL: https://linkinghub.elsevier.com/retrieve/pii/S0378383914000763 (visited on 2023-06-26), doi:10.1016/j.coastaleng.2014.04.006.">Wu and Lin, 2014</a>]</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD_MARIEU</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD</span></code></p></td>
+<td><p>Marieu formulation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Bedload interpolation scheme (choose one; <code class="docutils literal notranslate"><span class="pre">BEDLOAD_UP1</span></code> is the default):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD_UP1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD</span></code></p></td>
+<td><p>1st-order upwind interpolation (default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD_UP5</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD</span></code></p></td>
+<td><p>5th-order upwind interpolation</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD_WENO5</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD</span></code></p></td>
+<td><p>5th-order WENO interpolation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Avalanching (slope) scheme (choose one; <code class="docutils literal notranslate"><span class="pre">SLOPE_LESSER</span></code> is the default):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SLOPE_LESSER</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD</span></code></p></td>
+<td><p>Avalanching formulation <span id="id7">[<a class="reference internal" href="../ref.html#id77" title="G.R. Lesser, J.A. Roelvink, J.A.T.M. Van Kester, and G.S. Stelling. Development and validation of a three-dimensional morphological model. Coastal Engineering, 51(8-9):883–915, October 2004. URL: https://linkinghub.elsevier.com/retrieve/pii/S0378383904000870 (visited on 2023-06-09), doi:10.1016/j.coastaleng.2004.07.014.">Lesser <em>et al.</em>, 2004</a>]</span> (default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SLOPE_NEMETH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD</span></code></p></td>
+<td><p>Avalanching: Nemeth et al. (2006)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SLOPE_KIRWAN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BEDLOAD</span></code></p></td>
+<td><p>Avalanching: Kirwan formulation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MORPHODYN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code></p></td>
+<td><p>Morphodynamics (bed evolution)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_SEDIMENT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code></p></td>
+<td><p>Analytical sediment ripple and bed parameters</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_BPFLUX</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code></p></td>
+<td><p>Analytical kinematic bottom flux of sediment</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COHESIVE_BED</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code></p></td>
+<td><p>Purely cohesive (mud) bed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MIXED_BED</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code></p></td>
+<td><p>Mixed cohesive/non-cohesive bed</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SED_FLOCS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code></p></td>
+<td><p>Flocculation of cohesive particles (requires <code class="docutils literal notranslate"><span class="pre">COHESIVE_BED</span></code> or <code class="docutils literal notranslate"><span class="pre">MIXED_BED</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SED_DEFLOC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code></p></td>
+<td><p>De-flocculation process</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FLOC_TURB_DISS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code></p></td>
+<td><p>Turbulent dissipation of flocs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FLOC_BBL_DISS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code></p></td>
+<td><p>BBL dissipation of flocs</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SED_TAU_CD_CONST</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code></p></td>
+<td><p>Constant drag coefficient for bed stress</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TAU_CRIT_WULIN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code></p></td>
+<td><p>Wu &amp; Lin critical shear stress formulation</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SED_DENS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code></p></td>
+<td><p>Activate the effect of suspended sediment on the density</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Other sediment relative key :</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NO_BSTRESS_UPWIND</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code> &amp;&amp; <code class="docutils literal notranslate"><span class="pre">BEDLOAD</span></code></p></td>
+<td><p>Disable the upwind bottom-stress scheme in sediment transport; only has an effect with
+<code class="docutils literal notranslate"><span class="pre">BEDLOAD</span></code> defined and <code class="docutils literal notranslate"><span class="pre">BEDLOAD_VANDERA</span></code> undefined</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="mustang-sediment-model">
+<h2><span class="section-number">18.1.39. </span>MUSTANG Sediment Model<a class="headerlink" href="#mustang-sediment-model" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MUSTANG</span></code></p></td>
+<td><p>/</p></td>
+<td><p>MUSTANG sediment dynamics model
+(auto-activates <code class="docutils literal notranslate"><span class="pre">SUBSTANCE</span></code>, <code class="docutils literal notranslate"><span class="pre">USE_CALENDAR</span></code>, <code class="docutils literal notranslate"><span class="pre">TEMPERATURE</span></code>,
+<code class="docutils literal notranslate"><span class="pre">SALINITY</span></code>, <code class="docutils literal notranslate"><span class="pre">key_noTSdiss_insed</span></code> and <code class="docutils literal notranslate"><span class="pre">key_nofluxwat_IWS</span></code>;
+force-undefines <code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code> — mutually exclusive with the USGS SEDIMENT model)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">key_noTSdiss_insed</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MUSTANG</span></code></p></td>
+<td><p>Temperature, salinity and other dissolved variables are not computed in the sediment: they keep constant values and no dissolved-variable fluxes are exchanged between water and sediment (auto-derived)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">key_nofluxwat_IWS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MUSTANG</span></code></p></td>
+<td><p>No water flux exchange between water and sediment (recommended together with <code class="docutils literal notranslate"><span class="pre">key_noTSdiss_insed</span></code>; auto-derived)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">key_MUSTANG_V2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MUSTANG</span></code></p></td>
+<td><p>MUSTANG version 2 (without this key, version 1 is used)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MORPHODYN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MUSTANG</span></code></p></td>
+<td><p>Morphodynamics (bed evolution)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SED_DENS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MUSTANG</span></code></p></td>
+<td><p>Activate the effect of suspended sediment on the density</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="bottom-boundary-layer-bbl-options">
+<h2><span class="section-number">18.1.40. </span>Bottom Boundary Layer (BBL) Options<a class="headerlink" href="#bottom-boundary-layer-bbl-options" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>CPP key</p></th>
+<th class="head"><p>Requires</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BBL</span></code></p></td>
+<td><p>/</p></td>
+<td><p>Bottom Boundary Layer parameterization</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BBL_BREAKING_STIR</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BBL</span></code> + <code class="docutils literal notranslate"><span class="pre">MRL_WCI</span></code></p></td>
+<td><p>Wave breaking stirring in BBL (has no effect without <code class="docutils literal notranslate"><span class="pre">MRL_WCI</span></code> — guarded by
+<code class="docutils literal notranslate"><span class="pre">#if</span> <span class="pre">defined</span> <span class="pre">MRL_WCI</span> <span class="pre">&amp;&amp;</span> <span class="pre">defined</span> <span class="pre">BBL_BREAKING_STIR</span></code> in bbl.F)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COASTAL_BSTRESS_TKE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BBL</span></code> + <code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code> + <code class="docutils literal notranslate"><span class="pre">GLS_MIXING</span></code></p></td>
+<td><p>Inject wave-breaking TKE into the BBL bottom-stress computation (only active inside the
+<code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code> skin-stress block of get_vbc.F)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_BSEDIM</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BBL</span></code></p></td>
+<td><p>Analytical bed parameters (when SEDIMENT not defined)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ANA_WWAVE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BBL</span></code></p></td>
+<td><p>See Wave-Current Interactions above (auto-defined as the BBL wave-forcing default when
+none of <code class="docutils literal notranslate"><span class="pre">OW_COUPLING</span></code>, <code class="docutils literal notranslate"><span class="pre">WAVE_OFFLINE</span></code> or <code class="docutils literal notranslate"><span class="pre">WKB_WWAVE</span></code> is defined)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Z0_BL</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BBL</span></code> + <code class="docutils literal notranslate"><span class="pre">SEDIMENT</span></code></p></td>
+<td><p>Bedload roughness for ripple predictor</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Z0_RIP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Z0_BL</span></code></p></td>
+<td><p>Bedform (ripple) roughness for sandy beds (auto-derived from <code class="docutils literal notranslate"><span class="pre">Z0_BL</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="model.appendices.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">18. </span>Appendices</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="model.appendices.param.h.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">18.2. </span>Parameter files</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parallelization-and-i-o-server">18.1.1. Parallelization and I/O Server</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calendar">18.1.2. Calendar</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logging">18.1.3. Logging</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#non-hydrostatic-option">18.1.4. Non-Hydrostatic Option</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nesting-agrif">18.1.5. Nesting (AGRIF)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coupling">18.1.6. Coupling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#open-boundary-conditions-direction-flags">18.1.7. Open Boundary Conditions — Direction Flags</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#open-boundary-conditions-scheme-choices">18.1.8. Open Boundary Conditions — Scheme Choices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tides">18.1.9. Tides</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">18.1.10. Applications</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stochastic-ensemble">18.1.11. Stochastic / Ensemble</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grid-configuration">18.1.12. Grid Configuration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-dynamics">18.1.13. Model Dynamics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#equation-of-state">18.1.14. Equation of State</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lateral-forcing-climatology-open-boundary">18.1.15. Lateral Forcing (Climatology &amp; Open Boundary)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#surface-forcing">18.1.16. Surface Forcing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lateral-momentum-advection">18.1.17. Lateral Momentum Advection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lateral-momentum-mixing">18.1.18. Lateral Momentum Mixing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vertical-momentum-advection">18.1.19. Vertical Momentum Advection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vertical-velocity-advection-w">18.1.20. Vertical Velocity Advection (W)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lateral-tracer-advection">18.1.21. Lateral Tracer Advection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lateral-tracer-mixing">18.1.22. Lateral Tracer Mixing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vertical-tracer-advection">18.1.23. Vertical Tracer Advection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#semi-implicit-vertical-advection">18.1.24. Semi-Implicit Vertical Advection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sponge-layers">18.1.25. Sponge Layers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bottom-stress">18.1.26. Bottom Stress</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vertical-mixing">18.1.27. Vertical Mixing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wave-current-interactions">18.1.28. Wave-Current Interactions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#wave-maker">18.1.29. Wave Maker</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bottom-forcing">18.1.30. Bottom Forcing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analytical-forcing">18.1.31. Analytical Forcing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#point-sources-rivers">18.1.32. Point Sources — Rivers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#input-output">18.1.33. Input / Output</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#restart">18.1.34. Restart</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diagnostics">18.1.35. Diagnostics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#biology">18.1.36. Biology</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stations-output">18.1.37. Stations Output</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usgs-sediment-model">18.1.38. USGS Sediment Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mustang-sediment-model">18.1.39. MUSTANG Sediment Model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bottom-boundary-layer-bbl-options">18.1.40. Bottom Boundary Layer (BBL) Options</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

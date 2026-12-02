@@ -1,0 +1,1138 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>References &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/plot_directive.css?v=7f9a90b1" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=32e37178"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ref';</script>
+    <link rel="icon" href="_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="21.4. MUSTANG tips" href="tutos/tutos.22.tips.MUSTANG.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="model.html">Model Documentation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model/model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model/model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model/model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model/model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model/model.numerics.html">4. Numerics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model/model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.numerics.timestepping.html">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model/model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model/model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model/model.parallel.html">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model/model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model/model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model/model.river.html">9. Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model/model.tide.html">10. Tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model/model.stogen.html">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model/model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model/model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model/model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model/model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model/model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model/model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.modules.obst.html">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model/model.coupling.html">15. Coupling CROCO with other models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model/model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.coupling.codechart.html">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model/model.diag.html">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model/model.test.html">17. Testing CROCO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model/model.bench.html">17.1. Test Script</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model/model.test_cases.html">17.2. Review of test cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.sediment.html">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model/model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model/model.appendices.html">18. Appendices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model/model.appendices.cppdefs.h.html">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model/model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="tutos.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutos/tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos/tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos/tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos/tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos/tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos/tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos/tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos/tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos/tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos/tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos/tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos/tutos.07.compil.html">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos/tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos/tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos/tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos/tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos/tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos/tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos/tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos/tutos.17.NBQ.html">16. NBQ Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos/tutos.17.NBQ1.html">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos/tutos.18.coupling.html">17. Coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos/tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos/tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos/tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="tutos/tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="tutos/tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos/tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos/tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos/tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos/tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos/tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos/tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos/tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos/tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos/tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos/tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos/tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos/tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos/tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li><a class="reference internal" href="#">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/ref.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>References</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="references">
+<h1>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h1>
+</section>
+<div class="docutils container" id="id1">
+<div role="list" class="citation-list">
+<div class="citation" id="id129" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
+<p>Alexander F. Shchepetkin and James C. McWilliams. The regional oceanic modeling system (ROMS): a split-explicit, free-surface, topography-following-coordinate oceanic model. <em>Ocean Modelling</em>, 9(4):347–404, January 2005. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1463500304000484">https://linkinghub.elsevier.com/retrieve/pii/S1463500304000484</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1016/j.ocemod.2004.08.002">doi:10.1016/j.ocemod.2004.08.002</a>.</p>
+</div>
+<div class="citation" id="id128" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<p>Laurent Debreu, Patrick Marchesiello, Pierrick Penven, and Gildas Cambon. Two-way nesting in split-explicit ocean models: Algorithms, implementation and validation. <em>Ocean Modelling</em>, 49-50:1–21, June 2012. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1463500312000480">https://linkinghub.elsevier.com/retrieve/pii/S1463500312000480</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1016/j.ocemod.2012.03.003">doi:10.1016/j.ocemod.2012.03.003</a>.</p>
+</div>
+<div class="citation" id="id127" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<p>F. Auclair, L. Bordois, Y. Dossmann, T. Duhaut, A. Paci, C. Ulses, and C. Nguyen. A non-hydrostatic non-Boussinesq algorithm for free-surface ocean modelling. <em>Ocean Modelling</em>, 132:12–29, December 2018. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1463500318302646">https://linkinghub.elsevier.com/retrieve/pii/S1463500318302646</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1016/j.ocemod.2018.07.011">doi:10.1016/j.ocemod.2018.07.011</a>.</p>
+</div>
+<div class="citation" id="id126" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></span>
+<p>John Marshall, Chris Hill, Lev Perelman, and Alistair Adcroft. Hydrostatic, quasi-hydrostatic, and nonhydrostatic ocean modeling. <em>Journal of Geophysical Research: Oceans</em>, 102(C3):5733–5752, March 1997. URL: <a class="reference external" href="http://doi.wiley.com/10.1029/96JC02776">http://doi.wiley.com/10.1029/96JC02776</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1029/96JC02776">doi:10.1029/96JC02776</a>.</p>
+</div>
+<div class="citation" id="id125" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></span>
+<p>James C. McWilliams, Juan M. Restrepo, and Emily M. Lane. An asymptotic theory for the interaction of waves and currents in coastal waters. <em>Journal of Fluid Mechanics</em>, 511:135–178, 2004. URL: <a class="reference external" href="https://www.cambridge.org/core/article/an-asymptotic-theory-for-the-interaction-of-waves-and-currents-in-coastal-waters/DA4918B37321E8DF3D1DFADD776BA8F6">https://www.cambridge.org/core/article/an-asymptotic-theory-for-the-interaction-of-waves-and-currents-in-coastal-waters/DA4918B37321E8DF3D1DFADD776BA8F6</a>, <a class="reference external" href="https://doi.org/10.1017/S0022112004009358">doi:10.1017/S0022112004009358</a>.</p>
+</div>
+<div class="citation" id="id124" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></span>
+<p>T. Gerkema, J. T. F. Zimmerman, L. R. M. Maas, and H. Van Haren. Geophysical and astrophysical fluid dynamics beyond the traditional approximation. <em>Reviews of Geophysics</em>, 46(2):RG2004, May 2008. URL: <a class="reference external" href="http://doi.wiley.com/10.1029/2006RG000220">http://doi.wiley.com/10.1029/2006RG000220</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1029/2006RG000220">doi:10.1029/2006RG000220</a>.</p>
+</div>
+<div class="citation" id="id123" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></span>
+<p>Patrick Marchesiello, Rachid Benshila, Rafael Almar, Yusuke Uchiyama, James C. McWilliams, and Alexander Shchepetkin. On tridimensional rip current modeling. <em>Ocean Modelling</em>, 96:36–48, December 2015. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1463500315001122">https://linkinghub.elsevier.com/retrieve/pii/S1463500315001122</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1016/j.ocemod.2015.07.003">doi:10.1016/j.ocemod.2015.07.003</a>.</p>
+</div>
+<div class="citation" id="id122" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></span>
+<p>Yusuke Uchiyama, James C. McWilliams, and Alexander F. Shchepetkin. Wave–current interaction in an oceanic circulation model with a vortex-force formalism: Application to the surf zone. <em>Ocean Modelling</em>, 34(1-2):16–35, January 2010. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1463500310000594">https://linkinghub.elsevier.com/retrieve/pii/S1463500310000594</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1016/j.ocemod.2010.04.002">doi:10.1016/j.ocemod.2010.04.002</a>.</p>
+</div>
+<div class="citation" id="id121" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></span>
+<p>Michael S. Longuet-Higgins. Mass transport in water waves. <em>Philosophical Transactions of the Royal Society of London. Series A, Mathematical and Physical Sciences</em>, 245(903):535–581, March 1953. URL: <a class="reference external" href="https://royalsocietypublishing.org/doi/10.1098/rsta.1953.0006">https://royalsocietypublishing.org/doi/10.1098/rsta.1953.0006</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1098/rsta.1953.0006">doi:10.1098/rsta.1953.0006</a>.</p>
+</div>
+<div class="citation" id="id120" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></span>
+<p>John Casey Church and Edward B. Thornton. Effects of breaking wave induced turbulence within a longshore current model. <em>Coastal Engineering</em>, 20(1-2):1–28, July 1993. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/037838399390053B">https://linkinghub.elsevier.com/retrieve/pii/037838399390053B</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1016/0378-3839(93)90053-B">doi:10.1016/0378-3839(93)90053-B</a>.</p>
+</div>
+<div class="citation" id="id119" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></span>
+<p>Edward B. Thornton and R. T. Guza. Transformation of wave height distribution. <em>Journal of Geophysical Research</em>, 88(C10):5925, 1983. URL: <a class="reference external" href="http://doi.wiley.com/10.1029/JC088iC10p05925">http://doi.wiley.com/10.1029/JC088iC10p05925</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1029/JC088iC10p05925">doi:10.1029/JC088iC10p05925</a>.</p>
+</div>
+<div class="citation" id="id118" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>12<span class="fn-bracket">]</span></span>
+<p>Edward B. Thornton and R. T. Guza. Surf Zone Longshore Currents and Random Waves: Field Data and Models. <em>Journal of Physical Oceanography</em>, 16(7):1165–1178, July 1986. URL: <a class="reference external" href="http://journals.ametsoc.org/doi/10.1175/1520-0485(1986)016&lt;1165:SZLCAR&gt;2.0.CO;2">http://journals.ametsoc.org/doi/10.1175/1520-0485(1986)016&lt;1165:SZLCAR&gt;2.0.CO;2</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1175/1520-0485(1986)016&lt;1165:SZLCAR&gt;2.0.CO;2">doi:10.1175/1520-0485(1986)016&lt;1165:SZLCAR&gt;2.0.CO;2</a>.</p>
+</div>
+<div class="citation" id="id117" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>13<span class="fn-bracket">]</span></span>
+<p>Aike Beckmann and Dale B. Haidvogel. Numerical Simulation of Flow around a Tall Isolated Seamount. Part I: Problem Formulation and Model Accuracy. <em>Journal of Physical Oceanography</em>, 23(8):1736–1753, August 1993. URL: <a class="reference external" href="http://journals.ametsoc.org/doi/10.1175/1520-0485(1993)023&lt;1736:NSOFAA&gt;2.0.CO;2">http://journals.ametsoc.org/doi/10.1175/1520-0485(1993)023&lt;1736:NSOFAA&gt;2.0.CO;2</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1175/1520-0485(1993)023&lt;1736:NSOFAA&gt;2.0.CO;2">doi:10.1175/1520-0485(1993)023&lt;1736:NSOFAA&gt;2.0.CO;2</a>.</p>
+</div>
+<div class="citation" id="id116" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>14<span class="fn-bracket">]</span></span>
+<p>Robert L. Haney. On the Pressure Gradient Force over Steep Topography in Sigma Coordinate Ocean Models. <em>Journal of Physical Oceanography</em>, 21(4):610–619, April 1991. URL: <a class="reference external" href="http://journals.ametsoc.org/doi/10.1175/1520-0485(1991)021&lt;0610:OTPGFO&gt;2.0.CO;2">http://journals.ametsoc.org/doi/10.1175/1520-0485(1991)021&lt;0610:OTPGFO&gt;2.0.CO;2</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1175/1520-0485(1991)021&lt;0610:OTPGFO&gt;2.0.CO;2">doi:10.1175/1520-0485(1991)021&lt;0610:OTPGFO&gt;2.0.CO;2</a>.</p>
+</div>
+<div class="citation" id="id115" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>15<span class="fn-bracket">]</span></span>
+<p>Yves Soufflet, Patrick Marchesiello, Florian Lemarié, Julien Jouanno, Xavier Capet, Laurent Debreu, and Rachid Benshila. On effective resolution in ocean models. <em>Ocean Modelling</em>, 98:36–50, February 2016. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1463500315002401">https://linkinghub.elsevier.com/retrieve/pii/S1463500315002401</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1016/j.ocemod.2015.12.004">doi:10.1016/j.ocemod.2015.12.004</a>.</p>
+</div>
+<div class="citation" id="id114" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>16<span class="fn-bracket">]</span></span>
+<p>Alexander F. Shchepetkin and James C. McWilliams. Quasi-Monotone Advection Schemes Based on Explicit Locally Adaptive Dissipation. <em>Monthly Weather Review</em>, 126(6):1541–1580, June 1998. URL: <a class="reference external" href="http://journals.ametsoc.org/doi/10.1175/1520-0493(1998)126&lt;1541:QMASBO&gt;2.0.CO;2">http://journals.ametsoc.org/doi/10.1175/1520-0493(1998)126&lt;1541:QMASBO&gt;2.0.CO;2</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1175/1520-0493(1998)126&lt;1541:QMASBO&gt;2.0.CO;2">doi:10.1175/1520-0493(1998)126&lt;1541:QMASBO&gt;2.0.CO;2</a>.</p>
+</div>
+<div class="citation" id="id113" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>17<span class="fn-bracket">]</span></span>
+<p>C. Ménesguen, S. Le Gentil, P. Marchesiello, and N. Ducousso. Destabilization of an Oceanic Meddy-Like Vortex: Energy Transfers and Significance of Numerical Settings. <em>Journal of Physical Oceanography</em>, 48(5):1151–1168, May 2018. URL: <a class="reference external" href="https://journals.ametsoc.org/view/journals/phoc/48/5/jpo-d-17-0126.1.xml">https://journals.ametsoc.org/view/journals/phoc/48/5/jpo-d-17-0126.1.xml</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1175/jpo-d-17-0126.1">doi:10.1175/jpo-d-17-0126.1</a>.</p>
+</div>
+<div class="citation" id="id110" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>18<span class="fn-bracket">]</span></span>
+<p>Rafael Borges, Monique Carmona, Bruno Costa, and Wai Sun Don. An improved weighted essentially non-oscillatory scheme for hyperbolic conservation laws. <em>Journal of Computational Physics</em>, 227(6):3191–3211, March 2008. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0021999107005232">https://linkinghub.elsevier.com/retrieve/pii/S0021999107005232</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1016/j.jcp.2007.11.038">doi:10.1016/j.jcp.2007.11.038</a>.</p>
+</div>
+<div class="citation" id="id108" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>19<span class="fn-bracket">]</span></span>
+<p>Alexander F. Shchepetkin. An adaptive, Courant-number-dependent implicit scheme for vertical advection in oceanic modeling. <em>Ocean Modelling</em>, 91:38–69, July 2015. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1463500315000530">https://linkinghub.elsevier.com/retrieve/pii/S1463500315000530</a> (visited on 2023-06-07), <a class="reference external" href="https://doi.org/10.1016/j.ocemod.2015.03.006">doi:10.1016/j.ocemod.2015.03.006</a>.</p>
+</div>
+<div class="citation" id="id112" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>20<span class="fn-bracket">]</span></span>
+<p>P. Marchesiello and P. Estrade. Eddy activity and mixing in upwelling systems: a comparative study of Northwest Africa and California regions. <em>International Journal of Earth Sciences</em>, 98(2):299–308, March 2009. URL: <a class="reference external" href="http://link.springer.com/10.1007/s00531-007-0235-6">http://link.springer.com/10.1007/s00531-007-0235-6</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1007/s00531-007-0235-6">doi:10.1007/s00531-007-0235-6</a>.</p>
+</div>
+<div class="citation" id="id111" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>21<span class="fn-bracket">]</span></span>
+<p>F. Lemarié, L. Debreu, A.F. Shchepetkin, and J.C. McWilliams. On the stability and accuracy of the harmonic and biharmonic isoneutral mixing operators in ocean models. <em>Ocean Modelling</em>, 52-53:9–35, August 2012. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1463500312000674">https://linkinghub.elsevier.com/retrieve/pii/S1463500312000674</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1016/j.ocemod.2012.04.007">doi:10.1016/j.ocemod.2012.04.007</a>.</p>
+</div>
+<div class="citation" id="id106" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>22<span class="fn-bracket">]</span></span>
+<p>Alexander F. Shchepetkin and James C. McWilliams. A method for computing horizontal pressure-gradient force in an oceanic model with a nonaligned vertical coordinate. <em>Journal of Geophysical Research</em>, 108(C3):3090, 2003. URL: <a class="reference external" href="http://doi.wiley.com/10.1029/2001JC001047">http://doi.wiley.com/10.1029/2001JC001047</a> (visited on 2023-06-07), <a class="reference external" href="https://doi.org/10.1029/2001JC001047">doi:10.1029/2001JC001047</a>.</p>
+</div>
+<div class="citation" id="id109" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>23<span class="fn-bracket">]</span></span>
+<p>Patrick Marchesiello, James C. McWilliams, and Alexander Shchepetkin. Open boundary conditions for long-term integration of regional oceanic models. <em>Ocean Modelling</em>, 3(1-2):1–20, January 2001. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1463500300000135">https://linkinghub.elsevier.com/retrieve/pii/S1463500300000135</a> (visited on 2023-06-06), <a class="reference external" href="https://doi.org/10.1016/S1463-5003(00)00013-5">doi:10.1016/S1463-5003(00)00013-5</a>.</p>
+</div>
+<div class="citation" id="id107" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>24<span class="fn-bracket">]</span></span>
+<p>David R. Jackett and Trevor J. Mcdougall. Minimal Adjustment of Hydrographic Profiles to Achieve Static Stability. <em>Journal of Atmospheric and Oceanic Technology</em>, 12(2):381–389, April 1995. URL: <a class="reference external" href="http://journals.ametsoc.org/doi/10.1175/1520-0426(1995)012&lt;0381:MAOHPT&gt;2.0.CO;2">http://journals.ametsoc.org/doi/10.1175/1520-0426(1995)012&lt;0381:MAOHPT&gt;2.0.CO;2</a> (visited on 2023-06-07), <a class="reference external" href="https://doi.org/10.1175/1520-0426(1995)012&lt;0381:MAOHPT&gt;2.0.CO;2">doi:10.1175/1520-0426(1995)012&lt;0381:MAOHPT&gt;2.0.CO;2</a>.</p>
+</div>
+<div class="citation" id="id105" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>25<span class="fn-bracket">]</span></span>
+<p>John C. Warner, Zafer Defne, Kevin Haas, and Hernan G. Arango. A wetting and drying scheme for ROMS. <em>Computers &amp; Geosciences</em>, 58:54–61, August 2013. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0098300413001362">https://linkinghub.elsevier.com/retrieve/pii/S0098300413001362</a> (visited on 2023-06-07), <a class="reference external" href="https://doi.org/10.1016/j.cageo.2013.05.004">doi:10.1016/j.cageo.2013.05.004</a>.</p>
+</div>
+<div class="citation" id="id104" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>26<span class="fn-bracket">]</span></span>
+<p>William G. Large. Modeling and Parameterizing the Ocean Planetary Boundary Layer. In Eric P. Chassignet and Jacques Verron, editors, <em>Ocean Modeling and Parameterization</em>, pages 81–120. Springer Netherlands, Dordrecht, 1998. URL: <a class="reference external" href="http://link.springer.com/10.1007/978-94-011-5096-5_3">http://link.springer.com/10.1007/978-94-011-5096-5_3</a> (visited on 2023-06-07), <a class="reference external" href="https://doi.org/10.1007/978-94-011-5096-5_3">doi:10.1007/978-94-011-5096-5_3</a>.</p>
+</div>
+<div class="citation" id="id103" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>27<span class="fn-bracket">]</span></span>
+<p>W. G. Large, J. C. McWilliams, and S. C. Doney. Oceanic vertical mixing: A review and a model with a nonlocal boundary layer parameterization. <em>Reviews of Geophysics</em>, 32(4):363, 1994. URL: <a class="reference external" href="http://doi.wiley.com/10.1029/94RG01872">http://doi.wiley.com/10.1029/94RG01872</a> (visited on 2023-06-07), <a class="reference external" href="https://doi.org/10.1029/94RG01872">doi:10.1029/94RG01872</a>.</p>
+</div>
+<div class="citation" id="id102" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>28<span class="fn-bracket">]</span></span>
+<p>James C. McWilliams and Peter P. Sullivan. Vertical Mixing by Langmuir Circulations. <em>Spill Science &amp; Technology Bulletin</em>, 6(3-4):225–237, June 2000. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S135325610100041X">https://linkinghub.elsevier.com/retrieve/pii/S135325610100041X</a> (visited on 2023-06-07), <a class="reference external" href="https://doi.org/10.1016/S1353-2561(01)00041-X">doi:10.1016/S1353-2561(01)00041-X</a>.</p>
+</div>
+<div class="citation" id="id101" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>29<span class="fn-bracket">]</span></span>
+<p>L. P. Van Roekel, B. Fox-Kemper, P. P. Sullivan, P. E. Hamlington, and S. R. Haney. The form and orientation of Langmuir cells for misaligned winds and waves: LANGMUIR UNDER MISALIGNED WIND AND WAVES. <em>Journal of Geophysical Research: Oceans</em>, 117(C5):n/a–n/a, May 2012. URL: <a class="reference external" href="http://doi.wiley.com/10.1029/2011JC007516">http://doi.wiley.com/10.1029/2011JC007516</a> (visited on 2023-06-07), <a class="reference external" href="https://doi.org/10.1029/2011JC007516">doi:10.1029/2011JC007516</a>.</p>
+</div>
+<div class="citation" id="id100" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>30<span class="fn-bracket">]</span></span>
+<p>Qing Li, Adrean Webb, Baylor Fox-Kemper, Anthony Craig, Gokhan Danabasoglu, William G. Large, and Mariana Vertenstein. Langmuir mixing effects on global climate: WAVEWATCH III in CESM. <em>Ocean Modelling</em>, 103:145–160, July 2016. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1463500315001407">https://linkinghub.elsevier.com/retrieve/pii/S1463500315001407</a> (visited on 2023-06-07), <a class="reference external" href="https://doi.org/10.1016/j.ocemod.2015.07.020">doi:10.1016/j.ocemod.2015.07.020</a>.</p>
+</div>
+<div class="citation" id="id136" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>31<span class="fn-bracket">]</span></span>
+<p>Andrej Nikolaevich Kolmogorov. Equations of turbulent motion in an incompressible fluid. <em>Dokl. Akad. Nauk SSSR</em>, 30(4):299–303, 1942.</p>
+</div>
+<div class="citation" id="id99" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>32<span class="fn-bracket">]</span></span>
+<p>W.P Jones and B.E Launder. The prediction of laminarization with a two-equation model of turbulence. <em>International Journal of Heat and Mass Transfer</em>, 15(2):301–314, February 1972. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/0017931072900762">https://linkinghub.elsevier.com/retrieve/pii/0017931072900762</a> (visited on 2023-06-07), <a class="reference external" href="https://doi.org/10.1016/0017-9310(72)90076-2">doi:10.1016/0017-9310(72)90076-2</a>.</p>
+</div>
+<div class="citation" id="id135" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>33<span class="fn-bracket">]</span></span>
+<p>Lars Umlauf and Hans Burchard. A generic length-scale equation for geophysical turbulence models. <em>Journal of Marine Research</em>, 61:235–265, 2003.</p>
+</div>
+<div class="citation" id="id98" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>34<span class="fn-bracket">]</span></span>
+<p>M. M. Gibson and B. E. Launder. Ground effects on pressure fluctuations in the atmospheric boundary layer. <em>Journal of Fluid Mechanics</em>, 86(3):491–511, June 1978. URL: <a class="reference external" href="https://www.cambridge.org/core/product/identifier/S0022112078001251/type/journal_article">https://www.cambridge.org/core/product/identifier/S0022112078001251/type/journal_article</a> (visited on 2023-06-08), <a class="reference external" href="https://doi.org/10.1017/S0022112078001251">doi:10.1017/S0022112078001251</a>.</p>
+</div>
+<div class="citation" id="id97" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>35<span class="fn-bracket">]</span></span>
+<p>George L. Mellor and Tetsuji Yamada. Development of a turbulence closure model for geophysical fluid problems. <em>Reviews of Geophysics</em>, 20(4):851, 1982. URL: <a class="reference external" href="http://doi.wiley.com/10.1029/RG020i004p00851">http://doi.wiley.com/10.1029/RG020i004p00851</a> (visited on 2023-06-08), <a class="reference external" href="https://doi.org/10.1029/RG020i004p00851">doi:10.1029/RG020i004p00851</a>.</p>
+</div>
+<div class="citation" id="id96" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>36<span class="fn-bracket">]</span></span>
+<p>Lakshmi H. Kantha and Carol Anne Clayson. An improved mixed layer model for geophysical applications. <em>Journal of Geophysical Research</em>, 99(C12):25235, 1994. URL: <a class="reference external" href="http://doi.wiley.com/10.1029/94JC02257">http://doi.wiley.com/10.1029/94JC02257</a> (visited on 2023-06-08), <a class="reference external" href="https://doi.org/10.1029/94JC02257">doi:10.1029/94JC02257</a>.</p>
+</div>
+<div class="citation" id="id95" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>37<span class="fn-bracket">]</span></span>
+<p>Patrick J. Luyten. An analytical and numerical study of surface and bottom boundary layers with variable forcing and application to the North Sea. <em>Journal of Marine Systems</em>, 8(3-4):171–189, September 1996. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/092479639600005X">https://linkinghub.elsevier.com/retrieve/pii/092479639600005X</a> (visited on 2023-06-08), <a class="reference external" href="https://doi.org/10.1016/0924-7963(96)00005-X">doi:10.1016/0924-7963(96)00005-X</a>.</p>
+</div>
+<div class="citation" id="id94" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>38<span class="fn-bracket">]</span></span>
+<p>Y. Cheng, V. M. Canuto, and A. M. Howard. An Improved Model for the Turbulent PBL. <em>Journal of the Atmospheric Sciences</em>, 59(9):1550–1565, May 2002. URL: <a class="reference external" href="http://journals.ametsoc.org/doi/10.1175/1520-0469(2002)059&lt;1550:AIMFTT&gt;2.0.CO;2">http://journals.ametsoc.org/doi/10.1175/1520-0469(2002)059&lt;1550:AIMFTT&gt;2.0.CO;2</a> (visited on 2023-06-08), <a class="reference external" href="https://doi.org/10.1175/1520-0469(2002)059&lt;1550:AIMFTT&gt;2.0.CO;2">doi:10.1175/1520-0469(2002)059&lt;1550:AIMFTT&gt;2.0.CO;2</a>.</p>
+</div>
+<div class="citation" id="id93" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>39<span class="fn-bracket">]</span></span>
+<p>B. Galperin, L. H. Kantha, S. Hassid, and A. Rosati. A Quasi-equilibrium Turbulent Energy Model for Geophysical Flows. <em>Journal of the Atmospheric Sciences</em>, 45(1):55–62, January 1988. URL: <a class="reference external" href="http://journals.ametsoc.org/doi/10.1175/1520-0469(1988)045&lt;0055:AQETEM&gt;2.0.CO;2">http://journals.ametsoc.org/doi/10.1175/1520-0469(1988)045&lt;0055:AQETEM&gt;2.0.CO;2</a> (visited on 2023-06-08), <a class="reference external" href="https://doi.org/10.1175/1520-0469(1988)045&lt;0055:AQETEM&gt;2.0.CO;2">doi:10.1175/1520-0469(1988)045&lt;0055:AQETEM&gt;2.0.CO;2</a>.</p>
+</div>
+<div class="citation" id="id134" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>40<span class="fn-bracket">]</span></span>
+<p>Florian Lemarié, Guillaume Samson, Jean-Luc Redelsperger, Hervé Giordani, Théo Brivoal, and Gurvan Madec. A simplified atmospheric boundary layer model for an improved representation of air–sea interactions in eddying oceanic models: implementation and first evaluation in NEMO (4.0). <em>Geoscientific Model Development</em>, 14(1):543–572, January 2021. URL: <a class="reference external" href="https://gmd.copernicus.org/articles/14/543/2021/">https://gmd.copernicus.org/articles/14/543/2021/</a> (visited on 2021-04-08), <a class="reference external" href="https://doi.org/10.5194/gmd-14-543-2021">doi:10.5194/gmd-14-543-2021</a>.</p>
+</div>
+<div class="citation" id="id145" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>41<span class="fn-bracket">]</span></span>
+<p>M.-N. Bouin, C. Lebeaupin Brossier, S. Malardel, A. Voldoire, and C. Sauvage. The wave-age-dependent stress parameterisation (wasp) for momentum and heat turbulent fluxes at sea in surfex v8.1. <em>Geoscientific Model Development</em>, 17(1):117–141, 2024. URL: <a class="reference external" href="https://gmd.copernicus.org/articles/17/117/2024/">https://gmd.copernicus.org/articles/17/117/2024/</a>, <a class="reference external" href="https://doi.org/10.5194/gmd-17-117-2024">doi:10.5194/gmd-17-117-2024</a>.</p>
+</div>
+<div class="citation" id="id88" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>42<span class="fn-bracket">]</span></span>
+<p>Lionel Renault, S. Masson, T. Arsouze, Gurvan Madec, and James C. McWilliams. Recipes for How to Force Oceanic Model Dynamics. <em>Journal of Advances in Modeling Earth Systems</em>, February 2020. URL: <a class="reference external" href="https://onlinelibrary.wiley.com/doi/10.1029/2019MS001715">https://onlinelibrary.wiley.com/doi/10.1029/2019MS001715</a> (visited on 2023-06-08), <a class="reference external" href="https://doi.org/10.1029/2019MS001715">doi:10.1029/2019MS001715</a>.</p>
+</div>
+<div class="citation" id="id87" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>43<span class="fn-bracket">]</span></span>
+<p>Xubin Zeng and Anton Beljaars. A prognostic scheme of sea surface skin temperature for modeling and data assimilation: SEA SURFACE SKIN TEMPERATURE SCHEME. <em>Geophysical Research Letters</em>, 32(14):n/a–n/a, July 2005. URL: <a class="reference external" href="http://doi.wiley.com/10.1029/2005GL023030">http://doi.wiley.com/10.1029/2005GL023030</a> (visited on 2023-06-08), <a class="reference external" href="https://doi.org/10.1029/2005GL023030">doi:10.1029/2005GL023030</a>.</p>
+</div>
+<div class="citation" id="id92" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>44<span class="fn-bracket">]</span></span>
+<p>E. Blayo and L. Debreu. Revisiting open boundary conditions from the point of view of characteristic variables. <em>Ocean Modelling</em>, 9(3):231–252, January 2005. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1463500304000447">https://linkinghub.elsevier.com/retrieve/pii/S1463500304000447</a> (visited on 2023-06-08), <a class="reference external" href="https://doi.org/10.1016/j.ocemod.2004.07.001">doi:10.1016/j.ocemod.2004.07.001</a>.</p>
+</div>
+<div class="citation" id="id147" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>45<span class="fn-bracket">]</span></span>
+<p>J-M Brankart, Guillem Candille, F Garnier, C Calone, A Melet, P-A Bouttier, Pierre Brasseur, and J Verron. A generic approach to explicit simulation of uncertainty in the nemo ocean model. <em>Geoscientific Model Development</em>, 8(5):1285–1297, 2015.</p>
+</div>
+<div class="citation" id="id3" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>46<span class="fn-bracket">]</span></span>
+<p>Simon Treillou, Patrick Marchesiello, and Christine M. Baker. Correction of coherent interference in wave-resolving nearshore models and validation with experimental data. <em>Ocean Modelling</em>, 189:102369, June 2024. <a class="reference external" href="https://doi.org/10.1016/j.ocemod.2024.102369">doi:10.1016/j.ocemod.2024.102369</a>.</p>
+</div>
+<div class="citation" id="id91" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>47<span class="fn-bracket">]</span></span>
+<p>Pierrick Penven, Laurent Debreu, Patrick Marchesiello, and James C. McWilliams. Evaluation and application of the ROMS 1-way embedding procedure to the central california upwelling system. <em>Ocean Modelling</em>, 12(1-2):157–187, January 2006. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1463500305000491">https://linkinghub.elsevier.com/retrieve/pii/S1463500305000491</a> (visited on 2023-06-08), <a class="reference external" href="https://doi.org/10.1016/j.ocemod.2005.05.002">doi:10.1016/j.ocemod.2005.05.002</a>.</p>
+</div>
+<div class="citation" id="id90" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>48<span class="fn-bracket">]</span></span>
+<p>Eric Blayo and Laurent Debreu. Adaptive Mesh Refinement for Finite-Difference Ocean Models: First Experiments. <em>Journal of Physical Oceanography</em>, 29(6):1239–1250, June 1999. URL: <a class="reference external" href="http://journals.ametsoc.org/doi/10.1175/1520-0485(1999)029&lt;1239:AMRFFD&gt;2.0.CO;2">http://journals.ametsoc.org/doi/10.1175/1520-0485(1999)029&lt;1239:AMRFFD&gt;2.0.CO;2</a> (visited on 2023-06-08), <a class="reference external" href="https://doi.org/10.1175/1520-0485(1999)029&lt;1239:AMRFFD&gt;2.0.CO;2">doi:10.1175/1520-0485(1999)029&lt;1239:AMRFFD&gt;2.0.CO;2</a>.</p>
+</div>
+<div class="citation" id="id89" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>49<span class="fn-bracket">]</span></span>
+<p>Laurent Debreu, Christophe Vouland, and Eric Blayo. AGRIF: Adaptive grid refinement in Fortran. <em>Computers &amp; Geosciences</em>, 34(1):8–13, January 2008. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S009830040700115X">https://linkinghub.elsevier.com/retrieve/pii/S009830040700115X</a> (visited on 2023-06-08), <a class="reference external" href="https://doi.org/10.1016/j.cageo.2007.01.009">doi:10.1016/j.cageo.2007.01.009</a>.</p>
+</div>
+<div class="citation" id="id86" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>50<span class="fn-bracket">]</span></span>
+<p>Meinte Blaas, Changming Dong, Patrick Marchesiello, James C. McWilliams, and Keith D. Stolzenbach. Sediment-transport modeling on Southern Californian shelves: A ROMS case study. <em>Continental Shelf Research</em>, 27(6):832–853, March 2007. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S027843430600389X">https://linkinghub.elsevier.com/retrieve/pii/S027843430600389X</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1016/j.csr.2006.12.003">doi:10.1016/j.csr.2006.12.003</a>.</p>
+</div>
+<div class="citation" id="id137" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>51<span class="fn-bracket">]</span></span>
+<p>RL Soulsby. Bed shear-stresses due to combined waves and currents. <em>Advances in coastal morphodynamics</em>, 1995.</p>
+</div>
+<div class="citation" id="id85" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>52<span class="fn-bracket">]</span></span>
+<p>William D. Grant and Ole Secher Madsen. Movable bed roughness in unsteady oscillatory flow. <em>Journal of Geophysical Research</em>, 87(C1):469, 1982. URL: <a class="reference external" href="http://doi.wiley.com/10.1029/JC087iC01p00469">http://doi.wiley.com/10.1029/JC087iC01p00469</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1029/JC087iC01p00469">doi:10.1029/JC087iC01p00469</a>.</p>
+</div>
+<div class="citation" id="id83" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>53<span class="fn-bracket">]</span></span>
+<p>Peter Nielsen. Suspended sediment concentrations under waves. <em>Coastal Engineering</em>, 10(1):23–31, May 1986. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/0378383986900372">https://linkinghub.elsevier.com/retrieve/pii/0378383986900372</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1016/0378-3839(86)90037-2">doi:10.1016/0378-3839(86)90037-2</a>.</p>
+</div>
+<div class="citation" id="id84" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>54<span class="fn-bracket">]</span></span>
+<p>Michael Z Li and Carl L Amos. SEDTRANS96: the upgraded and better calibrated sediment-transport model for continental shelves. <em>Computers &amp; Geosciences</em>, 27(6):619–645, July 2001. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0098300400001205">https://linkinghub.elsevier.com/retrieve/pii/S0098300400001205</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1016/S0098-3004(00)00120-5">doi:10.1016/S0098-3004(00)00120-5</a>.</p>
+</div>
+<div class="citation" id="id82" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>55<span class="fn-bracket">]</span></span>
+<p>John C. Warner, Christopher R. Sherwood, Richard P. Signell, Courtney K. Harris, and Hernan G. Arango. Development of a three-dimensional, regional, coupled wave, current, and sediment-transport model. <em>Computers &amp; Geosciences</em>, 34(10):1284–1306, October 2008. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0098300408000563">https://linkinghub.elsevier.com/retrieve/pii/S0098300408000563</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1016/j.cageo.2008.02.012">doi:10.1016/j.cageo.2008.02.012</a>.</p>
+</div>
+<div class="citation" id="id81" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>56<span class="fn-bracket">]</span></span>
+<p>Farshad Shafiei. Nutrient mass balance of a large riverine reservoir in the context of water residence time variability. <em>Environmental Science and Pollution Research</em>, 28(29):39082–39100, August 2021. URL: <a class="reference external" href="https://link.springer.com/10.1007/s11356-021-13297-8">https://link.springer.com/10.1007/s11356-021-13297-8</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1007/s11356-021-13297-8">doi:10.1007/s11356-021-13297-8</a>.</p>
+</div>
+<div class="citation" id="id80" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>57<span class="fn-bracket">]</span></span>
+<p>Courtney K. Harris and Patricia L. Wiberg. Approaches to quantifying long-term continental shelf sediment transport with an example from the Northern California STRESS mid-shelf site. <em>Continental Shelf Research</em>, 17(11):1389–1418, September 1997. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0278434397000174">https://linkinghub.elsevier.com/retrieve/pii/S0278434397000174</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1016/S0278-4343(97)00017-4">doi:10.1016/S0278-4343(97)00017-4</a>.</p>
+</div>
+<div class="citation" id="id79" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>58<span class="fn-bracket">]</span></span>
+<p>Dale R. Durran. <em>Numerical Methods for Fluid Dynamics</em>. Volume 32 of Texts in Applied Mathematics. Springer New York, New York, NY, 2010. ISBN 9781441964113 9781441964120. URL: <a class="reference external" href="http://link.springer.com/10.1007/978-1-4419-6412-0">http://link.springer.com/10.1007/978-1-4419-6412-0</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1007/978-1-4419-6412-0">doi:10.1007/978-1-4419-6412-0</a>.</p>
+</div>
+<div class="citation" id="id138" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>59<span class="fn-bracket">]</span></span>
+<p>E. Meyer-Peter and R. Müller. Formulas for bed-load transport. pages 39–64, 1948.</p>
+</div>
+<div class="citation" id="id78" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>60<span class="fn-bracket">]</span></span>
+<p>Tarandeep S. Kalra, Christopher R. Sherwood, John C. Warner, Yashar Rafati, and Tian-Jian Hsu. INVESTIGATING BEDLOAD TRANSPORT UNDER ASYMMETRICAL WAVES USING A COUPLED OCEAN-WAVE MODEL. In <em>Coastal Sediments 2019</em>, 591–604. Tampa/St. Petersburg, Florida, USA, May 2019. WORLD SCIENTIFIC. URL: <a class="reference external" href="https://www.worldscientific.com/doi/abs/10.1142/9789811204487_0052">https://www.worldscientific.com/doi/abs/10.1142/9789811204487_0052</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1142/9789811204487_0052">doi:10.1142/9789811204487_0052</a>.</p>
+</div>
+<div class="citation" id="id77" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>61<span class="fn-bracket">]</span></span>
+<p>G.R. Lesser, J.A. Roelvink, J.A.T.M. Van Kester, and G.S. Stelling. Development and validation of a three-dimensional morphological model. <em>Coastal Engineering</em>, 51(8-9):883–915, October 2004. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0378383904000870">https://linkinghub.elsevier.com/retrieve/pii/S0378383904000870</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1016/j.coastaleng.2004.07.014">doi:10.1016/j.coastaleng.2004.07.014</a>.</p>
+</div>
+<div class="citation" id="id76" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>62<span class="fn-bracket">]</span></span>
+<p>Mohammad Dibajnia and Akira Watanabe. Sheet Flow Under Nonlinear Waves and Currents. In <em>Coastal Engineering 1992</em>, 2015–2028. Venice, Italy, June 1993. American Society of Civil Engineers. URL: <a class="reference external" href="http://ascelibrary.org/doi/10.1061/9780872629332.154">http://ascelibrary.org/doi/10.1061/9780872629332.154</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1061/9780872629332.154">doi:10.1061/9780872629332.154</a>.</p>
+</div>
+<div class="citation" id="id54" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>63<span class="fn-bracket">]</span></span>
+<p>Jan S. Ribberink. Bed-load transport for steady flows and unsteady oscillatory flows. <em>Coastal Engineering</em>, 34(1-2):59–82, July 1998. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0378383998000131">https://linkinghub.elsevier.com/retrieve/pii/S0378383998000131</a> (visited on 2023-06-20), <a class="reference external" href="https://doi.org/10.1016/S0378-3839(98)00013-1">doi:10.1016/S0378-3839(98)00013-1</a>.</p>
+</div>
+<div class="citation" id="id139" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>64<span class="fn-bracket">]</span></span>
+<p>Leo C. van Rijn. Principles of sediment transport in rivers, estuaries and coastal seas. In 1993.</p>
+</div>
+<div class="citation" id="id75" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>65<span class="fn-bracket">]</span></span>
+<p>J.A. Roelvink. Coastal morphodynamic evolution techniques. <em>Coastal Engineering</em>, 53(2-3):277–287, February 2006. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0378383905001419">https://linkinghub.elsevier.com/retrieve/pii/S0378383905001419</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1016/j.coastaleng.2005.10.015">doi:10.1016/j.coastaleng.2005.10.015</a>.</p>
+</div>
+<div class="citation" id="id140" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>66<span class="fn-bracket">]</span></span>
+<p>R.L. Soulsby. Dynamics of marine sands: a manual for practical applications. <em>Oceanographic Literature Review</em>, 44(9):947, 1997.</p>
+</div>
+<div class="citation" id="id53" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>67<span class="fn-bracket">]</span></span>
+<p>J. Dungan Smith and S. R. McLean. Spatially averaged flow over a wavy surface. <em>Journal of Geophysical Research</em>, 82(12):1735–1746, April 1977. URL: <a class="reference external" href="http://doi.wiley.com/10.1029/JC082i012p01735">http://doi.wiley.com/10.1029/JC082i012p01735</a> (visited on 2023-06-20), <a class="reference external" href="https://doi.org/10.1029/JC082i012p01735">doi:10.1029/JC082i012p01735</a>.</p>
+</div>
+<div class="citation" id="id4" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>68<span class="fn-bracket">]</span></span>
+<p>Romaric Verney, Robert Lafite, Jean Claude Brun-Cottan, and Pierre Le Hir. Behaviour of a floc population during a tidal cycle: Laboratory experiments and numerical modelling. <em>Continental Shelf Research</em>, 31(10):S64–S83, July 2011. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0278434310000415">https://linkinghub.elsevier.com/retrieve/pii/S0278434310000415</a> (visited on 2023-08-04), <a class="reference external" href="https://doi.org/10.1016/j.csr.2010.02.005">doi:10.1016/j.csr.2010.02.005</a>.</p>
+</div>
+<div class="citation" id="id69" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>69<span class="fn-bracket">]</span></span>
+<p>Pierre Le Hir, Florence Cayocca, and Benoît Waeles. Dynamics of sand and mud mixtures: A multiprocess-based modelling strategy. <em>Continental Shelf Research</em>, 31(10):S135–S149, July 2011. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0278434310003833">https://linkinghub.elsevier.com/retrieve/pii/S0278434310003833</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1016/j.csr.2010.12.009">doi:10.1016/j.csr.2010.12.009</a>.</p>
+</div>
+<div class="citation" id="id21" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>70<span class="fn-bracket">]</span></span>
+<p>Baptiste Mengual, Pierre Le Hir, Aurélie Rivier, Matthieu Caillaud, and Florent Grasso. Numerical modeling of bedload and suspended load contributions to morphological evolution of the Seine Estuary (France). <em>International Journal of Sediment Research</em>, 36(6):723–735, December 2021. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1001627920300755">https://linkinghub.elsevier.com/retrieve/pii/S1001627920300755</a> (visited on 2023-06-26), <a class="reference external" href="https://doi.org/10.1016/j.ijsrc.2020.07.003">doi:10.1016/j.ijsrc.2020.07.003</a>.</p>
+</div>
+<div class="citation" id="id141" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>71<span class="fn-bracket">]</span></span>
+<p>Aurélie Rivier, Pierre Le Hir, Pascal Bailly Du Bois, Philippe Laguionie, and Mehdi Morillon. Numerical modelling of heterogeneous sediment transport: new insights for particulate radionuclide transport and deposition. 2017. URL: <a class="reference external" href="https://archimer.ifremer.fr/doc/00394/50580/">https://archimer.ifremer.fr/doc/00394/50580/</a>.</p>
+</div>
+<div class="citation" id="id20" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>72<span class="fn-bracket">]</span></span>
+<p>Leo C. Van Rijn. Sediment Pick‐Up Functions. <em>Journal of Hydraulic Engineering</em>, 110(10):1494–1502, October 1984. URL: <a class="reference external" href="https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9429%281984%29110%3A10%281494%29">https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9429%281984%29110%3A10%281494%29</a> (visited on 2023-06-26), <a class="reference external" href="https://doi.org/10.1061/(ASCE)0733-9429(1984)110:10(1494)">doi:10.1061/(ASCE)0733-9429(1984)110:10(1494)</a>.</p>
+</div>
+<div class="citation" id="id19" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>73<span class="fn-bracket">]</span></span>
+<p>Weiming Wu and Qianru Lin. Nonuniform sediment transport under non-breaking waves and currents. <em>Coastal Engineering</em>, 90:1–11, August 2014. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0378383914000763">https://linkinghub.elsevier.com/retrieve/pii/S0378383914000763</a> (visited on 2023-06-26), <a class="reference external" href="https://doi.org/10.1016/j.coastaleng.2014.04.006">doi:10.1016/j.coastaleng.2014.04.006</a>.</p>
+</div>
+<div class="citation" id="id146" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>74<span class="fn-bracket">]</span></span>
+<p>J. Vareilles. Activity report of the post-doctorate consequences of climate change on ecogeomorphology of estuaries. Technical Report, IFREMER, 2013. URL: <a class="reference external" href="https://archimer.ifremer.fr/doc/01005/111619/">https://archimer.ifremer.fr/doc/01005/111619/</a>.</p>
+</div>
+<div class="citation" id="id68" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>75<span class="fn-bracket">]</span></span>
+<p>Baptiste Mengual, Pierre Le Hir, Florence Cayocca, and Thierry Garlan. Modelling Fine Sediment Dynamics: Towards a Common Erosion Law for Fine Sand, Mud and Mixtures. <em>Water</em>, 9(8):564, July 2017. URL: <a class="reference external" href="http://www.mdpi.com/2073-4441/9/8/564">http://www.mdpi.com/2073-4441/9/8/564</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.3390/w9080564">doi:10.3390/w9080564</a>.</p>
+</div>
+<div class="citation" id="id18" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>76<span class="fn-bracket">]</span></span>
+<p>Weiming Wu and Wei Li. Porosity of bimodal sediment mixture with particle filling. <em>International Journal of Sediment Research</em>, 32(2):253–259, June 2017. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1001627917300793">https://linkinghub.elsevier.com/retrieve/pii/S1001627917300793</a> (visited on 2023-06-26), <a class="reference external" href="https://doi.org/10.1016/j.ijsrc.2017.03.005">doi:10.1016/j.ijsrc.2017.03.005</a>.</p>
+</div>
+<div class="citation" id="id67" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>77<span class="fn-bracket">]</span></span>
+<p>John K. Wooster, Scott R. Dusterhoff, Yantao Cui, Leonard S. Sklar, William E. Dietrich, and Mary Malko. Sediment supply and relative size distribution effects on fine sediment infiltration into immobile gravels: FINE SEDIMENT INFILTRATION INTO IMMOBILE GRAVELS. <em>Water Resources Research</em>, March 2008. URL: <a class="reference external" href="http://doi.wiley.com/10.1029/2006WR005815">http://doi.wiley.com/10.1029/2006WR005815</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1029/2006WR005815">doi:10.1029/2006WR005815</a>.</p>
+</div>
+<div class="citation" id="id52" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>78<span class="fn-bracket">]</span></span>
+<p>Yantao Cui, Chris Paola, and Gary Parker. Numerical simulation of aggradation and downstream fining. <em>Journal of Hydraulic Research</em>, 34(2):185–204, March 1996. URL: <a class="reference external" href="https://www.tandfonline.com/doi/full/10.1080/00221689609498496">https://www.tandfonline.com/doi/full/10.1080/00221689609498496</a> (visited on 2023-06-20), <a class="reference external" href="https://doi.org/10.1080/00221689609498496">doi:10.1080/00221689609498496</a>.</p>
+</div>
+<div class="citation" id="id2" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>79<span class="fn-bracket">]</span></span>
+<p>A. Hibma. <em>Morphodynamic modelling of estuarine channel-shoal systems</em>. PhD thesis, Delft University of Technology, 2004. URL: <a class="reference external" href="https://resolver.tudelft.nl/uuid:f99c575b-b76b-4aa7-851d-0dca3d380759">https://resolver.tudelft.nl/uuid:f99c575b-b76b-4aa7-851d-0dca3d380759</a> (visited on 2025-07-09).</p>
+</div>
+<div class="citation" id="id65" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>80<span class="fn-bracket">]</span></span>
+<p>L. M. Merckelbach and C. Kranenburg. Equations for effective stress and permeability of soft mud–sand mixtures. <em>Géotechnique</em>, 54(4):235–243, May 2004. URL: <a class="reference external" href="https://www.icevirtuallibrary.com/doi/10.1680/geot.2004.54.4.235">https://www.icevirtuallibrary.com/doi/10.1680/geot.2004.54.4.235</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1680/geot.2004.54.4.235">doi:10.1680/geot.2004.54.4.235</a>.</p>
+</div>
+<div class="citation" id="id10" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>81<span class="fn-bracket">]</span></span>
+<p>W. H. McAnally. <em>Aggregation and deposition of estuarial fine sediment</em>. PhD thesis, University of Florida, 1999.</p>
+</div>
+<div class="citation" id="id64" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>82<span class="fn-bracket">]</span></span>
+<p>J.C. Winterwerp, A.J. Bale, M.C. Christie, K.R. Dyer, S. Jones, D.G. Lintern, A.J. Manning, and W. Roberts. Flocculation and settling velocity of fine sediment. In <em>Proceedings in Marine Science</em>, volume 5, pages 25–40. Elsevier, 2002. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1568269202800067">https://linkinghub.elsevier.com/retrieve/pii/S1568269202800067</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1016/S1568-2692(02)80006-7">doi:10.1016/S1568-2692(02)80006-7</a>.</p>
+</div>
+<div class="citation" id="id17" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>83<span class="fn-bracket">]</span></span>
+<p>W. van Leussen. <em>Estuarine macroflocs and their role in fine-grained sediment transport</em>. PhD thesis, University of Utrecht, 1994.</p>
+</div>
+<div class="citation" id="id142" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>84<span class="fn-bracket">]</span></span>
+<p>J.C. Winterwerp. On the dynamic of high-concentrated mud suspensions. 99:, 01 1999.</p>
+</div>
+<div class="citation" id="id51" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>85<span class="fn-bracket">]</span></span>
+<p>Eric Wolanski, Takashi Asaeda, and Jorg Imberger. Mixing across a lutocline. <em>Limnology and Oceanography</em>, 34(5):931–938, July 1989. URL: <a class="reference external" href="http://doi.wiley.com/10.4319/lo.1989.34.5.0931">http://doi.wiley.com/10.4319/lo.1989.34.5.0931</a> (visited on 2023-06-20), <a class="reference external" href="https://doi.org/10.4319/lo.1989.34.5.0931">doi:10.4319/lo.1989.34.5.0931</a>.</p>
+</div>
+<div class="citation" id="id9" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>86<span class="fn-bracket">]</span></span>
+<p>M. Smoluchowski. Versuch einer mathematischen theorie des koagulations-kinetik kolloid losungen. <em>Zeitschrift fur Physikalisch&#64;phdthesise Chemie</em>, 92:129–168, 1917.</p>
+</div>
+<div class="citation" id="id50" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>87<span class="fn-bracket">]</span></span>
+<p>C. Kranenburg. The fractal structure of cohesive sediment aggregates. <em>Estuarine, Coastal and Shelf Science</em>, 39(6):451–460, January 1994. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0272771406800028">https://linkinghub.elsevier.com/retrieve/pii/S0272771406800028</a> (visited on 2023-06-20), <a class="reference external" href="https://doi.org/10.1016/S0272-7714(06)80002-8">doi:10.1016/S0272-7714(06)80002-8</a>.</p>
+</div>
+<div class="citation" id="id8" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>88<span class="fn-bracket">]</span></span>
+<p>W.H. McAnally and A.J. Mehta. Collisional aggregation of fine estuarial sediment. In <em>Proceedings in Marine Science</em>, volume 3, pages 19–39. Elsevier, 2000. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1568269200801102">https://linkinghub.elsevier.com/retrieve/pii/S1568269200801102</a> (visited on 2023-08-04), <a class="reference external" href="https://doi.org/10.1016/S1568-2692(00)80110-2">doi:10.1016/S1568-2692(00)80110-2</a>.</p>
+</div>
+<div class="citation" id="id5" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>89<span class="fn-bracket">]</span></span>
+<p>W.H. McAnally and A.J. Mehta. Significance of Aggregation of Fine Sediment Particles in Their Deposition. <em>Estuarine, Coastal and Shelf Science</em>, 54(4):643–653, April 2002. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0272771401908479">https://linkinghub.elsevier.com/retrieve/pii/S0272771401908479</a> (visited on 2023-08-04), <a class="reference external" href="https://doi.org/10.1006/ecss.2001.0847">doi:10.1006/ecss.2001.0847</a>.</p>
+</div>
+<div class="citation" id="id72" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>90<span class="fn-bracket">]</span></span>
+<p>Florent Grasso, Pierre Le Hir, and Philippe Bassoullet. Numerical modelling of mixed-sediment consolidation. <em>Ocean Dynamics</em>, 65(4):607–616, 2015. URL: <a class="reference external" href="https://doi.org/10.1007/s10236-015-0818-x">https://doi.org/10.1007/s10236-015-0818-x</a>, <a class="reference external" href="https://doi.org/10.1007/s10236-015-0818-x">doi:10.1007/s10236-015-0818-x</a>.</p>
+</div>
+<div class="citation" id="id73" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>91<span class="fn-bracket">]</span></span>
+<p>E. A. Toorman. Sedimentation and self-weight consolidation: general unifying theory. <em>Géotechnique</em>, 46(1):103–113, 1996. URL: <a class="reference external" href="https://doi.org/10.1680/geot.1996.46.1.103">https://doi.org/10.1680/geot.1996.46.1.103</a>, <a class="reference external" href="https://arxiv.org/abs/https://doi.org/10.1680/geot.1996.46.1.103">arXiv:https://doi.org/10.1680/geot.1996.46.1.103</a>, <a class="reference external" href="https://doi.org/10.1680/geot.1996.46.1.103">doi:10.1680/geot.1996.46.1.103</a>.</p>
+</div>
+<div class="citation" id="id70" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>92<span class="fn-bracket">]</span></span>
+<p>Alain Alexis, Philippe Bassoullet, Pierre Le Hir, and Charles Teisson. <em>Consolidation of Soft Marine Soils: Unifying Theories, Numerical Modelling and in Situ Experiments</em>, chapter, pages 2949–2961. Coastal Engineering 1992, 1992. URL: <a class="reference external" href="https://ascelibrary.org/doi/abs/10.1061/9780872629332.225">https://ascelibrary.org/doi/abs/10.1061/9780872629332.225</a>, <a class="reference external" href="https://arxiv.org/abs/https://ascelibrary.org/doi/pdf/10.1061/9780872629332.225">arXiv:https://ascelibrary.org/doi/pdf/10.1061/9780872629332.225</a>, <a class="reference external" href="https://doi.org/10.1061/9780872629332.225">doi:10.1061/9780872629332.225</a>.</p>
+</div>
+<div class="citation" id="id74" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>93<span class="fn-bracket">]</span></span>
+<p>E. A. Toorman. Sedimentation and self-weight consolidation: constitutive equations and numerical modelling. <em>Géotechnique</em>, 49(6):709–726, 1999. URL: <a class="reference external" href="https://doi.org/10.1680/geot.1999.49.6.709">https://doi.org/10.1680/geot.1999.49.6.709</a>, <a class="reference external" href="https://arxiv.org/abs/https://doi.org/10.1680/geot.1999.49.6.709">arXiv:https://doi.org/10.1680/geot.1999.49.6.709</a>, <a class="reference external" href="https://doi.org/10.1680/geot.1999.49.6.709">doi:10.1680/geot.1999.49.6.709</a>.</p>
+</div>
+<div class="citation" id="id71" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>94<span class="fn-bracket">]</span></span>
+<p>G. Bartholomeeusen, G. C. Sills, D. Znidarčić, W. Van Kesteren, L. M. Merckelbach, R. Pyke, W. D. Carrier, H. Lin, D. Penumadu, H. Winterwerp, S. Masala, and D. Chan. Sidere: numerical prediction of large-strain consolidation. <em>Géotechnique</em>, 52(9):639–648, 2002. URL: <a class="reference external" href="https://doi.org/10.1680/geot.2002.52.9.639">https://doi.org/10.1680/geot.2002.52.9.639</a>, <a class="reference external" href="https://arxiv.org/abs/https://doi.org/10.1680/geot.2002.52.9.639">arXiv:https://doi.org/10.1680/geot.2002.52.9.639</a>, <a class="reference external" href="https://doi.org/10.1680/geot.2002.52.9.639">doi:10.1680/geot.2002.52.9.639</a>.</p>
+</div>
+<div class="citation" id="id66" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>95<span class="fn-bracket">]</span></span>
+<p>L. M. Merckelbach and C. Kranenburg. Determining effective stress and permeability equations for soft mud from simple laboratory experiments. <em>Géotechnique</em>, 54(9):581–591, 2004. URL: <a class="reference external" href="https://doi.org/10.1680/geot.2004.54.9.581">https://doi.org/10.1680/geot.2004.54.9.581</a>, <a class="reference external" href="https://arxiv.org/abs/https://doi.org/10.1680/geot.2004.54.9.581">arXiv:https://doi.org/10.1680/geot.2004.54.9.581</a>, <a class="reference external" href="https://doi.org/10.1680/geot.2004.54.9.581">doi:10.1680/geot.2004.54.9.581</a>.</p>
+</div>
+<div class="citation" id="id16" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>96<span class="fn-bracket">]</span></span>
+<p>Katerini Kombiadou, Florian Ganthy, Verney Romaric, Martin Plus, and Sottolichio Aldo. Modelling the effects of zostera noltei meadows on sediment dynamics: application to the arcachon lagoon. <em>Ocean Dynamics</em>, 64(10):1499–1516, 2014. URL:, <a class="reference external" href="https://doi.org/https://doi.org/10.1007/s10236-014-0754-1">doi:https://doi.org/10.1007/s10236-014-0754-1</a>.</p>
+</div>
+<div class="citation" id="id11" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>97<span class="fn-bracket">]</span></span>
+<p>Florian Ganthy, Romaric Verney, Arnaud Le Pevedic, and Franck Dumas. Modelling water flow in presence of various obstructions: description and validation of a generic module for 2- and 3-dimensional simulations. <em>Continental Shelf Research</em>, 295:105580, 2025. URL: <a class="reference external" href="https://www.sciencedirect.com/science/article/pii/S0278434325001803">https://www.sciencedirect.com/science/article/pii/S0278434325001803</a>, <a class="reference external" href="https://doi.org/https://doi.org/10.1016/j.csr.2025.105580">doi:https://doi.org/10.1016/j.csr.2025.105580</a>.</p>
+</div>
+<div class="citation" id="id14" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>98<span class="fn-bracket">]</span></span>
+<p>Mohamed Abdelrhman. Modeling coupling between eelgrass zostera marina and water flow. <em>Marine Ecology-progress Series - MAR ECOL-PROGR SER</em>, 338:81–96, 05 2007. <a class="reference external" href="https://doi.org/10.3354/meps338081">doi:10.3354/meps338081</a>.</p>
+</div>
+<div class="citation" id="id15" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>99<span class="fn-bracket">]</span></span>
+<p>Mohamed Abdelrhman. Effect of eelgrass zostera marina canopies on flow and transport. <em>Marine Ecology-progress Series - MAR ECOL-PROGR SER</em>, 248:67–83, 02 2003. <a class="reference external" href="https://doi.org/10.3354/meps248067">doi:10.3354/meps248067</a>.</p>
+</div>
+<div class="citation" id="id63" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>100<span class="fn-bracket">]</span></span>
+<p>Nicolas Gruber, Hartmut Frenzel, Scott C. Doney, Patrick Marchesiello, James C. McWilliams, John R. Moisan, John J. Oram, Gian-Kasper Plattner, and Keith D. Stolzenbach. Eddy-resolving simulation of plankton ecosystem dynamics in the California Current System. <em>Deep Sea Research Part I: Oceanographic Research Papers</em>, 53(9):1483–1516, September 2006. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0967063706001713">https://linkinghub.elsevier.com/retrieve/pii/S0967063706001713</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1016/j.dsr.2006.06.005">doi:10.1016/j.dsr.2006.06.005</a>.</p>
+</div>
+<div class="citation" id="id62" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>101<span class="fn-bracket">]</span></span>
+<p>Nicolas Gruber, Zouhair Lachkar, Hartmut Frenzel, Patrick Marchesiello, Matthias Münnich, James C. McWilliams, Takeyoshi Nagai, and Gian-Kasper Plattner. Eddy-induced reduction of biological production in eastern boundary upwelling systems. <em>Nature Geoscience</em>, 4(11):787–792, November 2011. URL: <a class="reference external" href="https://www.nature.com/articles/ngeo1273">https://www.nature.com/articles/ngeo1273</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1038/ngeo1273">doi:10.1038/ngeo1273</a>.</p>
+</div>
+<div class="citation" id="id61" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>102<span class="fn-bracket">]</span></span>
+<p>E. Gutknecht, I. Dadou, B. Le Vu, G. Cambon, J. Sudre, V. Garçon, E. Machu, T. Rixen, A. Kock, A. Flohr, A. Paulmier, and G. Lavik. Coupled physical/biogeochemical modeling including O&amp;lt;sub&amp;gt;2&amp;lt;/sub&amp;gt;-dependent processes in the Eastern Boundary Upwelling Systems: application in the Benguela. <em>Biogeosciences</em>, 10(6):3559–3591, June 2013. URL: <a class="reference external" href="https://bg.copernicus.org/articles/10/3559/2013/">https://bg.copernicus.org/articles/10/3559/2013/</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.5194/bg-10-3559-2013">doi:10.5194/bg-10-3559-2013</a>.</p>
+</div>
+<div class="citation" id="id60" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>103<span class="fn-bracket">]</span></span>
+<p>B. Aumont, S. Szopa, and S. Madronich. Modelling the evolution of organic carbon during its gas-phase tropospheric oxidation: development of an explicit model based on a self generating approach. <em>Atmospheric Chemistry and Physics</em>, 5(9):2497–2517, September 2005. URL: <a class="reference external" href="https://acp.copernicus.org/articles/5/2497/2005/">https://acp.copernicus.org/articles/5/2497/2005/</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.5194/acp-5-2497-2005">doi:10.5194/acp-5-2497-2005</a>.</p>
+</div>
+<div class="citation" id="id59" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>104<span class="fn-bracket">]</span></span>
+<p>Martin Huret, Isabelle Dadou, Franck Dumas, Pascal Lazure, and Véronique Garçon. Coupling physical and biogeochemical processes in the Río de la Plata plume. <em>Continental Shelf Research</em>, 25(5-6):629–653, March 2005. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0278434304002614">https://linkinghub.elsevier.com/retrieve/pii/S0278434304002614</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1016/j.csr.2004.10.003">doi:10.1016/j.csr.2004.10.003</a>.</p>
+</div>
+<div class="citation" id="id58" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>105<span class="fn-bracket">]</span></span>
+<p>E.V. Yakushev, F. Pollehne, G. Jost, I. Kuznetsov, B. Schneider, and L. Umlauf. Analysis of the water column oxic/anoxic interface in the Black and Baltic seas with a numerical model. <em>Marine Chemistry</em>, 107(3):388–410, December 2007. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0304420307001314">https://linkinghub.elsevier.com/retrieve/pii/S0304420307001314</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1016/j.marchem.2007.06.003">doi:10.1016/j.marchem.2007.06.003</a>.</p>
+</div>
+<div class="citation" id="id57" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>106<span class="fn-bracket">]</span></span>
+<p>Teodoro Coba De La Peña, Francisco J. Redondo, Esteban Manrique, M. M. Lucas, and José J. Pueyo. Nitrogen fixation persists under conditions of salt stress in transgenic Medicago truncatula plants expressing a cyanobacterial flavodoxin: Flavodoxin induces salt tolerance in nodules. <em>Plant Biotechnology Journal</em>, 8(9):954–965, December 2010. URL: <a class="reference external" href="https://onlinelibrary.wiley.com/doi/10.1111/j.1467-7652.2010.00519.x">https://onlinelibrary.wiley.com/doi/10.1111/j.1467-7652.2010.00519.x</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1111/j.1467-7652.2010.00519.x">doi:10.1111/j.1467-7652.2010.00519.x</a>.</p>
+</div>
+<div class="citation" id="id56" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>107<span class="fn-bracket">]</span></span>
+<p>P. Suntharalingam, J. L. Sarmiento, and J. R. Toggweiler. Global significance of nitrous-oxide production and transport from oceanic low-oxygen zones: A modeling study. <em>Global Biogeochemical Cycles</em>, 14(4):1353–1370, December 2000. URL: <a class="reference external" href="http://doi.wiley.com/10.1029/1999GB900100">http://doi.wiley.com/10.1029/1999GB900100</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1029/1999GB900100">doi:10.1029/1999GB900100</a>.</p>
+</div>
+<div class="citation" id="id55" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>108<span class="fn-bracket">]</span></span>
+<p>Parvadha Suntharalingam, Erik Buitenhuis, Corinne Le Quéré, Frank Dentener, Cynthia Nevison, James H. Butler, Hermann W. Bange, and Grant Forster. Quantifying the impact of anthropogenic nitrogen deposition on oceanic nitrous oxide: ANTHROPOGENIC N DEPOSITION AND OCEAN N $_\textrm 2$ O. <em>Geophysical Research Letters</em>, 39(7):n/a–n/a, April 2012. URL: <a class="reference external" href="http://doi.wiley.com/10.1029/2011GL050778">http://doi.wiley.com/10.1029/2011GL050778</a> (visited on 2023-06-09), <a class="reference external" href="https://doi.org/10.1029/2011GL050778">doi:10.1029/2011GL050778</a>.</p>
+</div>
+<div class="citation" id="id130" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>109<span class="fn-bracket">]</span></span>
+<p>de Boyer Montegut C., Madec G., S. Fischer A., Lazar A., and Iudicone D. Mixed layer depth over the global ocean : an examination of profile data and a profile-based climatology. <em>Journal of Geophysical Research</em>, 109():C12003, December 2004. URL: <a class="reference external" href="https://www.researchgate.net/publication/229010378_Mixed_layer_ depth_over_the_global_ocean_An_examination_of_profile_data_and_a_profile -based_climatology">https://www.researchgate.net/publication/229010378_Mixed_layer_ depth_over_the_global_ocean_An_examination_of_profile_data_and_a_profile -based_climatology</a> (visited on 2024-10-22), <a class="reference external" href="https://doi.org/10.1029/2004JC002378">doi:10.1029/2004JC002378</a>.</p>
+</div>
+<div class="citation" id="id151" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>110<span class="fn-bracket">]</span></span>
+<p>J. Gula, M.J. Molemaker, and James C. McWilliams. Gulf Stream dynamics along the Southeastern U.S. Seaboard. <em>J. Phys. Oceanogr.</em>, 45(3):690–715, 2015.</p>
+</div>
+<div class="citation" id="id152" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>111<span class="fn-bracket">]</span></span>
+<p>J. Schoonover, W. Dewar, N. Wienders, J. Gula, James C. McWilliams, M.J. Molemaker, S. Bates, G. Danabasoglu, and S. Yeager. North atlantic barotropic vorticity balances in numerical models. <em>J. Phys. Oceanogr.</em>, 46:289–303, 2016.</p>
+</div>
+<div class="citation" id="id153" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>112<span class="fn-bracket">]</span></span>
+<p>D.E. Harrison and A.R. Robinson. Energy analysis of open regions of turbulent flows: Mean eddy energetics of a numerical ocean circulation experiment. <em>Dyn. Atmos. Ocean</em>, 2:185–211, 1978.</p>
+</div>
+<div class="citation" id="id154" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>113<span class="fn-bracket">]</span></span>
+<p>J. Gula, M.J. Molemaker, and James C. McWilliams. Topographic generation of submesoscale centrifugal instability and energy dissipation. <em>Nat. Commu.</em>, 7:12811, 2016. <a class="reference external" href="https://doi.org/10.1038/ncomms12811">doi:10.1038/ncomms12811</a>.</p>
+</div>
+<div class="citation" id="id44" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>114<span class="fn-bracket">]</span></span>
+<p>Giulio Boccaletti, Ronald C. Pacanowski, S. George, H. Philander, and Alexey V. Fedorov. The Thermal Structure of the Upper Ocean. <em>Journal of Physical Oceanography</em>, 34(4):888–902, April 2004. URL: <a class="reference external" href="http://journals.ametsoc.org/doi/10.1175/1520-0485(2004)034&lt;0888:TTSOTU&gt;2.0.CO;2">http://journals.ametsoc.org/doi/10.1175/1520-0485(2004)034&lt;0888:TTSOTU&gt;2.0.CO;2</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1175/1520-0485(2004)034&lt;0888:TTSOTU&gt;2.0.CO;2">doi:10.1175/1520-0485(2004)034&lt;0888:TTSOTU&gt;2.0.CO;2</a>.</p>
+</div>
+<div class="citation" id="id41" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>115<span class="fn-bracket">]</span></span>
+<p>Philippe Estrade, Patrick Marchesiello, Alain Colin De Verdière, and Claude Roy. Cross-shelf structure of coastal upwelling: A two — dimensional extension of Ekman's theory and a mechanism for inner shelf upwelling shut down. <em>Journal of Marine Research</em>, 66(5):589–616, September 2008. URL: <a class="reference external" href="http://openurl.ingenta.com/content/xref?genre=article&amp;issn=0022-2402&amp;volume=66&amp;issue=5&amp;spage=589">http://openurl.ingenta.com/content/xref?genre=article&amp;issn=0022-2402&amp;volume=66&amp;issue=5&amp;spage=589</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1357/002224008787536790">doi:10.1357/002224008787536790</a>.</p>
+</div>
+<div class="citation" id="id40" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>116<span class="fn-bracket">]</span></span>
+<p>P. Marchesiello and P. Estrade. Upwelling limitation by onshore geostrophic flow. <em>Journal of Marine Research</em>, 68(1):37–62, January 2010. URL: <a class="reference external" href="http://www.ingentaconnect.com/content/10.1357/002224010793079004">http://www.ingentaconnect.com/content/10.1357/002224010793079004</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1357/002224010793079004">doi:10.1357/002224010793079004</a>.</p>
+</div>
+<div class="citation" id="id47" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>117<span class="fn-bracket">]</span></span>
+<p>John P. Boyd. Equatorial Solitary Waves. Part I: Rossby Solitons. <em>Journal of Physical Oceanography</em>, 10(11):1699–1717, November 1980. URL: <a class="reference external" href="http://journals.ametsoc.org/doi/10.1175/1520-0485(1980)010&lt;1699:ESWPIR&gt;2.0.CO;2">http://journals.ametsoc.org/doi/10.1175/1520-0485(1980)010&lt;1699:ESWPIR&gt;2.0.CO;2</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1175/1520-0485(1980)010&lt;1699:ESWPIR&gt;2.0.CO;2">doi:10.1175/1520-0485(1980)010&lt;1699:ESWPIR&gt;2.0.CO;2</a>.</p>
+</div>
+<div class="citation" id="id45" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>118<span class="fn-bracket">]</span></span>
+<p>William Carlisle Thacker. Some exact solutions to the nonlinear shallow-water wave equations. <em>Journal of Fluid Mechanics</em>, 107(-1):499, June 1981. URL: <a class="reference external" href="http://www.journals.cambridge.org/abstract_S0022112081001882">http://www.journals.cambridge.org/abstract_S0022112081001882</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1017/S0022112081001882">doi:10.1017/S0022112081001882</a>.</p>
+</div>
+<div class="citation" id="id34" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>119<span class="fn-bracket">]</span></span>
+<p>James C. McWilliams and Glenn R. Flierl. On the Evolution of Isolated, Nonlinear Vortices. <em>Journal of Physical Oceanography</em>, 9(6):1155–1182, November 1979. URL: <a class="reference external" href="http://journals.ametsoc.org/doi/10.1175/1520-0485(1979)009&lt;1155:OTEOIN&gt;2.0.CO;2">http://journals.ametsoc.org/doi/10.1175/1520-0485(1979)009&lt;1155:OTEOIN&gt;2.0.CO;2</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1175/1520-0485(1979)009&lt;1155:OTEOIN&gt;2.0.CO;2">doi:10.1175/1520-0485(1979)009&lt;1155:OTEOIN&gt;2.0.CO;2</a>.</p>
+</div>
+<div class="citation" id="id39" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>120<span class="fn-bracket">]</span></span>
+<p>Emanuele Di Lorenzo, William R. Young, and Stefan Llewellyn Smith. Numerical and Analytical Estimates of M2 Tidal Conversion at Steep Oceanic Ridges. <em>Journal of Physical Oceanography</em>, 36(6):1072–1084, June 2006. URL: <a class="reference external" href="http://journals.ametsoc.org/doi/10.1175/JPO2880.1">http://journals.ametsoc.org/doi/10.1175/JPO2880.1</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1175/JPO2880.1">doi:10.1175/JPO2880.1</a>.</p>
+</div>
+<div class="citation" id="id148" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>121<span class="fn-bracket">]</span></span>
+<p>A. Pichon. Tests académiques de marée. Rapport interne 21, Service Hydrographique et Océanographique de la Marine, 2007. Rapport interne du 19 octobre 2007.</p>
+</div>
+<div class="citation" id="id36" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>122<span class="fn-bracket">]</span></span>
+<p>B. Weir, Y. Uchiyama, E. M. Lane, J. M. Restrepo, and J. C. McWilliams. A vortex force analysis of the interaction of rip currents and surface gravity waves. <em>Journal of Geophysical Research</em>, 116(C5):C05001, May 2011. URL: <a class="reference external" href="http://doi.wiley.com/10.1029/2010JC006232">http://doi.wiley.com/10.1029/2010JC006232</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1029/2010JC006232">doi:10.1029/2010JC006232</a>.</p>
+</div>
+<div class="citation" id="id35" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>123<span class="fn-bracket">]</span></span>
+<p>Patrick Marchesiello, Francis Auclair, Laurent Debreu, James McWilliams, Rafael Almar, Rachid Benshila, and Franck Dumas. Tridimensional nonhydrostatic transient rip currents in a wave-resolving model. <em>Ocean Modelling</em>, 163:101816, July 2021. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1463500321000676">https://linkinghub.elsevier.com/retrieve/pii/S1463500321000676</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1016/j.ocemod.2021.101816">doi:10.1016/j.ocemod.2021.101816</a>.</p>
+</div>
+<div class="citation" id="id33" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>124<span class="fn-bracket">]</span></span>
+<p>Patrick Marchesiello, Julien Chauchat, Hassan Shafiei, Rafael Almar, Rachid Benshila, Franck Dumas, and Laurent Debreu. 3D wave-resolving simulation of sandbar migration. <em>Ocean Modelling</em>, 180:102127, December 2022. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S146350032200141X">https://linkinghub.elsevier.com/retrieve/pii/S146350032200141X</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1016/j.ocemod.2022.102127">doi:10.1016/j.ocemod.2022.102127</a>.</p>
+</div>
+<div class="citation" id="id149" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>125<span class="fn-bracket">]</span></span>
+<p>J. A. Roelvink and Ad Reniers. Lip 11d delta flume experiments: a dataset for profile model validation. Data Report, WL | Delft Hydraulics, Rotterdam, The Netherlands, January 1995. URL: <a class="reference external" href="https://svn.oss.deltares.nl/repos/openearthrawdata/trunk/deltares/LIP11D/doc/2_LIP11D_1_70.pdf">https://svn.oss.deltares.nl/repos/openearthrawdata/trunk/deltares/LIP11D/doc/2_LIP11D_1_70.pdf</a>.</p>
+</div>
+<div class="citation" id="id150" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>126<span class="fn-bracket">]</span></span>
+<p>Hassan Shafiei, Julien Chauchat, Cyrille Bonamy, and Patrick Marchesiello. Adaptation of the santoss transport formula for 3d nearshore models: application to cross-shore sandbar migration. <em>Ocean Modelling</em>, 181:102138, 2023. URL: <a class="reference external" href="https://www.sciencedirect.com/science/article/pii/S1463500322001524">https://www.sciencedirect.com/science/article/pii/S1463500322001524</a>, <a class="reference external" href="https://doi.org/https://doi.org/10.1016/j.ocemod.2022.102138">doi:https://doi.org/10.1016/j.ocemod.2022.102138</a>.</p>
+</div>
+<div class="citation" id="id143" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>127<span class="fn-bracket">]</span></span>
+<p>Hervé Michallet, B. Gerben Ruessink, Mariana Vieira Lima Matias da Rocha, Anouk de Bakker, Dominic A. van Der A, Andrea Ruju, Paulo A. Silva, Nadia Sénéchal, Vincent Marieu, Marion Tissier, Rafael Almar, Tiago Abreu, Florent Birrien, Laure Vignal, Eric Barthélemy, Dominique Mouazé, Rodrigo Cienfuegos, and Peter Wellens. GLOBEX: Wave dynamics on a shallow sloping beach. In <em>HYDRALAB IV Joint User Meeting, Lisbon, July 2014</em>. Lisbonne, Portugal, July 2014. URL: <a class="reference external" href="https://hal.science/hal-01084718">https://hal.science/hal-01084718</a>.</p>
+</div>
+<div class="citation" id="id46" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>128<span class="fn-bracket">]</span></span>
+<p>XinJian Chen. A fully hydrodynamic model for three-dimensional, free-surface flows. <em>International Journal for Numerical Methods in Fluids</em>, 42(9):929–952, July 2003. URL: <a class="reference external" href="https://onlinelibrary.wiley.com/doi/10.1002/fld.557">https://onlinelibrary.wiley.com/doi/10.1002/fld.557</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1002/fld.557">doi:10.1002/fld.557</a>.</p>
+</div>
+<div class="citation" id="id43" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>129<span class="fn-bracket">]</span></span>
+<p>J. O. Shin, S. B. Dalziel, and P. F. Linden. Gravity currents produced by lock exchange. <em>Journal of Fluid Mechanics</em>, 521:1–34, December 2004. URL: <a class="reference external" href="http://www.journals.cambridge.org/abstract_S002211200400165X">http://www.journals.cambridge.org/abstract_S002211200400165X</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1017/S002211200400165X">doi:10.1017/S002211200400165X</a>.</p>
+</div>
+<div class="citation" id="id42" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>130<span class="fn-bracket">]</span></span>
+<p>Mehmet Ilıcak, Alistair J. Adcroft, Stephen M. Griffies, and Robert W. Hallberg. Spurious dianeutral mixing and the role of momentum closure. <em>Ocean Modelling</em>, 45-46:37–58, January 2012. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S1463500311001685">https://linkinghub.elsevier.com/retrieve/pii/S1463500311001685</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1016/j.ocemod.2011.10.003">doi:10.1016/j.ocemod.2011.10.003</a>.</p>
+</div>
+<div class="citation" id="id38" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>131<span class="fn-bracket">]</span></span>
+<p>D. A. Horn, J. Imberger, and G. N. Ivey. The degeneration of large-scale interfacial gravity waves in lakes. <em>Journal of Fluid Mechanics</em>, 434:181–207, May 2001. URL: <a class="reference external" href="https://www.cambridge.org/core/product/identifier/S0022112001003536/type/journal_article">https://www.cambridge.org/core/product/identifier/S0022112001003536/type/journal_article</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1017/S0022112001003536">doi:10.1017/S0022112001003536</a>.</p>
+</div>
+<div class="citation" id="id37" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>132<span class="fn-bracket">]</span></span>
+<p>Jared Penney, Yves Morel, Peter Haynes, Francis Auclair, and Cyril Nguyen. Diapycnal mixing of passive tracers by Kelvin–Helmholtz instabilities. <em>Journal of Fluid Mechanics</em>, 900:A26, October 2020. URL: <a class="reference external" href="https://www.cambridge.org/core/product/identifier/S0022112020004838/type/journal_article">https://www.cambridge.org/core/product/identifier/S0022112020004838/type/journal_article</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1017/jfm.2020.483">doi:10.1017/jfm.2020.483</a>.</p>
+</div>
+<div class="citation" id="id49" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>133<span class="fn-bracket">]</span></span>
+<p>Wen Long, James T. Kirby, and Zhiyu Shao. A numerical scheme for morphological bed level calculations. <em>Coastal Engineering</em>, 55(2):167–180, February 2008. URL: <a class="reference external" href="https://linkinghub.elsevier.com/retrieve/pii/S0378383907001068">https://linkinghub.elsevier.com/retrieve/pii/S0378383907001068</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1016/j.coastaleng.2007.09.009">doi:10.1016/j.coastaleng.2007.09.009</a>.</p>
+</div>
+<div class="citation" id="id48" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>134<span class="fn-bracket">]</span></span>
+<p>Christopher R. Sherwood, Alfredo L. Aretxabaleta, Courtney K. Harris, J. Paul Rinehimer, Romaric Verney, and Bénédicte Ferré. Cohesive and mixed sediment in the Regional Ocean Modeling System (ROMS v3.6) implemented in the Coupled Ocean–Atmosphere–Wave–Sediment Transport Modeling System (COAWST r1234). <em>Geoscientific Model Development</em>, 11(5):1849–1871, May 2018. URL: <a class="reference external" href="https://gmd.copernicus.org/articles/11/1849/2018/">https://gmd.copernicus.org/articles/11/1849/2018/</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.5194/gmd-11-1849-2018">doi:10.5194/gmd-11-1849-2018</a>.</p>
+</div>
+<div class="citation" id="id132" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>135<span class="fn-bracket">]</span></span>
+<p>Thomas Kilpatrick, Niklas Schneider, and Bo Qiu. Boundary Layer Convergence Induced by Strong Winds across a Midlatitude SST Front*. <em>Journal of Climate</em>, 27(4):1698–1718, February 2014. URL: <a class="reference external" href="http://journals.ametsoc.org/doi/10.1175/JCLI-D-13-00101.1">http://journals.ametsoc.org/doi/10.1175/JCLI-D-13-00101.1</a> (visited on 2022-02-09), <a class="reference external" href="https://doi.org/10.1175/JCLI-D-13-00101.1">doi:10.1175/JCLI-D-13-00101.1</a>.</p>
+</div>
+<div class="citation" id="id133" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>136<span class="fn-bracket">]</span></span>
+<p>Michael A. Spall. Midlatitude Wind Stress–Sea Surface Temperature Coupling in the Vicinity of Oceanic Fronts. <em>Journal of Climate</em>, 20(15):3785–3801, August 2007. URL: <a class="reference external" href="http://journals.ametsoc.org/doi/10.1175/JCLI4234.1">http://journals.ametsoc.org/doi/10.1175/JCLI4234.1</a> (visited on 2022-02-09), <a class="reference external" href="https://doi.org/10.1175/JCLI4234.1">doi:10.1175/JCLI4234.1</a>.</p>
+</div>
+<div class="citation" id="id131" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>137<span class="fn-bracket">]</span></span>
+<p>Alex Ayet and Jean‐Luc Redelsperger. An analytical study of the atmospheric boundary‐layer flow and divergence over an SST front. <em>Quarterly Journal of the Royal Meteorological Society</em>, 145(723):2549–2567, July 2019. URL: <a class="reference external" href="https://onlinelibrary.wiley.com/doi/10.1002/qj.3578">https://onlinelibrary.wiley.com/doi/10.1002/qj.3578</a> (visited on 2022-03-31), <a class="reference external" href="https://doi.org/10.1002/qj.3578">doi:10.1002/qj.3578</a>.</p>
+</div>
+<div class="citation" id="id13" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>138<span class="fn-bracket">]</span></span>
+<p>Florian Ganthy, Laura Soissons, Pierre-Guy Sauriau, Romaric Verney, and Aldo Sottolichio. Effects of short flexible seagrass zostera noltei on flow, erosion and deposition processes determined using flume experiments. <em>Sedimentology</em>, 62(4):997–1023, 2015. URL: <a class="reference external" href="https://archimer.ifremer.fr/doc/00244/35507/">https://archimer.ifremer.fr/doc/00244/35507/</a>, <a class="reference external" href="https://doi.org/https://doi.org/10.1111/sed.12170">doi:https://doi.org/10.1111/sed.12170</a>.</p>
+</div>
+<div class="citation" id="id12" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>139<span class="fn-bracket">]</span></span>
+<p>Florian Ganthy. <em>Rôle des herbiers de zostères (Zostera noltii) sur la dynamique sédimentaire du Bassin d'Arcachon</em>. PhD thesis, Universté de Bordeaux 1, 12 2011. URL: <a class="reference external" href="https://archimer.ifremer.fr/doc/00060/17170/">https://archimer.ifremer.fr/doc/00060/17170/</a>.</p>
+</div>
+<div class="citation" id="id30" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>140<span class="fn-bracket">]</span></span>
+<p>George Mellor. The Three-Dimensional Current and Surface Wave Equations. <em>Journal of Physical Oceanography</em>, 33(9):1978–1989, September 2003. URL: <a class="reference external" href="http://journals.ametsoc.org/doi/10.1175/1520-0485(2003)033&lt;1978:TTCASW&gt;2.0.CO;2">http://journals.ametsoc.org/doi/10.1175/1520-0485(2003)033&lt;1978:TTCASW&gt;2.0.CO;2</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1175/1520-0485(2003)033&lt;1978:TTCASW&gt;2.0.CO;2">doi:10.1175/1520-0485(2003)033&lt;1978:TTCASW&gt;2.0.CO;2</a>.</p>
+</div>
+<div class="citation" id="id31" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>141<span class="fn-bracket">]</span></span>
+<p>W. P. Budgell. Numerical simulation of ice-ocean variability in the Barents Sea region: Towards dynamical downscaling. <em>Ocean Dynamics</em>, 55(3-4):370–387, December 2005. URL: <a class="reference external" href="http://link.springer.com/10.1007/s10236-005-0008-3">http://link.springer.com/10.1007/s10236-005-0008-3</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1007/s10236-005-0008-3">doi:10.1007/s10236-005-0008-3</a>.</p>
+</div>
+<div class="citation" id="id24" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>142<span class="fn-bracket">]</span></span>
+<p>R. A. Flather and A. M. Davies. Note on a preliminary scheme for storm surge prediction using numerical models. <em>Quarterly Journal of the Royal Meteorological Society</em>, 102(431):123–132, January 1976. URL: <a class="reference external" href="https://onlinelibrary.wiley.com/doi/10.1002/qj.49710243110">https://onlinelibrary.wiley.com/doi/10.1002/qj.49710243110</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1002/qj.49710243110">doi:10.1002/qj.49710243110</a>.</p>
+</div>
+<div class="citation" id="id23" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>143<span class="fn-bracket">]</span></span>
+<p>Jie Yu. Effects of wave-current interaction on rip currents. <em>Journal of Geophysical Research</em>, 108(C3):3088, 2003. URL: <a class="reference external" href="http://doi.wiley.com/10.1029/2001JC001105">http://doi.wiley.com/10.1029/2001JC001105</a> (visited on 2023-06-21), <a class="reference external" href="https://doi.org/10.1029/2001JC001105">doi:10.1029/2001JC001105</a>.</p>
+</div>
+</div>
+</div>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tutos/tutos.22.tips.MUSTANG.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">21.4. </span>MUSTANG tips</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

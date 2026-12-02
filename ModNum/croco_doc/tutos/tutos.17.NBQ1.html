@@ -1,0 +1,958 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>16.1. Some important points about Large-Eddy Simulations (LES) &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=32e37178"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutos/tutos.17.NBQ1';</script>
+    <link rel="icon" href="../_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="17. Coupling tutorial" href="tutos.18.coupling.html" />
+    <link rel="prev" title="16. NBQ Tutorial" href="tutos.17.NBQ.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../model.html">Model Documentation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.numerics.html">4. Numerics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.timestepping.html">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.parallel.html">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.river.html">9. Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.tide.html">10. Tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.stogen.html">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../model/model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.modules.obst.html">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.coupling.html">15. Coupling CROCO with other models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.coupling.codechart.html">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.diag.html">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.test.html">17. Testing CROCO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.bench.html">17.1. Test Script</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../model/model.test_cases.html">17.2. Review of test cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.sediment.html">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.appendices.html">18. Appendices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.appendices.cppdefs.h.html">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../tutos.html">Tutorials</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.07.compil.html">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="tutos.17.NBQ.html">16. NBQ Tutorial</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos.18.coupling.html">17. Coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/tutos/tutos.17.NBQ1.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Some important points about Large-Eddy Simulations (LES)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#kh-inst-test-case">16.2. KH_INST Test Case</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#set-up-your-own-nbq-configuration">16.3. Set up your own NBQ configuration</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#nbq-options">16.4. NBQ OPTIONS</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix-some-words-on-croco-nbq-kernel">16.5. Appendix : some words on CROCO-NBQ kernel</a></li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="some-important-points-about-large-eddy-simulations-les">
+<h1><span class="section-number">16.1. </span>Some important points about Large-Eddy Simulations (LES)<a class="headerlink" href="#some-important-points-about-large-eddy-simulations-les" title="Link to this heading">#</a></h1>
+<ul class="simple">
+<li><p><strong>Momentum and tracer advection schemes :</strong></p></li>
+</ul>
+<p>Many advection schemes are now implented in CROCO (i.e. <a class="reference internal" href="../model/model.numerics.advec.html#advection-schemes"><span class="std std-ref">Advection Schemes</span></a>) leading to one recurrent question: which scheme is the most
+apropriate for my configuration? Unfortunately, no advection scheme is perfect
+for all applications.</p>
+<p>In eddy-resolving ocean simulations significant gradients due to detached eddies
+or upwelling can be found. More particularly, in coastal eddy-resolving
+configurations, salinity may vary from river concentration to ocean
+concentration within a few kilometres in horizontal leading to the formation
+of even more stronger gradients. In such cases (if your solution has strong
+gradients, shocks or propagating fronts), it is recommend to use a total
+variation bounded (<a class="reference internal" href="../model/model.numerics.advec.html#weno5-scheme"><span class="std std-ref">Total variation bounded scheme (WENO5)</span></a>) or a monotonicity-preserving scheme (<a class="reference internal" href="../model/model.numerics.advec.html#tvd-scheme"><span class="std std-ref">Total variation diminishing scheme</span></a>, not implemented yet).</p>
+<p><em>An exemple of numerical artefacs related to the advection schemes: Gibbs phenomenon</em></p>
+<p>Numerical experiments with non-monotonic scheme show artificial oscillations of
+the solution near regions of sharp gradients (figure below).</p>
+<img alt="../_images/Non_monotonic_advection_schemes.jpeg" src="../_images/Non_monotonic_advection_schemes.jpeg" />
+<p><em>Non-monotonic vertical advection schemes ( Spline for UV)</em></p>
+<p>On the contrary, WENO5 schemes enable sharper shock predictions and as they
+preserve monotonicity they do not generate spurious oscillations in the
+solution (figure below).</p>
+<img alt="../_images/monotonic_or_quasi_monotonic_advection_schemes.jpeg" src="../_images/monotonic_or_quasi_monotonic_advection_schemes.jpeg" />
+<p><em>Monotonic or quasi-monotonic vertical advection schemes (WENO5 for TS)</em></p>
+<p><em>Recommended advection schemes for LES :</em></p>
+<p>CPP options of Momentum Advection</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>UV_HADV_WENO5</p></td>
+<td><p>Activate 5th-order WENOZ quasi-monotone lateral advection scheme for UV</p></td>
+</tr>
+<tr class="row-even"><td><p>UV_VADV_WENO5</p></td>
+<td><p>Activate 5th-order WENOZ quasi-monotone vertical advection scheme for UV</p></td>
+</tr>
+<tr class="row-odd"><td><p>W_HADV_WENO5</p></td>
+<td><p>Activate 5th-order WENOZ quasi-monotone lateral advection scheme for W (in NBQ simulation)</p></td>
+</tr>
+<tr class="row-even"><td><p>W_VADV_WENO5</p></td>
+<td><p>Activate 5th-order WENOZ quasi-monotone vertical advection scheme for W (in NBQ simulation)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>CPP options of Tracer advection</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>TS_HADV_WENO5</p></td>
+<td><p>Activate 5th-order WENOZ quasi-monotone lateral tracer advection scheme</p></td>
+</tr>
+<tr class="row-even"><td><p>TS_VADV_WENO5</p></td>
+<td><p>Activate 5th-order WENOZ quasi-monotone vertical tracer advection scheme</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><strong>Turbulence schemes : MILES &amp; LES approaches</strong></p></li>
+</ul>
+<p>In LES, direct transfer ends at the lowest scale resolved, and subgrid
+dissipation of energy is accomplished by implicit mixing of advection schemes,
+as well as by explicit parametrization provided by turbulent closure schemes.
+The choices of advection schemes and/or turbulent closure schemes are thus
+critical to represent correctly the turbulent energy cascade.</p>
+<p>Small scales tend to be more isotropic and homogeneous than the large ones,
+thus LES requires 3D turbulent closure schemes. Two options of 3D turbulent
+closure schemes are available in CROCO : A generic two-equation turbulence
+closure model called Generalized Length Scale (GLS) scheme &amp; a Smagorinsky
+model (i.e. model documentation). An alternative approach is monotonically
+integrated LES (MILES). In MILES, the dissipative nature of monotonic advection
+schemes is exploited to provide an implicit model of turbulence.</p>
+<p><em>Related CPP options (for users):</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>GLS_MIX2017_3D</p></td>
+<td><p>Activate 3D Generic Length Scale scheme</p></td>
+</tr>
+<tr class="row-even"><td><p>UV_VIS_SMAGO_3D</p></td>
+<td><p>Activate 3D Smagorinsky SGS model</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><strong>Options of Bottom boundary layer</strong></p></li>
+</ul>
+<p>In coastal seas, the bottom mixed layers may occupy a considerable fraction of
+the water depth. In contrast, bottom mixed layers in ocean bassins cover only
+a small portion of the total depth of several thousands of meters. Moreover the
+strong dissipation of kinetic energy generated by the bed friction can be
+enhanced in shallow water. Hence the parametrization of the bottom boundary
+layer dynamic is particularly imortant in coastal large eddy simulations. Some
+new parametrization options are under development in CROCO to potentially
+improve the representation of the bottom boundary layers.</p>
+<p>BSTRESS_FAST allows solving the bottom friction term of the momentum equations
+at the fast time step (using part of the code structure inherited from the
+Non-Boussinesq solver). It avoids reducing the slow-mode (baroclinic) time step
+for cases with high bottom friction or/and high near bottom vertical resolution.
+This is not yet a default option as it needs further evaluation in various
+configurations.</p>
+<p>NBQ_FREESLIP imposes a free-slip boundary condition on the bottom (the normal
+component of the fluid velocity field is set to zero at the bottom level but
+the tangential component is unrestricted). This is not a default option, by
+default a no-slip condition is imposed on the bottom. Further evaluation in
+various configurations is needed.</p>
+<p><em>Related CPP options (for users):</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>NBQ_FREESLIP</p></td>
+<td><p>Activate free-slip boundary condition on the bottom</p></td>
+</tr>
+<tr class="row-even"><td><p>BSTRESS_FAST</p></td>
+<td><p>solve the bottom friction term of the momentum equations at the fast time step</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="kh-inst-test-case">
+<h1><span class="section-number">16.2. </span>KH_INST Test Case<a class="headerlink" href="#kh-inst-test-case" title="Link to this heading">#</a></h1>
+<ol class="arabic">
+<li><p>Create a configuration directory:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mkdir</span> <span class="o">~/</span><span class="n">CONFIGS</span><span class="o">/</span><span class="n">KH_INST</span>
+</pre></div>
+</div>
+</li>
+<li><p>Copy the input files for compilation from croco sources:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~/</span><span class="n">CONFIGS</span><span class="o">/</span><span class="n">KH_INST</span>
+<span class="n">cp</span> <span class="o">~/</span><span class="n">croco</span><span class="o">/</span><span class="n">croco</span><span class="o">/</span><span class="n">TEST_CASES</span><span class="o">/</span><span class="n">KH_INST</span><span class="o">/</span><span class="n">cppdefs_KH_INST</span><span class="o">.</span><span class="n">h</span> <span class="n">cppdefs</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="o">~/</span><span class="n">croco</span><span class="o">/</span><span class="n">croco</span><span class="o">/</span><span class="n">TEST_CASES</span><span class="o">/</span><span class="n">KH_INST</span><span class="o">/</span><span class="n">param_KH_INST</span><span class="o">.</span><span class="n">h</span> <span class="n">param</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="o">~/</span><span class="n">croco</span><span class="o">/</span><span class="n">croco</span><span class="o">/</span><span class="n">OCEAN</span><span class="o">/</span><span class="n">jobcomp</span> <span class="o">.</span>
+</pre></div>
+</div>
+</li>
+<li><p>Edit the compilation script <code class="docutils literal notranslate"><span class="pre">jobcomp</span></code> (see <a class="reference internal" href="tutos.07.compil.html#compilation-using-jobcomp"><span class="std std-ref">Compilation with jobcomp</span></a>):</p></li>
+<li><p>Compile the model:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">./</span><span class="n">jobcomp</span> <span class="o">&gt;</span> <span class="n">jobcomp</span><span class="o">.</span><span class="n">log</span>
+</pre></div>
+</div>
+<p>If compilation is successful, you should have a <code class="docutils literal notranslate"><span class="pre">croco</span></code> executable in your directory.</p>
+<p>You will also find a <code class="docutils literal notranslate"><span class="pre">Compile</span></code> directory containing the model source files:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.F</span></code> files: original model source files that have been copied from <code class="docutils literal notranslate"><span class="pre">~/croco/croco/OCEAN</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_.f</span></code> files: pre-compiled files in which only parts defined by cpp-keys are kept</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.o</span></code> object files</p></li>
+</ul>
+</li>
+<li><p>Copy the namelist input file for KH_INST case:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="o">~/</span><span class="n">croco</span><span class="o">/</span><span class="n">croco</span><span class="o">/</span><span class="n">TEST_CASES</span><span class="o">/</span><span class="n">KH_INST</span><span class="o">/</span><span class="n">croco_KH_INST</span><span class="o">.</span><span class="n">nml</span> <span class="n">croco</span><span class="o">.</span><span class="n">nml</span>
+</pre></div>
+</div>
+<p>Eventually edit it.</p>
+</li>
+<li><p>Run the model:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">./</span><span class="n">croco</span> <span class="n">croco</span><span class="o">.</span><span class="n">nml</span> <span class="o">&gt;</span> <span class="n">croco</span><span class="o">.</span><span class="n">out</span>
+</pre></div>
+</div>
+<p>If your run is successful you should obtain the following files:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">khinst_rst</span><span class="o">.</span><span class="n">nc</span> <span class="c1"># restart file</span>
+<span class="n">khinst_his</span><span class="o">.</span><span class="n">nc</span> <span class="c1"># instantaneous output file</span>
+</pre></div>
+</div>
+</li>
+<li><p>Have a look at the results:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ncview</span> <span class="n">khinst_his</span><span class="o">.</span><span class="n">nc</span>
+</pre></div>
+</div>
+</li>
+<li><p>Test: some questions:</p>
+<ul class="simple">
+<li><p>What is the impact of the relaxation of the non-hydrostatic hypothesis?</p></li>
+<li><p>What are the impacts of the advection schemes?</p></li>
+<li><p>What is the impact of adding a turbulent scheme?</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="set-up-your-own-nbq-configuration">
+<h1><span class="section-number">16.3. </span>Set up your own NBQ configuration<a class="headerlink" href="#set-up-your-own-nbq-configuration" title="Link to this heading">#</a></h1>
+<ul>
+<li><p>In <strong>cppdefs.h</strong> you should activate</p>
+<ul class="simple">
+<li><p><em>NBQ</em> : activate the non-Boussinesq and non-hydrostatic kernel</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Non</span><span class="o">-</span><span class="n">Boussinesq</span> <span class="o">*/</span>
+<span class="c1"># define NBQ</span>
+</pre></div>
+</div>
+</li>
+<li><p>To set up adapted time steps to your NBQ configuration
+(<strong>dt</strong> &amp; <strong>NDTFAST</strong> in <strong>croco.nml</strong> file), you can activate in <strong>cppdefs_dev.h</strong></p>
+<ul>
+<li><p><em>DIAG_CFL</em> : activate diagnostics of the CFL criteria</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># define DIAG_CFL</span>
+</pre></div>
+</div>
+<p>If DIAG_CFL is defined, at each NINFO during the run, CFL criteria are
+indicated in your output file :</p>
+<ul class="simple">
+<li><p><strong>INT_3DADV</strong> : Slow (baroclinic) mode CFL criterion. This parameter
+depends on your mesh grid size and your ocean current intensity
+(time-varying diagnostic). It should be inferior to approximately 1
+(depending on the advection scheme, i.e. section 4.2.5).</p></li>
+<li><p><strong>EXT_GWAVES</strong> : CFL criterion based on the barotropic wave speed. It
+should be inferior to 0.89 (i.e. section 4.2.5).</p></li>
+<li><p><strong>NBQ_HADV</strong> : CFL criterion based on the pseudo-acoustic wave speed.
+This parameter should be inferior to 1.7.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Compile your model</p></li>
+<li><p>Edit <strong>croco.nml</strong> file, add the following line</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&amp;croco_time_stepping_nbq
+! CPP: NBQ
+! Non-hydrostatic (NBQ) acoustic sub-stepping parameters.
+! Number of NBQ sub-steps per baroclinic step.
+ndtnbq     = 1
+! Speed of sound used in the NBQ pressure solver [m/s].
+csound_nbq = 5*sqrt(gHmax)
+! Laplacian viscosity coefficient for the NBQ pressure solver [m2/s].
+visc2_nbq  = 1.e-2
+/
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>ndtnbq</strong> : irrelevant parameter</p></li>
+<li><p><strong>csound_nbq</strong> : Pseudo-acoustic waves speed. This parameter should be at
+least superior to five times the barotropic wave speed (sqrt(gHmax)) in
+your domain and inferior or equal to the acoustic waves speed (1500 m/s).</p></li>
+<li><p><strong>visc2_nbq</strong> : Bulk Viscosity (i.e. section 1.4)</p></li>
+</ul>
+</li>
+<li><p>Run your simulation.</p></li>
+</ul>
+<p>If it’s blow-up, change your time steps to respect the CFL criteria (increase
+NDTFAST such as NBQ_HADV&lt;1.7).
+Relaxing the hydrostatic hypothesis, change the dynamic of the small-scale
+processes and thus potentially the intensity of the small-scale currents
+leading to more drastic baroclinic CFL conditions. So if it’s still blow up,
+reduce the baroclinic time step (dt).</p>
+</section>
+<section id="nbq-options">
+<h1><span class="section-number">16.4. </span>NBQ OPTIONS<a class="headerlink" href="#nbq-options" title="Link to this heading">#</a></h1>
+<ul class="simple">
+<li><p><strong>In which cases, do I need to activate the NBQ Precise option?</strong></p></li>
+</ul>
+<p>Two versions of CROCO-NBQ are currently available: NBQ_PERF &amp; NBQ_PRECISE.
+NBQ_PERF solve the compressible and non-hydrostatic Navier-Stokes equations and
+conserve precisely the volume. This version is the most efficient in terms of
+computational time. NBQ_PRECISE solve also the compressible and non-hydrostatic
+Navier-Stokes equations and conserve precisely the mass. However, this version
+is more time consuming (to conserve precisely the mass, an update of the sigma
+vertical grid at each fast time step is needed). By default, the NBQ_PERF
+option is defined in the cppdefs_dev.h file. In regional or coastal
+configurations (resolution ranges of 50-300m), no significant differences in
+terms of oceanic dynamics have been observed so far. However, specific care is
+needed when surface waves are explicitly represented. In such configurations,
+the fluctuations of the vertical grid are more pronounced and NBQ_PRECISE
+considerably improve the representation of the surface waves. At resolution
+ranges of 1m, further investigations are needed.</p>
+<p><em>Related CPP options (for users):</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>NBQ_PERF</p></td>
+<td><p>The most efficient version in terms of computational time</p></td>
+</tr>
+<tr class="row-even"><td><p>NBQ_PRECISE</p></td>
+<td><p>The most precise version in terms of mass conservation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><strong>Options of open boundaries conditions</strong></p></li>
+</ul>
+<p>An Orlanski radiation condition (OBC_NBQORLANSKI) has been applied to the
+internal mode velocities, temperature, and salinity at the open boundaries.
+Whereas barotropic and acoustic waves are radiated through the boundary using
+the methods of characteristics. It is recommended to use a sponge layer to deal
+with strong nonlinearities (as for example to avoid reflexion of solitary waves
+at the lateral boundaries).</p>
+<p><em>Related CPP options (for users):</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>OBC_NBQ</p></td>
+<td><p>OBC</p></td>
+</tr>
+<tr class="row-even"><td><p>OBC_NBQORLANSKI</p></td>
+<td><p>Radiative conditions</p></td>
+</tr>
+<tr class="row-odd"><td><p>NBQ_NUDGING</p></td>
+<td><p>interior/bdy forcing/nudging</p></td>
+</tr>
+<tr class="row-even"><td><p>NBQCLIMATOLOGY</p></td>
+<td><p>interior/bdy forcing/nudging</p></td>
+</tr>
+<tr class="row-odd"><td><p>NBQ_FRC_BRY</p></td>
+<td><p>bdy forcing/nudging</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="appendix-some-words-on-croco-nbq-kernel">
+<h1><span class="section-number">16.5. </span>Appendix : some words on CROCO-NBQ kernel<a class="headerlink" href="#appendix-some-words-on-croco-nbq-kernel" title="Link to this heading">#</a></h1>
+<p>In CROCO-NBQ, the ”fast mode” includes in addition to the external (barotropic)
+mode, the pseudo-acoustic mode that allows computation of the nonhydrostatic
+pressure within a non-Boussinesq approach <span id="id1">[<a class="reference internal" href="../ref.html#id127" title="F. Auclair, L. Bordois, Y. Dossmann, T. Duhaut, A. Paci, C. Ulses, and C. Nguyen. A non-hydrostatic non-Boussinesq algorithm for free-surface ocean modelling. Ocean Modelling, 132:12–29, December 2018. URL: https://linkinghub.elsevier.com/retrieve/pii/S1463500318302646 (visited on 2023-06-06), doi:10.1016/j.ocemod.2018.07.011.">Auclair <em>et al.</em>, 2018</a>]</span>.
+A two-level time-splitting kernel is thus conserved, but the fast time step
+integrates a 3D-compressible flow. Hence, acoustic waves or “pseudo-acoustic”
+waves have indeed been re-introduced to avoid Boussinesq-degeneracy which
+inevitably leads to a 3D Poisson-system in non-hydrostatic Boussinesq methods
+and to reduce computational costs. As long as “pseudo-acoustic” waves remain
+faster than the fastest physical processes in the domain, their phase-velocity
+can artificially be slowed down rendering unphysical high-frequency processes
+associated with bulk compressibility but preserving a coherent slow
+non-hydrostatic dynamics with a softening of the CFL criterion. More details
+are given on
+<em>http://poc.omp.obs-mip.fr/auclair/WOcean.fr/SNH/Pub/Tutorials/CROCO/Html_maps/Croco2018_map.html</em>.</p>
+<p><em>Related CPP options (for developers):</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>NBQ_IMP</p></td>
+<td><p>The equation of motion for vertical velocity is solved implicitly in the vertical direction.</p></td>
+</tr>
+<tr class="row-even"><td><p>NBQ_THETAIMP</p></td>
+<td><p>The semi-implicit theta method is used to reduce the numerical dissipation iduced by the implicitation of the vertical velocity equation in the vertical direction (i.e. Fringer et al. 2006)</p></td>
+</tr>
+<tr class="row-odd"><td><p>NBQ_HZ_Prognostic</p></td>
+<td><p>Prognostic the grid evolution</p></td>
+</tr>
+<tr class="row-even"><td><p>NBQ_AM4</p></td>
+<td><p>Classical fourth-order Adams-Moulton (AM4) time-stepping method</p></td>
+</tr>
+<tr class="row-odd"><td><p>NOT_NBQ_AM4</p></td>
+<td><p>Forward-Backward time-stepping method</p></td>
+</tr>
+<tr class="row-even"><td><p>NBQ_MASS</p></td>
+<td><p>Perfect conservation of mass (undef NBQ_MASS :  perfect conservation of volume)</p></td>
+</tr>
+<tr class="row-odd"><td><p>NBQ_HZCORRECT</p></td>
+<td><p>The sigma vertical grid is updated at each fast time step to reflect the newly solved elevations (as the free surface is now explicitly resolved at each fast time step).</p></td>
+</tr>
+<tr class="row-even"><td><p>NBQ_GRID_SLOW</p></td>
+<td><p>The sigma vertical grid is updated only at each slow time step (reduce the computational time).</p></td>
+</tr>
+<tr class="row-odd"><td><p>HZR Hzr</p></td>
+<td><p>Trick to change the name of a variable in the equation of mass conservation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tutos.17.NBQ.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">16. </span>NBQ Tutorial</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tutos.18.coupling.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">17. </span>Coupling tutorial</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#kh-inst-test-case">16.2. KH_INST Test Case</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#set-up-your-own-nbq-configuration">16.3. Set up your own NBQ configuration</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#nbq-options">16.4. NBQ OPTIONS</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#appendix-some-words-on-croco-nbq-kernel">16.5. Appendix : some words on CROCO-NBQ kernel</a></li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1620 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>10. Tides &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css?v=7f9a90b1" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=32e37178"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'model/model.tide';</script>
+    <link rel="icon" href="../_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="11. Ensemble simulations and Stochastic processes" href="model.stogen.html" />
+    <link rel="prev" title="9. Rivers" href="model.river.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../model.html">Model Documentation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.numerics.html">4. Numerics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.timestepping.html">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.parallel.html">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.river.html">9. Rivers</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">10. Tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.stogen.html">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.obst.html">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.coupling.html">15. Coupling CROCO with other models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.codechart.html">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.diag.html">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.test.html">17. Testing CROCO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.bench.html">17.1. Test Script</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.test_cases.html">17.2. Review of test cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sediment.html">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.appendices.html">18. Appendices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.cppdefs.h.html">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutos.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.07.compil.html">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.17.NBQ.html">16. NBQ Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.17.NBQ1.html">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.html">17. Coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/model/model.tide.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Tides</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tidal-harmonic-decomposition">10.1. Tidal harmonic decomposition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classic-method">10.2. Classic method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mas-method">10.3. MAS method</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mas-tidal-constituents">10.3.1. MAS tidal constituents</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#forcing-file">10.4. Forcing file</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="tides">
+<h1><span class="section-number">10. </span>Tides<a class="headerlink" href="#tides" title="Link to this heading">#</a></h1>
+<p>Tidal forcing in CROCO is applied through the open boundaries, through the
+2D/3D climatologies used for nudging, and optionally through the
+astronomical tide-generating potential inside the domain. The tidal signal
+is rebuilt at every time step from harmonic constants (amplitude and phase
+of each tidal constituent) read from the forcing file.</p>
+<p>Two methods are available to rebuild the tide from these harmonics:</p>
+<ul class="simple">
+<li><p>the <strong>classic method</strong> (default): the harmonics given in the forcing file
+already include the nodal corrections and the astronomical arguments for
+the simulated period, and CROCO only sums the constituents;</p></li>
+<li><p>the <strong>MAS method</strong> (<code class="docutils literal notranslate"><span class="pre">TIDES_MAS</span></code>): the forcing file contains the raw
+harmonic constants of a tidal atlas, and CROCO computes the nodal
+corrections and astronomical arguments online from the model date, using
+the SHOM harmonic prediction method (Simon, 2013).</p></li>
+</ul>
+<p><strong>Related CPP options:</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>TIDES</p></td>
+<td><p>Activate tidal forcing</p></td>
+</tr>
+<tr class="row-even"><td><p>SSH_TIDES</p></td>
+<td><p>Process and use tidal sea level data</p></td>
+</tr>
+<tr class="row-odd"><td><p>UV_TIDES</p></td>
+<td><p>Process and use tidal current data</p></td>
+</tr>
+<tr class="row-even"><td><p>POT_TIDES</p></td>
+<td><p>Process and use tidal potential data</p></td>
+</tr>
+<tr class="row-odd"><td><p>OBC_REDUCED_PHYSICS</p></td>
+<td><div class="line-block">
+<div class="line">Compute tidal velocity from tidal elevation</div>
+<div class="line">in case tidal current is not available</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>TIDES_MAS</p></td>
+<td><div class="line-block">
+<div class="line">Online harmonic prediction of sea level, currents and</div>
+<div class="line">potential with the SHOM method (Simon), including nodal</div>
+<div class="line">corrections</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>TIDERAMP</p></td>
+<td><div class="line-block">
+<div class="line">Apply ramping on tidal forcing (1 day) at initialization.</div>
+<div class="line">Can be left defined when restarting the model</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>CROCO works better if both tidal elevation and tidal velocity are given.
+In case you don’t have velocity harmonics (not defined <code class="docutils literal notranslate"><span class="pre">UV_TIDES</span></code>)
+a set of reduced equation is available to compute velocity from SSH
+(<code class="docutils literal notranslate"><span class="pre">OBC_REDUCED_PHYSICS</span></code>)</p>
+</div>
+<p><em>Preselected options:</em></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># ifdef TIDES</span>
+<span class="c1">#  define SSH_TIDES</span>
+<span class="c1">#  define UV_TIDES</span>
+<span class="c1">#  define POT_TIDES</span>
+<span class="c1">#  undef  TIDES_MAS</span>
+<span class="c1">#  ifndef UV_TIDES</span>
+<span class="c1">#   define OBC_REDUCED_PHYSICS</span>
+<span class="c1">#  endif</span>
+<span class="c1">#  define TIDERAMP</span>
+<span class="c1"># endif</span>
+</pre></div>
+</div>
+<p><em>Coastal case options with TIDES_MAS:</em></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># ifdef TIDES</span>
+<span class="c1">#  define SSH_TIDES</span>
+<span class="c1">#  define UV_TIDES</span>
+<span class="c1">#  define POT_TIDES</span>
+<span class="c1">#  define TIDES_MAS</span>
+<span class="c1">#  ifndef UV_TIDES</span>
+<span class="c1">#   define OBC_REDUCED_PHYSICS</span>
+<span class="c1">#  endif</span>
+<span class="c1">#  define TIDERAMP</span>
+<span class="c1"># endif</span>
+</pre></div>
+</div>
+<section id="tidal-harmonic-decomposition">
+<h2><span class="section-number">10.1. </span>Tidal harmonic decomposition<a class="headerlink" href="#tidal-harmonic-decomposition" title="Link to this heading">#</a></h2>
+<p>The tide at a given location is the sum of <span class="math notranslate nohighlight">\(n\)</span> tidal constituents
+(M2, S2, N2, K2, K1, O1, P1, Q1, …):</p>
+<div class="math notranslate nohighlight">
+\[h(t) = \sum_{i=1}^{n} f_i(t)\,A_i \cos\bigl(V_{0,i} + q_i\,t + u_i(t) - g_i\bigr)\]</div>
+<p>where:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(A_i,\,g_i\)</span></p></td>
+<td><p>Harmonic constants: amplitude and phase lag (Greenwich phase) of
+constituent <span class="math notranslate nohighlight">\(i\)</span>, provided by a tidal atlas (TPXO, FES, …)</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(q_i\)</span></p></td>
+<td><p>Angular frequency of constituent <span class="math notranslate nohighlight">\(i\)</span> (derived from its Doodson
+number), <span class="math notranslate nohighlight">\(q_i = 2\pi/T_i\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(V_{0,i}\)</span></p></td>
+<td><p>Equilibrium (astronomical) phase of constituent <span class="math notranslate nohighlight">\(i\)</span> at the time
+origin</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(f_i(t)\)</span></p></td>
+<td><p>Nodal correction factor (amplitude), slowly varying in time</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(u_i(t)\)</span></p></td>
+<td><p>Nodal correction (phase), slowly varying in time</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="math notranslate nohighlight">\(A_i\)</span> and <span class="math notranslate nohighlight">\(g_i\)</span> depend only on the location, whereas
+<span class="math notranslate nohighlight">\(V_{0,i}\)</span>, <span class="math notranslate nohighlight">\(f_i\)</span> and <span class="math notranslate nohighlight">\(u_i\)</span> depend only on the date.
+<span class="math notranslate nohighlight">\(f_i\)</span> and <span class="math notranslate nohighlight">\(u_i\)</span> follow the 18.6-year lunar nodal cycle and vary
+by a few percent over one year. The classic and MAS methods differ in where
+these astronomical terms are computed.</p>
+<p>Tidal currents are described for each constituent by a tidal ellipse: semi
+major axis <span class="math notranslate nohighlight">\(C_{max}\)</span>, semi minor axis <span class="math notranslate nohighlight">\(C_{min}\)</span>, inclination
+<span class="math notranslate nohighlight">\(\theta\)</span> (counterclockwise from East) and phase <span class="math notranslate nohighlight">\(\varphi\)</span>.</p>
+</section>
+<section id="classic-method">
+<span id="tide-classic-method"></span><h2><span class="section-number">10.2. </span>Classic method<a class="headerlink" href="#classic-method" title="Link to this heading">#</a></h2>
+<p>This is the default method (<code class="docutils literal notranslate"><span class="pre">TIDES_MAS</span></code> undefined).</p>
+<p>The astronomical terms are computed by the pre-processing tools
+(<code class="docutils literal notranslate"><span class="pre">croco_tools</span></code> / <code class="docutils literal notranslate"><span class="pre">croco_pytools</span></code>) for the start date of the simulation
+and included in the harmonics written in the forcing file:</p>
+<div class="math notranslate nohighlight">
+\[A^{*}_i = f_i\,A_i, \qquad
+\varphi_i = g_i - V_{0,i} - u_i\]</div>
+<p>with <span class="math notranslate nohighlight">\(V_{0,i}\)</span> referenced to tidal phase at the CROCO time origin
+(1900-01-01 00:00:00). The tidal elevation is then:</p>
+<div class="math notranslate nohighlight">
+\[\eta_T(x,y,t) = r \sum_{i=1}^{N_{tides}}
+    A^{*}_i(x,y) \cos\left(\frac{2\pi\,t}{T_i} - \varphi_i(x,y)\right)\]</div>
+<p>where <span class="math notranslate nohighlight">\(t\)</span> is the model time (in seconds since the time origin) and
+<span class="math notranslate nohighlight">\(T_i\)</span> the period of constituent <span class="math notranslate nohighlight">\(i\)</span>. The tidal potential is
+computed in the same way from <code class="docutils literal notranslate"><span class="pre">tide_Pamp</span></code> and <code class="docutils literal notranslate"><span class="pre">tide_Pphase</span></code>.</p>
+<p>Tidal currents are rebuilt from the ellipse parameters at rho points following
+the same logic</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The nodal corrections <span class="math notranslate nohighlight">\(f_i, u_i\)</span> are frozen at the date used to
+build the forcing file. This is suitable for simulations of up to about
+one year. For longer simulations, or if the start date is changed, the
+tidal forcing file must be rebuilt.</p>
+</div>
+</section>
+<section id="mas-method">
+<span id="tide-mas-method"></span><h2><span class="section-number">10.3. </span>MAS method<a class="headerlink" href="#mas-method" title="Link to this heading">#</a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">TIDES_MAS</span></code>, CROCO performs an online tidal prediction using the
+SHOM harmonic method (Simon, 2013).</p>
+<p>The forcing file contains the raw harmonic constants <span class="math notranslate nohighlight">\(A_i, g_i\)</span>
+interpolated from the atlas, <strong>without</strong> nodal corrections.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Constituents are identified by their <strong>period only</strong>. A constituent whose
+period does not match a catalogue period within <span class="math notranslate nohighlight">\(10^{-4}\)</span> h is not
+recognised by MAS. Check the <code class="docutils literal notranslate"><span class="pre">tide_period</span></code> values of your forcing file
+against the table below.</p>
+</div>
+<p>The prediction is done for the sea level (<code class="docutils literal notranslate"><span class="pre">SSH_TIDES</span></code>), the barotropic
+currents (<code class="docutils literal notranslate"><span class="pre">UV_TIDES</span></code>) and the tidal potential (<code class="docutils literal notranslate"><span class="pre">POT_TIDES</span></code>). Its spatial
+extent depends on the forcing strategy:</p>
+<ul class="simple">
+<li><p>with <code class="docutils literal notranslate"><span class="pre">ZCLIMATOLOGY</span></code> / <code class="docutils literal notranslate"><span class="pre">M2CLIMATOLOGY</span></code>: at every grid point inside nudging area;</p></li>
+<li><p>with <code class="docutils literal notranslate"><span class="pre">Z_FRC_BRY</span></code> / <code class="docutils literal notranslate"><span class="pre">M2_FRC_BRY</span></code> only: at the open boundary points only;</p></li>
+<li><p>the tidal potential is always predicted over the whole domain.</p></li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>With <strong>TIDES_MAS</strong> the user only needs an atlas with tidal harmonics
+(elevation, currents and potential) interpolated on the CROCO grid. The
+harmonics do not need to include the nodal corrections in their
+amplitude and phase, as in the classic method. The same forcing file can
+therefore be used for any simulated period, and the tide remains correct
+over multi-year simulations.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The model dates must follow the Gregorian calendar.</p>
+</div>
+<section id="mas-tidal-constituents">
+<h3><span class="section-number">10.3.1. </span>MAS tidal constituents<a class="headerlink" href="#mas-tidal-constituents" title="Link to this heading">#</a></h3>
+<p>The MAS catalogue (<code class="docutils literal notranslate"><span class="pre">tide_data</span></code> in <code class="docutils literal notranslate"><span class="pre">mod_tides_mas.F90</span></code>) contains 144
+constituents, grouped by species. Each constituent is defined by its Doodson
+number, from which CROCO computes its frequency. Names are given as in the code, for information only.</p>
+<details>
+<summary><b>Show / hide the list of MAS tidal constituents (144)</b></summary><div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Species</p></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>Doodson number</p></th>
+<th class="head"><p>Period (h)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Long period</p></td>
+<td><p>niveau_moyen</p></td>
+<td><p>55555</p></td>
+<td><p>mean level</p></td>
+</tr>
+<tr class="row-odd"><td><p>Long period</p></td>
+<td><p>sa</p></td>
+<td><p>56555</p></td>
+<td><p>8765.812730</p></td>
+</tr>
+<tr class="row-even"><td><p>Long period</p></td>
+<td><p>ssa</p></td>
+<td><p>57555</p></td>
+<td><p>4382.906365</p></td>
+</tr>
+<tr class="row-odd"><td><p>Long period</p></td>
+<td><p>msm</p></td>
+<td><p>63655</p></td>
+<td><p>763.486530</p></td>
+</tr>
+<tr class="row-even"><td><p>Long period</p></td>
+<td><p><strong>mm</strong></p></td>
+<td><p>65455</p></td>
+<td><p>661.309212</p></td>
+</tr>
+<tr class="row-odd"><td><p>Long period</p></td>
+<td><p>msf</p></td>
+<td><p>73555</p></td>
+<td><p>354.367058</p></td>
+</tr>
+<tr class="row-even"><td><p>Long period</p></td>
+<td><p><strong>mf</strong></p></td>
+<td><p>75555</p></td>
+<td><p>327.858981</p></td>
+</tr>
+<tr class="row-odd"><td><p>Long period</p></td>
+<td><p>mfm</p></td>
+<td><p>85455</p></td>
+<td><p>219.190392</p></td>
+</tr>
+<tr class="row-even"><td><p>Diurnal</p></td>
+<td><p>2Q1</p></td>
+<td><p>125755</p></td>
+<td><p>28.006223</p></td>
+</tr>
+<tr class="row-odd"><td><p>Diurnal</p></td>
+<td><p>sigma1</p></td>
+<td><p>127555</p></td>
+<td><p>27.848388</p></td>
+</tr>
+<tr class="row-even"><td><p>Diurnal</p></td>
+<td><p><strong>Q1</strong></p></td>
+<td><p>135655</p></td>
+<td><p>26.868357</p></td>
+</tr>
+<tr class="row-odd"><td><p>Diurnal</p></td>
+<td><p>rho1</p></td>
+<td><p>137455</p></td>
+<td><p>26.723053</p></td>
+</tr>
+<tr class="row-even"><td><p>Diurnal</p></td>
+<td><p><strong>O1</strong></p></td>
+<td><p>145555</p></td>
+<td><p>25.819342</p></td>
+</tr>
+<tr class="row-odd"><td><p>Diurnal</p></td>
+<td><p>MS1</p></td>
+<td><p>146555</p></td>
+<td><p>25.743515</p></td>
+</tr>
+<tr class="row-even"><td><p>Diurnal</p></td>
+<td><p>MP1</p></td>
+<td><p>147555</p></td>
+<td><p>25.668133</p></td>
+</tr>
+<tr class="row-odd"><td><p>Diurnal</p></td>
+<td><p>a19</p></td>
+<td><p>153655</p></td>
+<td><p>24.974754</p></td>
+</tr>
+<tr class="row-even"><td><p>Diurnal</p></td>
+<td><p>M1</p></td>
+<td><p>155655</p></td>
+<td><p>24.833248</p></td>
+</tr>
+<tr class="row-odd"><td><p>Diurnal</p></td>
+<td><p>khi1</p></td>
+<td><p>157455</p></td>
+<td><p>24.709072</p></td>
+</tr>
+<tr class="row-even"><td><p>Diurnal</p></td>
+<td><p>pi1</p></td>
+<td><p>162556</p></td>
+<td><p>24.132140</p></td>
+</tr>
+<tr class="row-odd"><td><p>Diurnal</p></td>
+<td><p><strong>p1</strong></p></td>
+<td><p>163555</p></td>
+<td><p>24.065890</p></td>
+</tr>
+<tr class="row-even"><td><p>Diurnal</p></td>
+<td><p>s1</p></td>
+<td><p>164555</p></td>
+<td><p>24.000000</p></td>
+</tr>
+<tr class="row-odd"><td><p>Diurnal</p></td>
+<td><p><strong>k1</strong></p></td>
+<td><p>165555</p></td>
+<td><p>23.934470</p></td>
+</tr>
+<tr class="row-even"><td><p>Diurnal</p></td>
+<td><p>psi1</p></td>
+<td><p>166554</p></td>
+<td><p>23.869299</p></td>
+</tr>
+<tr class="row-odd"><td><p>Diurnal</p></td>
+<td><p>phi1</p></td>
+<td><p>167555</p></td>
+<td><p>23.804476</p></td>
+</tr>
+<tr class="row-even"><td><p>Diurnal</p></td>
+<td><p>theta1</p></td>
+<td><p>173655</p></td>
+<td><p>23.206957</p></td>
+</tr>
+<tr class="row-odd"><td><p>Diurnal</p></td>
+<td><p>J1</p></td>
+<td><p>175455</p></td>
+<td><p>23.098477</p></td>
+</tr>
+<tr class="row-even"><td><p>Diurnal</p></td>
+<td><p>SO1</p></td>
+<td><p>183555</p></td>
+<td><p>22.420178</p></td>
+</tr>
+<tr class="row-odd"><td><p>Diurnal</p></td>
+<td><p>OO1</p></td>
+<td><p>185555</p></td>
+<td><p>22.306074</p></td>
+</tr>
+<tr class="row-even"><td><p>Diurnal</p></td>
+<td><p>KQ1</p></td>
+<td><p>195455</p></td>
+<td><p>21.578237</p></td>
+</tr>
+<tr class="row-odd"><td><p>Semi-diurnal</p></td>
+<td><p>2MN2S2</p></td>
+<td><p>209655</p></td>
+<td><p>13.632265</p></td>
+</tr>
+<tr class="row-even"><td><p>Semi-diurnal</p></td>
+<td><p>2NS2</p></td>
+<td><p>217755</p></td>
+<td><p>13.393127</p></td>
+</tr>
+<tr class="row-odd"><td><p>Semi-diurnal</p></td>
+<td><p>3M2S2</p></td>
+<td><p>219555</p></td>
+<td><p>13.356924</p></td>
+</tr>
+<tr class="row-even"><td><p>Semi-diurnal</p></td>
+<td><p>OQ2MNK2</p></td>
+<td><p>225655</p></td>
+<td><p>13.166703</p></td>
+</tr>
+<tr class="row-odd"><td><p>Semi-diurnal</p></td>
+<td><p>33</p></td>
+<td><p>225855</p></td>
+<td><p>13.162234</p></td>
+</tr>
+<tr class="row-even"><td><p>Semi-diurnal</p></td>
+<td><p>MNS2</p></td>
+<td><p>227655</p></td>
+<td><p>13.127267</p></td>
+</tr>
+<tr class="row-odd"><td><p>Semi-diurnal</p></td>
+<td><p>MNUS2</p></td>
+<td><p>229455</p></td>
+<td><p>13.092486</p></td>
+</tr>
+<tr class="row-even"><td><p>Semi-diurnal</p></td>
+<td><p>2MK2</p></td>
+<td><p>235555</p></td>
+<td><p>12.909671</p></td>
+</tr>
+<tr class="row-odd"><td><p>Semi-diurnal</p></td>
+<td><p>2N22NM2</p></td>
+<td><p>235755</p></td>
+<td><p>12.905374</p></td>
+</tr>
+<tr class="row-even"><td><p>Semi-diurnal</p></td>
+<td><p>MU22MS2</p></td>
+<td><p>237555</p></td>
+<td><p>12.871758</p></td>
+</tr>
+<tr class="row-odd"><td><p>Semi-diurnal</p></td>
+<td><p>39</p></td>
+<td><p>238554</p></td>
+<td><p>12.852885</p></td>
+</tr>
+<tr class="row-even"><td><p>Semi-diurnal</p></td>
+<td><p><strong>N2</strong></p></td>
+<td><p>245655</p></td>
+<td><p>12.658348</p></td>
+</tr>
+<tr class="row-odd"><td><p>Semi-diurnal</p></td>
+<td><p>nu2</p></td>
+<td><p>247455</p></td>
+<td><p>12.626004</p></td>
+</tr>
+<tr class="row-even"><td><p>Semi-diurnal</p></td>
+<td><p>OP2MSK2</p></td>
+<td><p>253555</p></td>
+<td><p>12.455900</p></td>
+</tr>
+<tr class="row-odd"><td><p>Semi-diurnal</p></td>
+<td><p>43</p></td>
+<td><p>253755</p></td>
+<td><p>12.451900</p></td>
+</tr>
+<tr class="row-even"><td><p>Semi-diurnal</p></td>
+<td><p>M_SK_2</p></td>
+<td><p>254556</p></td>
+<td><p>12.438225</p></td>
+</tr>
+<tr class="row-odd"><td><p>Semi-diurnal</p></td>
+<td><p><strong>M2</strong></p></td>
+<td><p>255555</p></td>
+<td><p>12.420601</p></td>
+</tr>
+<tr class="row-even"><td><p>Semi-diurnal</p></td>
+<td><p>M_KS_2</p></td>
+<td><p>256554</p></td>
+<td><p>12.403028</p></td>
+</tr>
+<tr class="row-odd"><td><p>Semi-diurnal</p></td>
+<td><p>MKS2</p></td>
+<td><p>257555</p></td>
+<td><p>12.385502</p></td>
+</tr>
+<tr class="row-even"><td><p>Semi-diurnal</p></td>
+<td><p>lambda2</p></td>
+<td><p>263655</p></td>
+<td><p>12.221774</p></td>
+</tr>
+<tr class="row-odd"><td><p>Semi-diurnal</p></td>
+<td><p>L2_2MN2</p></td>
+<td><p>265455</p></td>
+<td><p>12.191620</p></td>
+</tr>
+<tr class="row-even"><td><p>Semi-diurnal</p></td>
+<td><p>NKM2</p></td>
+<td><p>265655</p></td>
+<td><p>12.187788</p></td>
+</tr>
+<tr class="row-odd"><td><p>Semi-diurnal</p></td>
+<td><p>T2</p></td>
+<td><p>272556</p></td>
+<td><p>12.016449</p></td>
+</tr>
+<tr class="row-even"><td><p>Semi-diurnal</p></td>
+<td><p><strong>S2</strong></p></td>
+<td><p>273555</p></td>
+<td><p>12.000000</p></td>
+</tr>
+<tr class="row-odd"><td><p>Semi-diurnal</p></td>
+<td><p>R2</p></td>
+<td><p>274554</p></td>
+<td><p>11.983596</p></td>
+</tr>
+<tr class="row-even"><td><p>Semi-diurnal</p></td>
+<td><p><strong>K2</strong></p></td>
+<td><p>275555</p></td>
+<td><p>11.967235</p></td>
+</tr>
+<tr class="row-odd"><td><p>Semi-diurnal</p></td>
+<td><p>MSN2</p></td>
+<td><p>283455</p></td>
+<td><p>11.786131</p></td>
+</tr>
+<tr class="row-even"><td><p>Semi-diurnal</p></td>
+<td><p>KJ2MKN2</p></td>
+<td><p>285455</p></td>
+<td><p>11.754522</p></td>
+</tr>
+<tr class="row-odd"><td><p>Semi-diurnal</p></td>
+<td><p>2SM2</p></td>
+<td><p>291555</p></td>
+<td><p>11.606952</p></td>
+</tr>
+<tr class="row-even"><td><p>Semi-diurnal</p></td>
+<td><p>SKM2</p></td>
+<td><p>293555</p></td>
+<td><p>11.576295</p></td>
+</tr>
+<tr class="row-odd"><td><p>Terdiurnal</p></td>
+<td><p>MQ3</p></td>
+<td><p>335655</p></td>
+<td><p>8.494019</p></td>
+</tr>
+<tr class="row-even"><td><p>Terdiurnal</p></td>
+<td><p>2MK3</p></td>
+<td><p>345555</p></td>
+<td><p>8.386303</p></td>
+</tr>
+<tr class="row-odd"><td><p>Terdiurnal</p></td>
+<td><p>M3</p></td>
+<td><p>355555</p></td>
+<td><p>8.280401</p></td>
+</tr>
+<tr class="row-even"><td><p>Terdiurnal</p></td>
+<td><p>SO3</p></td>
+<td><p>363555</p></td>
+<td><p>8.192424</p></td>
+</tr>
+<tr class="row-odd"><td><p>Terdiurnal</p></td>
+<td><p>MS3</p></td>
+<td><p>364555</p></td>
+<td><p>8.184775</p></td>
+</tr>
+<tr class="row-even"><td><p>Terdiurnal</p></td>
+<td><p>MK3</p></td>
+<td><p>365555</p></td>
+<td><p>8.177140</p></td>
+</tr>
+<tr class="row-odd"><td><p>Terdiurnal</p></td>
+<td><p>A87</p></td>
+<td><p>375555</p></td>
+<td><p>8.076423</p></td>
+</tr>
+<tr class="row-even"><td><p>Terdiurnal</p></td>
+<td><p>SP3</p></td>
+<td><p>381555</p></td>
+<td><p>8.007308</p></td>
+</tr>
+<tr class="row-odd"><td><p>Terdiurnal</p></td>
+<td><p>s3</p></td>
+<td><p>382555</p></td>
+<td><p>8.000000</p></td>
+</tr>
+<tr class="row-even"><td><p>Terdiurnal</p></td>
+<td><p>sk3</p></td>
+<td><p>383555</p></td>
+<td><p>7.992706</p></td>
+</tr>
+<tr class="row-odd"><td><p>Terdiurnal</p></td>
+<td><p>k3</p></td>
+<td><p>385555</p></td>
+<td><p>7.978157</p></td>
+</tr>
+<tr class="row-even"><td><p>Quarter-diurnal</p></td>
+<td><p>2NMS4</p></td>
+<td><p>417755</p></td>
+<td><p>6.444272</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quarter-diurnal</p></td>
+<td><p>2MMUS4</p></td>
+<td><p>419555</p></td>
+<td><p>6.435879</p></td>
+</tr>
+<tr class="row-even"><td><p>Quarter-diurnal</p></td>
+<td><p>2MNS4</p></td>
+<td><p>427655</p></td>
+<td><p>6.382080</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quarter-diurnal</p></td>
+<td><p>2MNUS4</p></td>
+<td><p>429455</p></td>
+<td><p>6.373848</p></td>
+</tr>
+<tr class="row-even"><td><p>Quarter-diurnal</p></td>
+<td><p>3MK4</p></td>
+<td><p>435555</p></td>
+<td><p>6.330207</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quarter-diurnal</p></td>
+<td><p>N4</p></td>
+<td><p>435755</p></td>
+<td><p>6.329174</p></td>
+</tr>
+<tr class="row-even"><td><p>Quarter-diurnal</p></td>
+<td><p>3MS4</p></td>
+<td><p>437555</p></td>
+<td><p>6.321078</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quarter-diurnal</p></td>
+<td><p><strong>MN4</strong></p></td>
+<td><p>445655</p></td>
+<td><p>6.269174</p></td>
+</tr>
+<tr class="row-even"><td><p>Quarter-diurnal</p></td>
+<td><p>MNU4</p></td>
+<td><p>447455</p></td>
+<td><p>6.261230</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quarter-diurnal</p></td>
+<td><p>2MSK4</p></td>
+<td><p>453555</p></td>
+<td><p>6.219113</p></td>
+</tr>
+<tr class="row-even"><td><p>Quarter-diurnal</p></td>
+<td><p><strong>M4</strong></p></td>
+<td><p>455555</p></td>
+<td><p>6.210301</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quarter-diurnal</p></td>
+<td><p>2MKS4</p></td>
+<td><p>457555</p></td>
+<td><p>6.201513</p></td>
+</tr>
+<tr class="row-even"><td><p>Quarter-diurnal</p></td>
+<td><p>SN4</p></td>
+<td><p>463655</p></td>
+<td><p>6.160193</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quarter-diurnal</p></td>
+<td><p>3MN4ML4</p></td>
+<td><p>465455</p></td>
+<td><p>6.152523</p></td>
+</tr>
+<tr class="row-even"><td><p>Quarter-diurnal</p></td>
+<td><p>NK4</p></td>
+<td><p>465655</p></td>
+<td><p>6.151547</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quarter-diurnal</p></td>
+<td><p>2SMK4</p></td>
+<td><p>471555</p></td>
+<td><p>6.111850</p></td>
+</tr>
+<tr class="row-even"><td><p>Quarter-diurnal</p></td>
+<td><p>MT4</p></td>
+<td><p>472556</p></td>
+<td><p>6.107592</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quarter-diurnal</p></td>
+<td><p><strong>MS4</strong></p></td>
+<td><p>473555</p></td>
+<td><p>6.103339</p></td>
+</tr>
+<tr class="row-even"><td><p>Quarter-diurnal</p></td>
+<td><p>MK4</p></td>
+<td><p>475555</p></td>
+<td><p>6.094852</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quarter-diurnal</p></td>
+<td><p>2SNM4</p></td>
+<td><p>481655</p></td>
+<td><p>6.054936</p></td>
+</tr>
+<tr class="row-even"><td><p>Quarter-diurnal</p></td>
+<td><p>2MSN4</p></td>
+<td><p>483455</p></td>
+<td><p>6.047526</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quarter-diurnal</p></td>
+<td><p>2MKN4</p></td>
+<td><p>485455</p></td>
+<td><p>6.039193</p></td>
+</tr>
+<tr class="row-even"><td><p>Quarter-diurnal</p></td>
+<td><p>S4</p></td>
+<td><p>491555</p></td>
+<td><p>6.000000</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quarter-diurnal</p></td>
+<td><p>SK4</p></td>
+<td><p>493555</p></td>
+<td><p>5.991797</p></td>
+</tr>
+<tr class="row-even"><td><p>Sixth-diurnal</p></td>
+<td><p>3MNK6</p></td>
+<td><p>625655</p></td>
+<td><p>4.219909</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sixth-diurnal</p></td>
+<td><p>3MNS6</p></td>
+<td><p>627655</p></td>
+<td><p>4.215850</p></td>
+</tr>
+<tr class="row-even"><td><p>Sixth-diurnal</p></td>
+<td><p>3MNUS6</p></td>
+<td><p>629455</p></td>
+<td><p>4.212256</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sixth-diurnal</p></td>
+<td><p>4MK6</p></td>
+<td><p>635555</p></td>
+<td><p>4.193151</p></td>
+</tr>
+<tr class="row-even"><td><p>Sixth-diurnal</p></td>
+<td><p>2NM6</p></td>
+<td><p>635755</p></td>
+<td><p>4.192698</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sixth-diurnal</p></td>
+<td><p>4MS6</p></td>
+<td><p>637555</p></td>
+<td><p>4.189144</p></td>
+</tr>
+<tr class="row-even"><td><p>Sixth-diurnal</p></td>
+<td><p>2MN6</p></td>
+<td><p>645655</p></td>
+<td><p>4.166284</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sixth-diurnal</p></td>
+<td><p>2MNU6</p></td>
+<td><p>647455</p></td>
+<td><p>4.162774</p></td>
+</tr>
+<tr class="row-even"><td><p>Sixth-diurnal</p></td>
+<td><p>3MSK6</p></td>
+<td><p>653555</p></td>
+<td><p>4.144115</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sixth-diurnal</p></td>
+<td><p>M6</p></td>
+<td><p>655555</p></td>
+<td><p>4.140200</p></td>
+</tr>
+<tr class="row-even"><td><p>Sixth-diurnal</p></td>
+<td><p>3MKS6</p></td>
+<td><p>657555</p></td>
+<td><p>4.136293</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sixth-diurnal</p></td>
+<td><p>MSN6</p></td>
+<td><p>663655</p></td>
+<td><p>4.117870</p></td>
+</tr>
+<tr class="row-even"><td><p>Sixth-diurnal</p></td>
+<td><p>4MN.2ML6</p></td>
+<td><p>665455</p></td>
+<td><p>4.114441</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sixth-diurnal</p></td>
+<td><p>MNK6</p></td>
+<td><p>665655</p></td>
+<td><p>4.114005</p></td>
+</tr>
+<tr class="row-even"><td><p>Sixth-diurnal</p></td>
+<td><p>2MT6</p></td>
+<td><p>672556</p></td>
+<td><p>4.094299</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sixth-diurnal</p></td>
+<td><p>2MS6</p></td>
+<td><p>673555</p></td>
+<td><p>4.092388</p></td>
+</tr>
+<tr class="row-even"><td><p>Sixth-diurnal</p></td>
+<td><p>2MK6</p></td>
+<td><p>675555</p></td>
+<td><p>4.088570</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sixth-diurnal</p></td>
+<td><p>2SN6</p></td>
+<td><p>681655</p></td>
+<td><p>4.070569</p></td>
+</tr>
+<tr class="row-even"><td><p>Sixth-diurnal</p></td>
+<td><p>3MSN6</p></td>
+<td><p>683455</p></td>
+<td><p>4.067218</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sixth-diurnal</p></td>
+<td><p>3MKN6</p></td>
+<td><p>685455</p></td>
+<td><p>4.063448</p></td>
+</tr>
+<tr class="row-even"><td><p>Sixth-diurnal</p></td>
+<td><p>2SM6</p></td>
+<td><p>691555</p></td>
+<td><p>4.045666</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sixth-diurnal</p></td>
+<td><p>MSK6</p></td>
+<td><p>693555</p></td>
+<td><p>4.041935</p></td>
+</tr>
+<tr class="row-even"><td><p>Eighth-diurnal</p></td>
+<td><p>2MNS8</p></td>
+<td><p>827655</p></td>
+<td><p>3.147509</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eighth-diurnal</p></td>
+<td><p>2_MN_8</p></td>
+<td><p>835755</p></td>
+<td><p>3.134587</p></td>
+</tr>
+<tr class="row-even"><td><p>Eighth-diurnal</p></td>
+<td><p>3MN8</p></td>
+<td><p>845655</p></td>
+<td><p>3.119799</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eighth-diurnal</p></td>
+<td><p>3MNU8</p></td>
+<td><p>847455</p></td>
+<td><p>3.117831</p></td>
+</tr>
+<tr class="row-even"><td><p>Eighth-diurnal</p></td>
+<td><p>2MSK8</p></td>
+<td><p>853555</p></td>
+<td><p>3.107352</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eighth-diurnal</p></td>
+<td><p>M8</p></td>
+<td><p>855555</p></td>
+<td><p>3.105150</p></td>
+</tr>
+<tr class="row-even"><td><p>Eighth-diurnal</p></td>
+<td><p>4MKS8</p></td>
+<td><p>857555</p></td>
+<td><p>3.102952</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eighth-diurnal</p></td>
+<td><p>2MSN8</p></td>
+<td><p>863655</p></td>
+<td><p>3.092573</p></td>
+</tr>
+<tr class="row-even"><td><p>Eighth-diurnal</p></td>
+<td><p>3ML8</p></td>
+<td><p>865455</p></td>
+<td><p>3.090638</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eighth-diurnal</p></td>
+<td><p>2MNK8</p></td>
+<td><p>865655</p></td>
+<td><p>3.090392</p></td>
+</tr>
+<tr class="row-even"><td><p>Eighth-diurnal</p></td>
+<td><p>3MS8</p></td>
+<td><p>873555</p></td>
+<td><p>3.078178</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eighth-diurnal</p></td>
+<td><p>3MK8</p></td>
+<td><p>875555</p></td>
+<td><p>3.076017</p></td>
+</tr>
+<tr class="row-even"><td><p>Eighth-diurnal</p></td>
+<td><p>2SMN8</p></td>
+<td><p>881655</p></td>
+<td><p>3.065817</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eighth-diurnal</p></td>
+<td><p>4MSN8</p></td>
+<td><p>883455</p></td>
+<td><p>3.063916</p></td>
+</tr>
+<tr class="row-even"><td><p>Eighth-diurnal</p></td>
+<td><p>MSNK8</p></td>
+<td><p>883655</p></td>
+<td><p>3.063674</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eighth-diurnal</p></td>
+<td><p>4MNK8</p></td>
+<td><p>885455</p></td>
+<td><p>3.061776</p></td>
+</tr>
+<tr class="row-even"><td><p>Eighth-diurnal</p></td>
+<td><p>2_MS_8</p></td>
+<td><p>891555</p></td>
+<td><p>3.051670</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eighth-diurnal</p></td>
+<td><p>2MSK8</p></td>
+<td><p>893555</p></td>
+<td><p>3.049546</p></td>
+</tr>
+<tr class="row-even"><td><p>Tenth-diurnal</p></td>
+<td><p>5MNS10</p></td>
+<td><p>1027655</p></td>
+<td><p>2.511156</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tenth-diurnal</p></td>
+<td><p>3M2N10</p></td>
+<td><p>1035755</p></td>
+<td><p>2.502924</p></td>
+</tr>
+<tr class="row-even"><td><p>Tenth-diurnal</p></td>
+<td><p>4MN10</p></td>
+<td><p>1045655</p></td>
+<td><p>2.493487</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tenth-diurnal</p></td>
+<td><p>M10</p></td>
+<td><p>1055555</p></td>
+<td><p>2.484120</p></td>
+</tr>
+<tr class="row-even"><td><p>Tenth-diurnal</p></td>
+<td><p>3MSN10</p></td>
+<td><p>1063655</p></td>
+<td><p>2.476064</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tenth-diurnal</p></td>
+<td><p>4MS10</p></td>
+<td><p>1073555</p></td>
+<td><p>2.466828</p></td>
+</tr>
+<tr class="row-even"><td><p>Tenth-diurnal</p></td>
+<td><p>4MK10</p></td>
+<td><p>1075555</p></td>
+<td><p>2.465440</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tenth-diurnal</p></td>
+<td><p>5MSN10</p></td>
+<td><p>1083455</p></td>
+<td><p>2.457660</p></td>
+</tr>
+<tr class="row-even"><td><p>Tenth-diurnal</p></td>
+<td><p>2MSNK10</p></td>
+<td><p>1083655</p></td>
+<td><p>2.457504</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tenth-diurnal</p></td>
+<td><p>3M2S10</p></td>
+<td><p>1091555</p></td>
+<td><p>2.449774</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details></section>
+</section>
+<section id="forcing-file">
+<h2><span class="section-number">10.4. </span>Forcing file<a class="headerlink" href="#forcing-file" title="Link to this heading">#</a></h2>
+<p>The tidal harmonics are stored in the forcing file (<code class="docutils literal notranslate"><span class="pre">croco_frc.nc</span></code>), on
+rho points, with one record per constituent:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">dimensions</span><span class="p">:</span>
+        <span class="n">xi_rho</span> <span class="o">=</span> <span class="o">...</span> <span class="p">;</span>
+        <span class="n">eta_rho</span> <span class="o">=</span> <span class="o">...</span> <span class="p">;</span>
+        <span class="n">tide_period</span> <span class="o">=</span> <span class="mi">8</span> <span class="p">;</span>
+<span class="n">variables</span><span class="p">:</span>
+        <span class="nb">float</span> <span class="n">tide_period</span><span class="p">(</span><span class="n">tide_period</span><span class="p">)</span> <span class="p">;</span>
+                <span class="n">tide_period</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"Hours"</span> <span class="p">;</span>
+        <span class="nb">float</span> <span class="n">tide_Eamp</span><span class="p">(</span><span class="n">tide_period</span><span class="p">,</span> <span class="n">eta_rho</span><span class="p">,</span> <span class="n">xi_rho</span><span class="p">)</span> <span class="p">;</span>
+                <span class="n">tide_Eamp</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"Tidal elevation amplitude"</span> <span class="p">;</span>
+                <span class="n">tide_Eamp</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"Meter"</span> <span class="p">;</span>
+        <span class="nb">float</span> <span class="n">tide_Ephase</span><span class="p">(</span><span class="n">tide_period</span><span class="p">,</span> <span class="n">eta_rho</span><span class="p">,</span> <span class="n">xi_rho</span><span class="p">)</span> <span class="p">;</span>
+                <span class="n">tide_Ephase</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"Tidal elevation phase"</span> <span class="p">;</span>
+                <span class="n">tide_Ephase</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"Degrees"</span> <span class="p">;</span>
+        <span class="nb">float</span> <span class="n">tide_Cmax</span><span class="p">(</span><span class="n">tide_period</span><span class="p">,</span> <span class="n">eta_rho</span><span class="p">,</span> <span class="n">xi_rho</span><span class="p">)</span> <span class="p">;</span>
+                <span class="n">tide_Cmax</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"Maximum tidal current, ellipse semi-major axis"</span> <span class="p">;</span>
+                <span class="n">tide_Cmax</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"Meter second-1"</span> <span class="p">;</span>
+        <span class="nb">float</span> <span class="n">tide_Cmin</span><span class="p">(</span><span class="n">tide_period</span><span class="p">,</span> <span class="n">eta_rho</span><span class="p">,</span> <span class="n">xi_rho</span><span class="p">)</span> <span class="p">;</span>
+                <span class="n">tide_Cmin</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"Minimum tidal current, ellipse semi-minor axis"</span> <span class="p">;</span>
+                <span class="n">tide_Cmin</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"Meter second-1"</span> <span class="p">;</span>
+        <span class="nb">float</span> <span class="n">tide_Cangle</span><span class="p">(</span><span class="n">tide_period</span><span class="p">,</span> <span class="n">eta_rho</span><span class="p">,</span> <span class="n">xi_rho</span><span class="p">)</span> <span class="p">;</span>
+                <span class="n">tide_Cangle</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"Tidal current inclination angle"</span> <span class="p">;</span>
+                <span class="n">tide_Cangle</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"Degrees between semi-major axis and East"</span> <span class="p">;</span>
+        <span class="nb">float</span> <span class="n">tide_Cphase</span><span class="p">(</span><span class="n">tide_period</span><span class="p">,</span> <span class="n">eta_rho</span><span class="p">,</span> <span class="n">xi_rho</span><span class="p">)</span> <span class="p">;</span>
+                <span class="n">tide_Cphase</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"Tidal current phase angle"</span> <span class="p">;</span>
+                <span class="n">tide_Cphase</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"Degrees"</span> <span class="p">;</span>
+        <span class="nb">float</span> <span class="n">tide_Pamp</span><span class="p">(</span><span class="n">tide_period</span><span class="p">,</span> <span class="n">eta_rho</span><span class="p">,</span> <span class="n">xi_rho</span><span class="p">)</span> <span class="p">;</span>
+                <span class="n">tide_Pamp</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"Tidal potential amplitude"</span> <span class="p">;</span>
+                <span class="n">tide_Pamp</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"Meter"</span> <span class="p">;</span>
+        <span class="nb">float</span> <span class="n">tide_Pphase</span><span class="p">(</span><span class="n">tide_period</span><span class="p">,</span> <span class="n">eta_rho</span><span class="p">,</span> <span class="n">xi_rho</span><span class="p">)</span> <span class="p">;</span>
+                <span class="n">tide_Pphase</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"Tidal potential phase"</span> <span class="p">;</span>
+                <span class="n">tide_Pphase</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"Degrees"</span> <span class="p">;</span>
+</pre></div>
+</div>
+<p>The meaning of amplitudes and phases depends on the method:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"></th>
+<th class="head"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Amplitude</p></td>
+<td><p><span class="math notranslate nohighlight">\(f_i A_i\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(A_i\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Phase</p></td>
+<td><p><span class="math notranslate nohighlight">\(g_i - V_{0,i} - u_i\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(g_i\)</span> (Greenwich)</p></td>
+</tr>
+<tr class="row-even"><td><p>Depends on date</p></td>
+<td><p>yes (start of the simulation)</p></td>
+<td><p>no</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>See the tutorial <a class="reference internal" href="../tutos/tutos.14.tides.html"><span class="doc">Adding tides</span></a> for the generation of the
+forcing file (Matlab or Python version).</p>
+<p><strong>Reference:</strong></p>
+<p>Simon, B. (2013). <em>Coastal Tides</em>. Institut océanographique / SHOM.
+<a class="reference external" href="https://diffusion.shom.fr/coastal-tides-version-anglaise-de-la-maree-oceanique-cotiere.html">https://diffusion.shom.fr/coastal-tides-version-anglaise-de-la-maree-oceanique-cotiere.html</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="model.river.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">9. </span>Rivers</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="model.stogen.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">11. </span>Ensemble simulations and Stochastic processes</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tidal-harmonic-decomposition">10.1. Tidal harmonic decomposition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classic-method">10.2. Classic method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mas-method">10.3. MAS method</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mas-tidal-constituents">10.3.1. MAS tidal constituents</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#forcing-file">10.4. Forcing file</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

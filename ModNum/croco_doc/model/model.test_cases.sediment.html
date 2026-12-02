@@ -1,0 +1,1326 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>17.2.27. Sediment test cases &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css?v=7f9a90b1" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=32e37178"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'model/model.test_cases.sediment';</script>
+    <link rel="icon" href="../_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="17.2.28. Kilpatrick" href="model.test_cases.kilpatrick.html" />
+    <link rel="prev" title="17.2.26. Horizontal tracer advection" href="model.test_cases.ts_hadv_test.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../model.html">Model Documentation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.numerics.html">4. Numerics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.timestepping.html">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.parallel.html">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.river.html">9. Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.tide.html">10. Tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.stogen.html">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.obst.html">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.coupling.html">15. Coupling CROCO with other models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.codechart.html">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.diag.html">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="model.test.html">17. Testing CROCO</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="model.bench.html">17.1. Test Script</a></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="model.test_cases.html">17.2. Review of test cases</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4 current active"><a class="current reference internal" href="#">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.appendices.html">18. Appendices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.cppdefs.h.html">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutos.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.07.compil.html">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.17.NBQ.html">16. NBQ Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.17.NBQ1.html">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.html">17. Coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/model/model.test_cases.sediment.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Sediment test cases</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dune-cases">17.2.27.1. DUNE cases</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dune-case-default">17.2.27.1.1. DUNE case (default)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dune3d-case">17.2.27.1.2. DUNE3D case</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ana-dune-case">17.2.27.1.3. ANA_DUNE case</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sed-toy-cases">17.2.27.2. SED_TOY cases</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sed-toy-rouse-case">17.2.27.2.1. SED_TOY/ROUSE case</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sed-toy-consolid-case">17.2.27.2.2. SED_TOY/CONSOLID case</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sed-toy-resusp-case">17.2.27.2.3. SED_TOY/RESUSP case</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sed-toy-floc-0d-comparison-with-laboratory-experiments">17.2.27.2.4. SED_TOY_FLOC_0D – comparison with laboratory experiments</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shear-aggregation-and-binary-shear-fragmentation-only">17.2.27.2.4.1. <em>Shear aggregation and binary shear fragmentation only</em></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shear-aggregation-binary-shear-fragmentation-and-floc-erosion">17.2.27.2.4.2. <em>Shear aggregation, binary shear fragmentation and floc erosion</em></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sed-toy-floc-1d-1dv-case">17.2.27.2.5. SED_TOY_FLOC_1D - 1DV case</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-differential-settling-aggregation">17.2.27.2.5.1. <em>Adding differential settling aggregation</em></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-low-negative-mass-option-mneg-param-0-001-g-l">17.2.27.2.5.2. <em>Adding “low negative mass option” mneg_param = 0.001 g/L</em>.*</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#passing-from-15-classes-to-8-classes">17.2.27.2.5.3. <em>Passing from 15 classes to 8 classes</em></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tidal-flat-case">17.2.27.3. TIDAL_FLAT case</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#estuary-case">17.2.27.4. ESTUARY case</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="sediment-test-cases">
+<span id="sediment"></span><h1><span class="section-number">17.2.27. </span>Sediment test cases<a class="headerlink" href="#sediment-test-cases" title="Link to this heading">#</a></h1>
+<p>All the necessary files to run the test case are provided in the TEST_CASES directory
+(cppdefs_&lt;CASE&gt;.h, param_&lt;CASE&gt;.h, croco_&lt;CASE&gt;.nml):</p>
+<ul class="simple">
+<li><p>in the DUNE directory for the DUNE, ANA_DUNE and DUNE3D cases;</p></li>
+<li><p>in the SED_TOY directory for the SED_TOY_ROUSE, SED_TOY_CONSOLID, SED_TOY_RESUSP,
+SED_TOY_FLOC_0D and SED_TOY_FLOC_1D cases;</p></li>
+<li><p>in the TIDAL_FLAT directory for the TIDAL_FLAT case;</p></li>
+<li><p>in the ESTUARY directory for the ESTUARY case</p></li>
+</ul>
+<section id="dune-cases">
+<h2><span class="section-number">17.2.27.1. </span>DUNE cases<a class="headerlink" href="#dune-cases" title="Link to this heading">#</a></h2>
+<p>Migration of a dune composed by different sand classes. Bedload process only.</p>
+<p>The cppdefs_&lt;CASE&gt;.h contains only the necessary options to compile the model for the
+&lt;CASE&gt; test cases (with CASE: ANA_DUNE, DUNE and DUNE3D).</p>
+<p>Variations of the test case :</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>DUNE</p></td>
+<td><p>2D dune migration, two sand fractions (default)</p></td>
+</tr>
+<tr class="row-even"><td><p>DUNE3D</p></td>
+<td><p>3D extension: sand bump migration under a barotropic flow</p></td>
+</tr>
+<tr class="row-odd"><td><p>ANA_DUNE</p></td>
+<td><p>2D dune migration with an analytical bedload formulation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>CPP options:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># undef  OPENMP</span>
+<span class="c1"># undef  MPI</span>
+<span class="c1"># define M2FILTER_NONE</span>
+<span class="c1"># define UV_ADV</span>
+<span class="c1"># define NEW_S_COORD</span>
+<span class="c1"># undef  UV_COR</span>
+<span class="c1"># define SOLVE3D</span>
+<span class="c1"># define ANA_GRID</span>
+<span class="c1"># define ANA_INITIAL</span>
+<span class="c1"># define ANA_SSFLUX</span>
+<span class="c1"># define ANA_SRFLUX</span>
+<span class="c1"># define ANA_STFLUX</span>
+<span class="c1"># define ANA_BSFLUX</span>
+<span class="c1"># define ANA_BTFLUX</span>
+<span class="c1"># define ANA_SMFLUX</span>
+<span class="c1"># define OBC_WEST</span>
+<span class="c1"># define OBC_EAST</span>
+<span class="c1"># define ANA_SSH</span>
+<span class="c1"># define ZCLIMATOLOGY</span>
+<span class="c1"># define ANA_M2CLIMA</span>
+<span class="c1"># define M2CLIMATOLOGY</span>
+<span class="c1"># define SEDIMENT</span>
+<span class="c1"># undef  MUSTANG</span>
+<span class="c1"># define MORPHODYN</span>
+<span class="c1"># define GLS_MIXING</span>
+<span class="c1"># define NO_FRCFILE</span>
+<span class="c1"># define OBC_COM_ZCHAPMAN</span>
+<span class="c1"># define OBC_COM_M2SPECIFIED_WEST</span>
+<span class="c1"># define OBC_COM_M2CHARACT_EAST</span>
+</pre></div>
+</div>
+<p>=&gt; For Mustang model, just add:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># define  MUSTANG</span>
+<span class="c1"># ifdef MUSTANG</span>
+<span class="c1">#  define key_MUSTANG_V2</span>
+<span class="c1"># endif</span>
+</pre></div>
+</div>
+<p>=&gt; For USGS sediment model, just add:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># define SEDIMENT</span>
+<span class="c1"># ifdef SEDIMENT</span>
+<span class="c1">#  undef  SUSPLOAD</span>
+<span class="c1">#  define BEDLOAD</span>
+<span class="c1">#  undef  BEDLOAD_WENO5</span>
+<span class="c1">#  define BEDLOAD_WULIN</span>
+<span class="c1">#  define TAU_CRIT_WULIN</span>
+<span class="c1"># endif</span>
+</pre></div>
+</div>
+<section id="dune-case-default">
+<h3><span class="section-number">17.2.27.1.1. </span>DUNE case (default)<a class="headerlink" href="#dune-case-default" title="Link to this heading">#</a></h3>
+<p>Dune 2m. Sediment composed of two sand fractions. stratigraphy diagnostics</p>
+<p>To compile the code, copy <code class="docutils literal notranslate"><span class="pre">cppdefs_DUNE.h</span></code> to <code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code> and <code class="docutils literal notranslate"><span class="pre">param_DUNE.h</span></code> to
+<code class="docutils literal notranslate"><span class="pre">param.h</span></code> in your running directory, then run the <code class="docutils literal notranslate"><span class="pre">jobcomp</span></code> script. The
+<code class="docutils literal notranslate"><span class="pre">croco_DUNE.nml</span></code> namelist file is provided in the TEST_CASES/DUNE directory;
+to run the test case, pass it directly to the executable:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">DUNE</span><span class="o">/</span><span class="n">cppdefs_DUNE</span><span class="o">.</span><span class="n">h</span> <span class="n">cppdefs</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">DUNE</span><span class="o">/</span><span class="n">param_DUNE</span><span class="o">.</span><span class="n">h</span> <span class="n">param</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">OCEAN</span><span class="o">/</span><span class="n">jobcomp</span> <span class="o">.</span>
+<span class="o">./</span><span class="n">jobcomp</span>
+<span class="o">./</span><span class="n">croco</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">DUNE</span><span class="o">/</span><span class="n">croco_DUNE</span><span class="o">.</span><span class="n">nml</span>
+</pre></div>
+</div>
+<p><strong>Results :</strong></p>
+<figure class="align-center" id="id5">
+<img alt="../_images/MUSTANG_CHANNEL.png" src="../_images/MUSTANG_CHANNEL.png" />
+<figcaption>
+<p><span class="caption-text">Fine sand fraction after 10 days in the seabed. The red line indicates the initial position of the dune.</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="dune3d-case">
+<h3><span class="section-number">17.2.27.1.2. </span>DUNE3D case<a class="headerlink" href="#dune3d-case" title="Link to this heading">#</a></h3>
+<p>Extension of the DUNE case in 3D. Migration of a Sand bump forced by a barotropic constant flow.
+The test cas is available in the TEST_CASES/DUNE directory (<code class="docutils literal notranslate"><span class="pre">cppdefs_DUNE3D.h</span></code>, <code class="docutils literal notranslate"><span class="pre">param_DUNE3D.h</span></code>,
+<code class="docutils literal notranslate"><span class="pre">croco_DUNE3D.nml</span></code>).</p>
+<p>To compile the code, copy <code class="docutils literal notranslate"><span class="pre">cppdefs_DUNE3D.h</span></code> to <code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code> and <code class="docutils literal notranslate"><span class="pre">param_DUNE3D.h</span></code> to
+<code class="docutils literal notranslate"><span class="pre">param.h</span></code> in your running directory, then run the <code class="docutils literal notranslate"><span class="pre">jobcomp</span></code> script. The
+<code class="docutils literal notranslate"><span class="pre">croco_DUNE3D.nml</span></code> namelist file is provided in the TEST_CASES/DUNE directory;
+to run the test case, pass it directly to the executable:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">DUNE</span><span class="o">/</span><span class="n">cppdefs_DUNE3D</span><span class="o">.</span><span class="n">h</span> <span class="n">cppdefs</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">DUNE</span><span class="o">/</span><span class="n">param_DUNE3D</span><span class="o">.</span><span class="n">h</span> <span class="n">param</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">OCEAN</span><span class="o">/</span><span class="n">jobcomp</span> <span class="o">.</span>
+<span class="o">./</span><span class="n">jobcomp</span>
+<span class="o">./</span><span class="n">croco</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">DUNE</span><span class="o">/</span><span class="n">croco_DUNE3D</span><span class="o">.</span><span class="n">nml</span>
+</pre></div>
+</div>
+<p><strong>Results :</strong></p>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../_images/MUSTANG_BOSSE_J0.png"><img alt="../_images/MUSTANG_BOSSE_J0.png" src="../_images/MUSTANG_BOSSE_J0.png" style="width: 660.0px; height: 588.8000000000001px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Sand bump at initialization</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="../_images/MUSTANG_BOSSE_J20.png"><img alt="../_images/MUSTANG_BOSSE_J20.png" src="../_images/MUSTANG_BOSSE_J20.png" style="width: 660.0px; height: 588.8000000000001px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Sand bump after 20 days</span><a class="headerlink" href="#id7" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="ana-dune-case">
+<h3><span class="section-number">17.2.27.1.3. </span>ANA_DUNE case<a class="headerlink" href="#ana-dune-case" title="Link to this heading">#</a></h3>
+<p>Adaptation of the DUNE case. Migration of a sand dune with an analytical bedload formulation that
+provides an analytical solution for the dune evolution <span id="id1">[<a class="reference internal" href="../ref.html#id49" title="Wen Long, James T. Kirby, and Zhiyu Shao. A numerical scheme for morphological bed level calculations. Coastal Engineering, 55(2):167–180, February 2008. URL: https://linkinghub.elsevier.com/retrieve/pii/S0378383907001068 (visited on 2023-06-21), doi:10.1016/j.coastaleng.2007.09.009.">Long <em>et al.</em>, 2008</a>]</span>.
+The test case is available in the TEST_CASES/DUNE directory (<code class="docutils literal notranslate"><span class="pre">cppdefs_ANA_DUNE.h</span></code>, <code class="docutils literal notranslate"><span class="pre">param_ANA_DUNE.h</span></code>, <code class="docutils literal notranslate"><span class="pre">croco_ANA_DUNE.nml</span></code>).</p>
+<p>CPP options, available in the <code class="docutils literal notranslate"><span class="pre">cppdefs_ANA_DUNE.h</span></code> file:</p>
+<p>=&gt; For Mustang model</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># define MUSTANG</span>
+<span class="c1"># ifdef MUSTANG</span>
+<span class="c1">#  define key_MUSTANG_V2</span>
+<span class="c1">#  define key_ANA_bedload</span>
+<span class="c1"># endif</span>
+</pre></div>
+</div>
+<p>=&gt; For USGS sediment model</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># define SEDIMENT</span>
+<span class="c1"># ifdef SEDIMENT</span>
+<span class="c1">#  undef  SUSPLOAD</span>
+<span class="c1">#  define BEDLOAD</span>
+<span class="c1">#  undef  BEDLOAD_WENO5</span>
+<span class="c1">#  define BEDLOAD_MARIEU</span>
+<span class="c1">#  undef  BEDLOAD_SLUMP</span>
+<span class="c1">#  undef  BEDLOAD_SHALLOW_LIMIT</span>
+<span class="c1">#  define NO_BSTRESS_UPWIND</span>
+<span class="c1"># endif</span>
+</pre></div>
+</div>
+<p>The file also unconditionally sets <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">undef</span> <span class="pre">SLOPE_LESSER</span></code> after including <code class="docutils literal notranslate"><span class="pre">cppdefs_dev.h</span></code>.</p>
+<p>To compile the code, copy <code class="docutils literal notranslate"><span class="pre">cppdefs_ANA_DUNE.h</span></code> to <code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code> and
+<code class="docutils literal notranslate"><span class="pre">param_ANA_DUNE.h</span></code> to <code class="docutils literal notranslate"><span class="pre">param.h</span></code> in your running directory, then run the
+<code class="docutils literal notranslate"><span class="pre">jobcomp</span></code> script. The <code class="docutils literal notranslate"><span class="pre">croco_ANA_DUNE.nml</span></code> namelist file is provided in the
+TEST_CASES/DUNE directory; to run the test case, pass it directly to the
+executable:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">DUNE</span><span class="o">/</span><span class="n">cppdefs_ANA_DUNE</span><span class="o">.</span><span class="n">h</span> <span class="n">cppdefs</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">DUNE</span><span class="o">/</span><span class="n">param_ANA_DUNE</span><span class="o">.</span><span class="n">h</span> <span class="n">param</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">OCEAN</span><span class="o">/</span><span class="n">jobcomp</span> <span class="o">.</span>
+<span class="o">./</span><span class="n">jobcomp</span>
+<span class="o">./</span><span class="n">croco</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">DUNE</span><span class="o">/</span><span class="n">croco_ANA_DUNE</span><span class="o">.</span><span class="n">nml</span>
+</pre></div>
+</div>
+<p><strong>Results :</strong></p>
+<figure class="align-center" id="id8">
+<a class="reference internal image-reference" href="../_images/MUSTANG_ANA.png"><img alt="../_images/MUSTANG_ANA.png" src="../_images/MUSTANG_ANA.png" style="width: 800.0px; height: 400.0px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Comparison between dune propagation (every 30 mins) simulated
+with CROCO/MUSTANG and computed using the analytical solution</span><a class="headerlink" href="#id8" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="sed-toy-cases">
+<h2><span class="section-number">17.2.27.2. </span>SED_TOY cases<a class="headerlink" href="#sed-toy-cases" title="Link to this heading">#</a></h2>
+<p>Single column test case.
+The test cases are available in the TEST_CASES/SED_TOY directory.</p>
+<p>Variations of the test case :</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>SED_TOY_ROUSE</p></td>
+<td><p>Sediment suspension vs. Rouse theory in a 1DV framework</p></td>
+</tr>
+<tr class="row-even"><td><p>SED_TOY_CONSOLID</p></td>
+<td><p>1DV erosion, deposition and consolidation of mixed/cohesive sediment</p></td>
+</tr>
+<tr class="row-odd"><td><p>SED_TOY_RESUSP</p></td>
+<td><p>1DV stratigraphy evolution from resuspension/settling cycles</p></td>
+</tr>
+<tr class="row-even"><td><p>SED_TOY_FLOC_0D</p></td>
+<td><p>0D flocculation, comparison with laboratory experiments</p></td>
+</tr>
+<tr class="row-odd"><td><p>SED_TOY_FLOC_1D</p></td>
+<td><p>1DV flocculation dynamics along a tidal cycle</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>CPP options:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># undef  OPENMP</span>
+<span class="c1"># undef  MPI</span>
+<span class="c1"># define NEW_S_COORD</span>
+<span class="c1"># define SOLVE3D</span>
+<span class="c1"># undef  NONLIN_EOS</span>
+<span class="c1"># define SALINITY</span>
+<span class="c1"># undef  UV_VIS2</span>
+<span class="c1"># define ANA_GRID</span>
+<span class="c1"># define ANA_INITIAL</span>
+<span class="c1"># define ANA_SMFLUX</span>
+<span class="c1"># define ANA_SRFLUX</span>
+<span class="c1"># define ANA_STFLUX</span>
+<span class="c1"># define ANA_SSFLUX</span>
+<span class="c1"># define ANA_BTFLUX</span>
+<span class="c1"># define ANA_BSFLUX</span>
+<span class="c1"># define EW_PERIODIC</span>
+<span class="c1"># define NS_PERIODIC</span>
+<span class="c1"># define SEDIMENT</span>
+<span class="c1"># undef  MUSTANG</span>
+<span class="c1"># undef  MORPHODYN</span>
+<span class="c1"># define NO_FRCFILE</span>
+</pre></div>
+</div>
+<section id="sed-toy-rouse-case">
+<h3><span class="section-number">17.2.27.2.1. </span>SED_TOY/ROUSE case<a class="headerlink" href="#sed-toy-rouse-case" title="Link to this heading">#</a></h3>
+<p>Testing sediment suspension in a 1DV framework to verify the agreement with Rouse theory</p>
+<p>CPP options:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># define ANA_VMIX</span>
+<span class="c1"># define BODYFORCE</span>
+</pre></div>
+</div>
+<p>=&gt; For Mustang model, just add:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># define MUSTANG</span>
+</pre></div>
+</div>
+<p>=&gt; For USGS sediment model, just add:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># define SEDIMENT</span>
+<span class="c1"># define SUSPLOAD</span>
+<span class="c1"># undef  BEDLOAD</span>
+<span class="c1"># define SED_TAU_CD_CONST</span>
+</pre></div>
+</div>
+<p>To compile the code, copy <code class="docutils literal notranslate"><span class="pre">cppdefs_SED_TOY_ROUSE.h</span></code> to <code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code> and
+<code class="docutils literal notranslate"><span class="pre">param_SED_TOY_ROUSE.h</span></code> to <code class="docutils literal notranslate"><span class="pre">param.h</span></code> in your running directory, then run the
+<code class="docutils literal notranslate"><span class="pre">jobcomp</span></code> script. The <code class="docutils literal notranslate"><span class="pre">croco_SED_TOY_ROUSE.nml</span></code> namelist file is provided in
+the TEST_CASES/SED_TOY directory; to run the test case, pass it directly
+to the executable:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">SED_TOY</span><span class="o">/</span><span class="n">cppdefs_SED_TOY_ROUSE</span><span class="o">.</span><span class="n">h</span> <span class="n">cppdefs</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">SED_TOY</span><span class="o">/</span><span class="n">param_SED_TOY_ROUSE</span><span class="o">.</span><span class="n">h</span> <span class="n">param</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">OCEAN</span><span class="o">/</span><span class="n">jobcomp</span> <span class="o">.</span>
+<span class="o">./</span><span class="n">jobcomp</span>
+<span class="o">./</span><span class="n">croco</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">SED_TOY</span><span class="o">/</span><span class="n">croco_SED_TOY_ROUSE</span><span class="o">.</span><span class="n">nml</span>
+</pre></div>
+</div>
+<p><strong>Results :</strong></p>
+<figure class="align-center" id="id9">
+<a class="reference internal image-reference" href="../_images/MUSTANG_1DV.png"><img alt="../_images/MUSTANG_1DV.png" src="../_images/MUSTANG_1DV.png" style="width: 960.0px; height: 480.0px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Comparison between suspended concentration and analytical Rouse profiles for 6 different settling velocities</span><a class="headerlink" href="#id9" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="sed-toy-consolid-case">
+<h3><span class="section-number">17.2.27.2.2. </span>SED_TOY/CONSOLID case<a class="headerlink" href="#sed-toy-consolid-case" title="Link to this heading">#</a></h3>
+<p>This 1DV test case exemplifies the sequence of depth-limited erosion, deposition, and compaction that
+characterizes the response of mixed and cohesive sediment in the model. From COAWST experiments,
+Cohesive and mixed sediment in the Regional Ocean Modeling System (ROMS v3.6) implemented in the
+Coupled Ocean–Atmosphere–Wave–Sediment Transport Modeling System (COAWST r1234) <span id="id2">[<a class="reference internal" href="../ref.html#id48" title="Christopher R. Sherwood, Alfredo L. Aretxabaleta, Courtney K. Harris, J. Paul Rinehimer, Romaric Verney, and Bénédicte Ferré. Cohesive and mixed sediment in the Regional Ocean Modeling System (ROMS v3.6) implemented in the Coupled Ocean–Atmosphere–Wave–Sediment Transport Modeling System (COAWST r1234). Geoscientific Model Development, 11(5):1849–1871, May 2018. URL: https://gmd.copernicus.org/articles/11/1849/2018/ (visited on 2023-06-21), doi:10.5194/gmd-11-1849-2018.">Sherwood <em>et al.</em>, 2018</a>]</span></p>
+<p>2 sand classes and 2 mud classes, cohesive behaviour, up to 38 days :</p>
+<p>CPP options:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># define SEDIMENT</span>
+<span class="c1"># define SUSPLOAD</span>
+<span class="c1"># undef  BEDLOAD</span>
+<span class="c1"># undef  BBL</span>
+<span class="c1"># define GLS_MIXING</span>
+<span class="c1"># define GLS_KOMEGA</span>
+<span class="c1"># define MIXED_BED</span>
+<span class="c1"># undef  COHESIVE_BED</span>
+</pre></div>
+</div>
+<p>To compile the code, copy <code class="docutils literal notranslate"><span class="pre">cppdefs_SED_TOY_CONSOLID.h</span></code> to <code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code> and
+<code class="docutils literal notranslate"><span class="pre">param_SED_TOY_CONSOLID.h</span></code> to <code class="docutils literal notranslate"><span class="pre">param.h</span></code> in your running directory, then run
+the <code class="docutils literal notranslate"><span class="pre">jobcomp</span></code> script. The <code class="docutils literal notranslate"><span class="pre">croco_SED_TOY_CONSOLID.nml</span></code> namelist file is
+provided in the TEST_CASES/SED_TOY directory; to run the test case, pass
+it directly to the executable:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">SED_TOY</span><span class="o">/</span><span class="n">cppdefs_SED_TOY_CONSOLID</span><span class="o">.</span><span class="n">h</span> <span class="n">cppdefs</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">SED_TOY</span><span class="o">/</span><span class="n">param_SED_TOY_CONSOLID</span><span class="o">.</span><span class="n">h</span> <span class="n">param</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">OCEAN</span><span class="o">/</span><span class="n">jobcomp</span> <span class="o">.</span>
+<span class="o">./</span><span class="n">jobcomp</span>
+<span class="o">./</span><span class="n">croco</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">SED_TOY</span><span class="o">/</span><span class="n">croco_SED_TOY_CONSOLID</span><span class="o">.</span><span class="n">nml</span>
+</pre></div>
+</div>
+<p><strong>Results :</strong></p>
+<figure class="align-center" id="id10">
+<a class="reference internal image-reference" href="../_images/consolid_usgs.jpg"><img alt="../_images/consolid_usgs.jpg" src="../_images/consolid_usgs.jpg" style="width: 1050.0px; height: 750.0px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Evolution of equilibrium bulk critical stress profile for
+erosion (red solid line) and the instantaneous profile of
+bulk critical stress for erosion (blue solid line)</span><a class="headerlink" href="#id10" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="sed-toy-resusp-case">
+<h3><span class="section-number">17.2.27.2.3. </span>SED_TOY/RESUSP case<a class="headerlink" href="#sed-toy-resusp-case" title="Link to this heading">#</a></h3>
+<p>This 1DV test case to demonstrate the evolution of stratigraphy caused by
+resuspension and subsequent settling of different class of sediment during
+time-dependent bottom shear stress events. From COAWST experiments, Cohesive
+and mixed sediment in the Regional Ocean Modeling System (ROMS v3.6)
+implemented in the Coupled Ocean–Atmosphere–Wave–Sediment Transport Modeling
+System (COAWST r1234) <span id="id3">[<a class="reference internal" href="../ref.html#id48" title="Christopher R. Sherwood, Alfredo L. Aretxabaleta, Courtney K. Harris, J. Paul Rinehimer, Romaric Verney, and Bénédicte Ferré. Cohesive and mixed sediment in the Regional Ocean Modeling System (ROMS v3.6) implemented in the Coupled Ocean–Atmosphere–Wave–Sediment Transport Modeling System (COAWST r1234). Geoscientific Model Development, 11(5):1849–1871, May 2018. URL: https://gmd.copernicus.org/articles/11/1849/2018/ (visited on 2023-06-21), doi:10.5194/gmd-11-1849-2018.">Sherwood <em>et al.</em>, 2018</a>]</span></p>
+<p>2 sand classes and 2 mud classes, non cohesive behaviour:</p>
+<p>CPP options to add:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># define SEDIMENT</span>
+<span class="c1"># define SUSPLOAD</span>
+<span class="c1"># undef  BEDLOAD</span>
+<span class="c1"># undef  BBL</span>
+<span class="c1"># define GLS_MIXING</span>
+<span class="c1"># define GLS_KOMEGA</span>
+<span class="c1"># define MIXED_BED</span>
+<span class="c1"># undef  COHESIVE_BED</span>
+</pre></div>
+</div>
+<p>To compile the code, copy <code class="docutils literal notranslate"><span class="pre">cppdefs_SED_TOY_RESUSP.h</span></code> to <code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code> and
+<code class="docutils literal notranslate"><span class="pre">param_SED_TOY_RESUSP.h</span></code> to <code class="docutils literal notranslate"><span class="pre">param.h</span></code> in your running directory, then run the
+<code class="docutils literal notranslate"><span class="pre">jobcomp</span></code> script. The <code class="docutils literal notranslate"><span class="pre">croco_SED_TOY_RESUSP.nml</span></code> namelist file is provided in
+the TEST_CASES/SED_TOY directory; to run the test case, pass it directly
+to the executable:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">SED_TOY</span><span class="o">/</span><span class="n">cppdefs_SED_TOY_RESUSP</span><span class="o">.</span><span class="n">h</span> <span class="n">cppdefs</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">SED_TOY</span><span class="o">/</span><span class="n">param_SED_TOY_RESUSP</span><span class="o">.</span><span class="n">h</span> <span class="n">param</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">OCEAN</span><span class="o">/</span><span class="n">jobcomp</span> <span class="o">.</span>
+<span class="o">./</span><span class="n">jobcomp</span>
+<span class="o">./</span><span class="n">croco</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">SED_TOY</span><span class="o">/</span><span class="n">croco_SED_TOY_RESUSP</span><span class="o">.</span><span class="n">nml</span>
+</pre></div>
+</div>
+<p><strong>Results :</strong></p>
+<figure class="align-center" id="id11">
+<a class="reference internal image-reference" href="../_images/resusp_usgs.jpg"><img alt="../_images/resusp_usgs.jpg" src="../_images/resusp_usgs.jpg" style="width: 993.5999999999999px; height: 750.0px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Double surface stress event and response on stratigraphy 5 days later</span><a class="headerlink" href="#id11" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="sed-toy-floc-0d-comparison-with-laboratory-experiments">
+<span id="testcase-flocmod"></span><h3><span class="section-number">17.2.27.2.4. </span>SED_TOY_FLOC_0D – comparison with laboratory experiments<a class="headerlink" href="#sed-toy-floc-0d-comparison-with-laboratory-experiments" title="Link to this heading">#</a></h3>
+<p>This test case simulates a laboratory experiment dedicated to flocculation experiments under
+controlled conditions (see <span id="id4">Verney <em>et al.</em> [<a class="reference internal" href="../ref.html#id4" title="Romaric Verney, Robert Lafite, Jean Claude Brun-Cottan, and Pierre Le Hir. Behaviour of a floc population during a tidal cycle: Laboratory experiments and numerical modelling. Continental Shelf Research, 31(10):S64–S83, July 2011. URL: https://linkinghub.elsevier.com/retrieve/pii/S0278434310000415 (visited on 2023-08-04), doi:10.1016/j.csr.2010.02.005.">2011</a>]</span>). Natural SPM were mixed in a jar and
+agitation was tuned to simulate turbulence variations during a tidal cycle. G values ranged
+from 1 s-1 (around slack periods) to 12 s-1 (during flood/ebb periods). Floc size were monitored
+using a CCD camera, and PSD were extracted from image processing routines.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/flocmod_Figure0D.png"><img alt="../_images/flocmod_Figure0D.png" src="../_images/flocmod_Figure0D.png" style="width: 946.4000000000001px; height: 661.6px;" />
+</a>
+</figure>
+<p>This test case has a 1DV structure but current is set to 0 (no advection, no diffusion), and
+settling is not allowed (Ws = 0 m.s-1 for all classes). Shear rate is imposed using experimental
+values in each vertical grid cell.</p>
+<p>The initial concentration is set to 0.093 g.l-1 (experimental value) and the initial distribution
+is spread over the floc size classes lower than 50 <span class="math notranslate nohighlight">\(\mu m\)</span>.</p>
+<p>15 floc classes are used, logarithmically distributed from 4 <span class="math notranslate nohighlight">\(\mu m\)</span> to 1500 <span class="math notranslate nohighlight">\(\mu m\)</span>.
+Primary particle size is set to 4 <span class="math notranslate nohighlight">\(\mu m\)</span> and nf = 1.9. CROCO time step is set to 2 s.</p>
+<p>To compile the code, copy <code class="docutils literal notranslate"><span class="pre">cppdefs_SED_TOY_FLOC_0D.h</span></code> to <code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code> and
+<code class="docutils literal notranslate"><span class="pre">param_SED_TOY_FLOC_0D.h</span></code> to <code class="docutils literal notranslate"><span class="pre">param.h</span></code> in your running directory, then run
+the <code class="docutils literal notranslate"><span class="pre">jobcomp</span></code> script. The <code class="docutils literal notranslate"><span class="pre">croco_SED_TOY_FLOC_0D.nml</span></code> namelist file is
+provided in the TEST_CASES/SED_TOY directory; to run the test case, pass
+it directly to the executable:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">SED_TOY</span><span class="o">/</span><span class="n">cppdefs_SED_TOY_FLOC_0D</span><span class="o">.</span><span class="n">h</span> <span class="n">cppdefs</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">SED_TOY</span><span class="o">/</span><span class="n">param_SED_TOY_FLOC_0D</span><span class="o">.</span><span class="n">h</span> <span class="n">param</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">OCEAN</span><span class="o">/</span><span class="n">jobcomp</span> <span class="o">.</span>
+<span class="o">./</span><span class="n">jobcomp</span>
+<span class="o">./</span><span class="n">croco</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">SED_TOY</span><span class="o">/</span><span class="n">croco_SED_TOY_FLOC_0D</span><span class="o">.</span><span class="n">nml</span>
+</pre></div>
+</div>
+<section id="shear-aggregation-and-binary-shear-fragmentation-only">
+<h4><span class="section-number">17.2.27.2.4.1. </span><em>Shear aggregation and binary shear fragmentation only</em><a class="headerlink" href="#shear-aggregation-and-binary-shear-fragmentation-only" title="Link to this heading">#</a></h4>
+<p>FLOCMOD main parameters are : alpha = 0.43 and beta = 0.1.</p>
+<p>Initial floc size distribution is far from the equilibrium, and FLOCMOD fails to reproduce the first
+flocculation period. After the first flood period, FLOCMOD and experimental results are in good agreement
+considering the D50. The settling phase observed in the experiment from 06:00 to 07:00 is not simulated in
+the 0D model.</p>
+<figure class="align-center">
+<img alt="../_images/flocmod_0D_ref.png" src="../_images/flocmod_0D_ref.png" />
+</figure>
+</section>
+<section id="shear-aggregation-binary-shear-fragmentation-and-floc-erosion">
+<h4><span class="section-number">17.2.27.2.4.2. </span><em>Shear aggregation, binary shear fragmentation and floc erosion</em><a class="headerlink" href="#shear-aggregation-binary-shear-fragmentation-and-floc-erosion" title="Link to this heading">#</a></h4>
+<p>FLOCMOD main parameters are : alpha = 0.35 , beta = 0.1 , f_ero_frac = 0.4 and f_ero_iv = 3.</p>
+<p>FLOCMOD reference is the shear aggregation/fragmentation test detailed above.</p>
+<figure class="align-center">
+<img alt="../_images/flocmod_0D_erosion.png" src="../_images/flocmod_0D_erosion.png" />
+</figure>
+<p>The median floc size dynamics is globally similar to the reference, however flocculation is more
+intense as part of shear fragmentation is attributed to floc erosion, hence flocs are less fragmented
+globally. We can also notice that erosion mode maintains a bimodal distribution, with a microfloc
+population (due to erosion) and macrofloc population varying in time with turbulence.</p>
+<figure class="align-center">
+<img alt="../_images/flocmod_0D_comparison.png" src="../_images/flocmod_0D_comparison.png" />
+</figure>
+</section>
+</section>
+<section id="sed-toy-floc-1d-1dv-case">
+<h3><span class="section-number">17.2.27.2.5. </span>SED_TOY_FLOC_1D - 1DV case<a class="headerlink" href="#sed-toy-floc-1d-1dv-case" title="Link to this heading">#</a></h3>
+<p>This test case illustrates the vertical flocculation dynamics along a tidal cycle. 15 floc classes are used,
+logarithmically distributed from 4 <span class="math notranslate nohighlight">\(\mu m\)</span> to 1500 <span class="math notranslate nohighlight">\(\mu m\)</span>. Primary particle size is set to 4 <span class="math notranslate nohighlight">\(\mu m\)</span>
+and nf = 1.9. CROCO time step is set to 10s.</p>
+<p>CROCO main parameters are : h = 5 m, 50 vertical layers. A sinusoidal forcing is applied.</p>
+<p>MUSTANG parameters : E0 = 0.0005 kg.m-3 and toce = 0.3N.m-2.</p>
+<p>FLOCMOD main parameters are : alpha = 0.4 and beta = 0.2, including shear erosion and binary
+fragmentation: f_ero_frac = 0.5 and f_ero_iv = 4.</p>
+<p>The shear rate varied from O(0.1 s-1) during slack to O(50 s-1) during max flood/ebb currents close to the bed.
+In the upper part of the water column, the shear rate is lower, and reaches up to O(1 s-1) during maximum current
+velocities.</p>
+<figure class="align-center">
+<img alt="../_images/flocmod_1DV.png" src="../_images/flocmod_1DV.png" />
+</figure>
+<p>This tidal forcing induces resuspension during high shear stress periods, and SSC reaches up to 0.5 g/L close to the bed.
+Floc size distribution strongly varies along the tide, with the smallest floc sizes (<span class="math notranslate nohighlight">\(~50 \mu m\)</span>) close to the bed
+during maximum flood/ebb periods and the largest (<span class="math notranslate nohighlight">\(~500  \mu m\)</span>) during slack periods. We can note that
+flocculation starts earlier in the upper part of the water column, due to i) lower shear rate and ii) larger SSC values.
+Next flocs settle and accumulate close to the bed before settling in the sediment compartment.</p>
+<figure class="align-center">
+<img alt="../_images/flocmod_1DV_2.png" src="../_images/flocmod_1DV_2.png" />
+</figure>
+<figure class="align-center">
+<img alt="../_images/flocmod_1DV_3.png" src="../_images/flocmod_1DV_3.png" />
+</figure>
+<p>To compile the code, copy <code class="docutils literal notranslate"><span class="pre">cppdefs_SED_TOY_FLOC_1D.h</span></code> to <code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code> and
+<code class="docutils literal notranslate"><span class="pre">param_SED_TOY_FLOC_1D.h</span></code> to <code class="docutils literal notranslate"><span class="pre">param.h</span></code> in your running directory, then run
+the <code class="docutils literal notranslate"><span class="pre">jobcomp</span></code> script. The <code class="docutils literal notranslate"><span class="pre">croco_SED_TOY_FLOC_1D.nml</span></code> namelist file is
+provided in the TEST_CASES/SED_TOY directory; to run the test case, pass
+it directly to the executable:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">SED_TOY</span><span class="o">/</span><span class="n">cppdefs_SED_TOY_FLOC_1D</span><span class="o">.</span><span class="n">h</span> <span class="n">cppdefs</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">SED_TOY</span><span class="o">/</span><span class="n">param_SED_TOY_FLOC_1D</span><span class="o">.</span><span class="n">h</span> <span class="n">param</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">OCEAN</span><span class="o">/</span><span class="n">jobcomp</span> <span class="o">.</span>
+<span class="o">./</span><span class="n">jobcomp</span>
+<span class="o">./</span><span class="n">croco</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">SED_TOY</span><span class="o">/</span><span class="n">croco_SED_TOY_FLOC_1D</span><span class="o">.</span><span class="n">nml</span>
+</pre></div>
+</div>
+<section id="adding-differential-settling-aggregation">
+<h4><span class="section-number">17.2.27.2.5.1. </span><em>Adding differential settling aggregation</em><a class="headerlink" href="#adding-differential-settling-aggregation" title="Link to this heading">#</a></h4>
+<p>For this test, the same setup as above is used, and aggregation by differential settling is also
+activated (L_ADS=.TRUE.). Adding a complementary aggregation term (and a constant fragmentation term)
+induces a more intense flocculation, especially in the upper half of the water column, where the shear stress
+is less intense (D50 greater than 1mm). Close to the bed, the floc dynamics is similar to the reference,
+except during slack period where settling is dominant.
+As a consequence, large floc sizes imply lower SSC especially in the upper part of the water column.</p>
+<figure class="align-center">
+<img alt="../_images/flocmod_ASH_ASH%2BADS_comp.png" src="../_images/flocmod_ASH_ASH%2BADS_comp.png" />
+</figure>
+</section>
+<section id="adding-low-negative-mass-option-mneg-param-0-001-g-l">
+<h4><span class="section-number">17.2.27.2.5.2. </span><em>Adding “low negative mass option” mneg_param = 0.001 g/L</em>.*<a class="headerlink" href="#adding-low-negative-mass-option-mneg-param-0-001-g-l" title="Link to this heading">#</a></h4>
+<p>This test case is similar to the first 1DV test case (ADS not activated), except that low negative mass
+is “allowed” to limit the number of sub time steps. This means that when the total negative mass is below mneg_param,
+negative classes have their masses set to 0 and the remaining positive classes are proportionally lowered to ensure
+mass conservation.</p>
+<p>Results are very similar both in term of SSC and floc D50, hence validating the possibility to use this option to
+improve computation time. For this 1DV configuration, activating this option decreased the computation time of about 30%.</p>
+<figure class="align-center">
+<img alt="../_images/flocmod_mneg_mneg1_comp.png" src="../_images/flocmod_mneg_mneg1_comp.png" />
+</figure>
+</section>
+<section id="passing-from-15-classes-to-8-classes">
+<h4><span class="section-number">17.2.27.2.5.3. </span><em>Passing from 15 classes to 8 classes</em><a class="headerlink" href="#passing-from-15-classes-to-8-classes" title="Link to this heading">#</a></h4>
+<p>This last test concerns the number of classes to be used. The 15 original sediment classes are :
+[4; 6; 9; 14; 21; 33; 50; 77; 118; 180; 275; 421; 643; 982; 1500] in <span class="math notranslate nohighlight">\(\mu m\)</span>.
+We run exactly the same configuration but with 8 classes :
+[50; 77; 118; 180; 275; 421; 643; 982] in <span class="math notranslate nohighlight">\(\mu m\)</span>.</p>
+<p>In this case, flocculation is less intense, which can be explained by a less important numerical
+diffusion induced by small size classes (aggregating with the largest).</p>
+<figure class="align-center">
+<img alt="../_images/flocmod_15classes_8classes_comp.png" src="../_images/flocmod_15classes_8classes_comp.png" />
+</figure>
+<p>Very similar results compared with our reference (15 classes) can be obtained when tuning alpha (= 0.8) and f_ero_frac ( = 0.3).</p>
+<figure class="align-center">
+<img alt="../_images/flocmod_15classes_8classes_adjust_comp.png" src="../_images/flocmod_15classes_8classes_adjust_comp.png" />
+</figure>
+<p>Switching from 15 to 8 classes is crucial in term of computation time, saving up to 85% of computation time.</p>
+</section>
+</section>
+</section>
+<section id="tidal-flat-case">
+<h2><span class="section-number">17.2.27.3. </span>TIDAL_FLAT case<a class="headerlink" href="#tidal-flat-case" title="Link to this heading">#</a></h2>
+<p>2DV tidal flat with a sediment mixture (mud, fine sand, medium sand) - suspension only</p>
+<p>CPP options:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># undef  OPENMP</span>
+<span class="c1"># undef  MPI</span>
+<span class="c1"># undef  NONLIN_EOS</span>
+<span class="c1"># define NEW_S_COORD</span>
+<span class="c1"># define SALINITY</span>
+<span class="c1"># define UV_ADV</span>
+<span class="c1"># define TS_HADV_WENO5</span>
+<span class="c1"># define TS_VADV_WENO5</span>
+<span class="c1"># define UV_HADV_WENO5</span>
+<span class="c1"># define UV_VADV_WENO5</span>
+<span class="c1"># define UV_COR</span>
+<span class="c1"># define SOLVE3D</span>
+<span class="c1"># define UV_VIS2</span>
+<span class="c1"># define GLS_MIXING</span>
+<span class="c1"># define ANA_INITIAL</span>
+<span class="c1"># define WET_DRY</span>
+<span class="c1"># define TS_DIF2</span>
+<span class="c1"># define SPONGE</span>
+<span class="c1"># define ANA_GRID</span>
+<span class="c1"># define ANA_INITIAL</span>
+<span class="c1"># define ANA_SMFLUX</span>
+<span class="c1"># define ANA_SRFLUX</span>
+<span class="c1"># define ANA_STFLUX</span>
+<span class="c1"># define ANA_SSFLUX</span>
+<span class="c1"># define ANA_BTFLUX</span>
+<span class="c1"># define ANA_BSFLUX</span>
+<span class="c1"># define OBC_WEST</span>
+<span class="c1"># define FRC_BRY</span>
+<span class="c1"># ifdef FRC_BRY</span>
+<span class="c1">#  define ANA_BRY</span>
+<span class="c1">#  define Z_FRC_BRY</span>
+<span class="c1">#  define OBC_M2CHARACT</span>
+<span class="c1">#  define OBC_REDUCED_PHYSICS</span>
+<span class="c1">#  define M2_FRC_BRY</span>
+<span class="c1">#  undef  M3_FRC_BRY</span>
+<span class="c1">#  define T_FRC_BRY</span>
+<span class="c1"># endif</span>
+
+<span class="c1"># undef  SEDIMENT</span>
+<span class="c1"># define MUSTANG</span>
+<span class="c1"># ifdef SEDIMENT</span>
+<span class="c1">#  define SUSPLOAD</span>
+<span class="c1">#  undef  BEDLOAD</span>
+<span class="c1"># endif</span>
+<span class="c1"># ifdef MUSTANG</span>
+<span class="c1">#  undef  key_MUSTANG_V2</span>
+<span class="c1"># endif</span>
+<span class="c1"># define NO_FRCFILE</span>
+</pre></div>
+</div>
+<p>To compile the code, copy <code class="docutils literal notranslate"><span class="pre">cppdefs_TIDAL_FLAT.h</span></code> to <code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code> and
+<code class="docutils literal notranslate"><span class="pre">param_TIDAL_FLAT.h</span></code> to <code class="docutils literal notranslate"><span class="pre">param.h</span></code> in your running directory, then run the
+<code class="docutils literal notranslate"><span class="pre">jobcomp</span></code> script. The <code class="docutils literal notranslate"><span class="pre">croco_TIDAL_FLAT.nml</span></code> namelist file is provided in the
+TEST_CASES/TIDAL_FLAT directory; to run the test case, pass it directly to
+the executable:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">TIDAL_FLAT</span><span class="o">/</span><span class="n">cppdefs_TIDAL_FLAT</span><span class="o">.</span><span class="n">h</span> <span class="n">cppdefs</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">TIDAL_FLAT</span><span class="o">/</span><span class="n">param_TIDAL_FLAT</span><span class="o">.</span><span class="n">h</span> <span class="n">param</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">OCEAN</span><span class="o">/</span><span class="n">jobcomp</span> <span class="o">.</span>
+<span class="o">./</span><span class="n">jobcomp</span>
+<span class="o">./</span><span class="n">croco</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">TIDAL_FLAT</span><span class="o">/</span><span class="n">croco_TIDAL_FLAT</span><span class="o">.</span><span class="n">nml</span>
+</pre></div>
+</div>
+<figure class="align-center" id="id12">
+<a class="reference internal image-reference" href="../_images/MUSTANG_TFLAT2DV.png"><img alt="../_images/MUSTANG_TFLAT2DV.png" src="../_images/MUSTANG_TFLAT2DV.png" style="width: 660.0px; height: 588.8000000000001px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Bottom mud concentration evolution over several tidal cycles</span><a class="headerlink" href="#id12" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="estuary-case">
+<span id="testcase-estuary"></span><h2><span class="section-number">17.2.27.4. </span>ESTUARY case<a class="headerlink" href="#estuary-case" title="Link to this heading">#</a></h2>
+<p>The ESTUARY configuration is a 3D test case corresponding to a schematic
+estuary forced by a schematic tide to the west and a river flow to the east.</p>
+<p>Sediments are defined with 2 classes: 1 sand and 1 mud.</p>
+<p>The bottom is initialized with a mixture of 60% mud and 40% sand.</p>
+<p>This testcase can be used in morphostatic or morphodynamic mode by activating
+the cppkey MORPHODYN (see
+<a class="reference internal" href="model.modules.sediment_mustang.html#mustang-morphodynamic"><span class="std std-ref">Morphodynamic with MUSTANG</span></a> for details).</p>
+<p>You can also see the effect of a dredging area (see
+<a class="reference internal" href="model.modules.sediment_mustang.html#mustang-nml"><span class="std std-ref">MUSTANG namelist</span></a>, dredging part) at the mouth of the
+estuary. (see also <a class="reference internal" href="model.modules.sediment_mustang.html#mustang-dredging-details"><span class="std std-ref">dredging details</span></a> for
+this feature)</p>
+<p>Variations of the test case :</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>ESTUARY</p></td>
+<td><p>Schematic estuary, dx = 600 m (default)</p></td>
+</tr>
+<tr class="row-even"><td><p>ESTUARY_SQUARE</p></td>
+<td><p>Same estuary at finer resolution, dx = 100 m</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>ESTUARY_SQUARE has no dedicated file set in TEST_CASES/ESTUARY; it is
+selected by setting <code class="docutils literal notranslate"><span class="pre">testcase_name</span> <span class="pre">=</span> <span class="pre">'ESTUARY_SQUARE'</span></code> in a copy of
+<code class="docutils literal notranslate"><span class="pre">croco_ESTUARY.nml</span></code> (and adjusting <code class="docutils literal notranslate"><span class="pre">param.h</span></code> grid size accordingly).</p>
+<figure class="align-center" id="id13">
+<img alt="../_images/test_cases_estuary_bathy.png" src="../_images/test_cases_estuary_bathy.png" />
+<figcaption>
+<p><span class="caption-text">Schematic bathymetry of the ESTUARY test case</span><a class="headerlink" href="#id13" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-center" id="id14">
+<img alt="../_images/test_cases_estuary_dredgingzone.png" src="../_images/test_cases_estuary_dredgingzone.png" />
+<figcaption>
+<p><span class="caption-text">Location of dredging and dumping areas (in black) in the ESTUARY test case</span><a class="headerlink" href="#id14" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>To compile the code, copy <code class="docutils literal notranslate"><span class="pre">cppdefs_ESTUARY.h</span></code> to <code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code> and
+<code class="docutils literal notranslate"><span class="pre">param_ESTUARY.h</span></code> to <code class="docutils literal notranslate"><span class="pre">param.h</span></code> in your running directory, then run the
+<code class="docutils literal notranslate"><span class="pre">jobcomp</span></code> script. The <code class="docutils literal notranslate"><span class="pre">croco_ESTUARY.nml</span></code> namelist file is provided in the
+TEST_CASES/ESTUARY directory; to run the test case, pass it directly to
+the executable:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">ESTUARY</span><span class="o">/</span><span class="n">cppdefs_ESTUARY</span><span class="o">.</span><span class="n">h</span> <span class="n">cppdefs</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">ESTUARY</span><span class="o">/</span><span class="n">param_ESTUARY</span><span class="o">.</span><span class="n">h</span> <span class="n">param</span><span class="o">.</span><span class="n">h</span>
+<span class="n">cp</span> <span class="n">OCEAN</span><span class="o">/</span><span class="n">jobcomp</span> <span class="o">.</span>
+<span class="o">./</span><span class="n">jobcomp</span>
+<span class="o">./</span><span class="n">croco</span> <span class="n">TEST_CASES</span><span class="o">/</span><span class="n">ESTUARY</span><span class="o">/</span><span class="n">croco_ESTUARY</span><span class="o">.</span><span class="n">nml</span>
+</pre></div>
+</div>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="cp"># undef  OPENMP</span>
+<span class="cp"># undef  MPI</span>
+<span class="cp"># undef  NONLIN_EOS</span>
+<span class="cp"># define NEW_S_COORD</span>
+<span class="cp"># define SALINITY</span>
+<span class="cp"># define UV_ADV</span>
+<span class="cp"># define TS_HADV_WENO5</span>
+<span class="cp"># define TS_VADV_WENO5</span>
+<span class="cp"># define UV_HADV_WENO5</span>
+<span class="cp"># define UV_VADV_WENO5</span>
+<span class="cp"># define UV_COR</span>
+<span class="cp"># define SOLVE3D</span>
+<span class="cp"># define UV_VIS2</span>
+<span class="cp"># define GLS_MIXING</span>
+<span class="cp"># define ANA_INITIAL</span>
+<span class="cp"># define WET_DRY</span>
+<span class="cp"># define TS_DIF2</span>
+<span class="cp"># define SPONGE</span>
+<span class="cp"># define ANA_GRID</span>
+<span class="cp"># define ANA_INITIAL</span>
+<span class="cp"># define ANA_SMFLUX</span>
+<span class="cp"># define ANA_SRFLUX</span>
+<span class="cp"># define ANA_STFLUX</span>
+<span class="cp"># define ANA_SSFLUX</span>
+<span class="cp"># define ANA_BTFLUX</span>
+<span class="cp"># define ANA_BSFLUX</span>
+<span class="cp"># define OBC_WEST</span>
+<span class="cp"># define FRC_BRY</span>
+<span class="cp"># ifdef FRC_BRY</span>
+<span class="cp">#  define ANA_BRY</span>
+<span class="cp">#  define Z_FRC_BRY</span>
+<span class="cp">#  define OBC_M2CHARACT</span>
+<span class="cp">#  define OBC_REDUCED_PHYSICS</span>
+<span class="cp">#  define M2_FRC_BRY</span>
+<span class="cp">#  undef  M3_FRC_BRY</span>
+<span class="cp">#  define T_FRC_BRY</span>
+<span class="cp"># endif</span>
+<span class="cp"># undef  SEDIMENT</span>
+<span class="cp"># define MUSTANG</span>
+<span class="cp"># ifdef SEDIMENT</span>
+<span class="cp">#  define SUSPLOAD</span>
+<span class="cp">#  undef  BEDLOAD</span>
+<span class="cp"># endif</span>
+<span class="cp"># ifdef MUSTANG</span>
+<span class="cp">#  undef  key_MUSTANG_V2</span>
+<span class="cp"># endif</span>
+<span class="cp"># define PSOURCE</span>
+<span class="cp"># define ANA_PSOURCE</span>
+<span class="cp"># define MASKING</span>
+<span class="cp"># define NO_FRCFILE</span>
+</pre></div>
+</div>
+<p>After one month in a MORPHODYN case, you can see the evolution at the mouth of
+the estuary and the dredging/dumping effect.</p>
+<figure class="align-center" id="id15">
+<img alt="../_images/test_cases_estuary_morpho_1month.png" src="../_images/test_cases_estuary_morpho_1month.png" />
+<figcaption>
+<p><span class="caption-text">Evolution of estuary mouth after one month</span><a class="headerlink" href="#id15" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="model.test_cases.ts_hadv_test.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">17.2.26. </span>Horizontal tracer advection</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="model.test_cases.kilpatrick.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">17.2.28. </span>Kilpatrick</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dune-cases">17.2.27.1. DUNE cases</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dune-case-default">17.2.27.1.1. DUNE case (default)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dune3d-case">17.2.27.1.2. DUNE3D case</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ana-dune-case">17.2.27.1.3. ANA_DUNE case</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sed-toy-cases">17.2.27.2. SED_TOY cases</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sed-toy-rouse-case">17.2.27.2.1. SED_TOY/ROUSE case</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sed-toy-consolid-case">17.2.27.2.2. SED_TOY/CONSOLID case</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sed-toy-resusp-case">17.2.27.2.3. SED_TOY/RESUSP case</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sed-toy-floc-0d-comparison-with-laboratory-experiments">17.2.27.2.4. SED_TOY_FLOC_0D – comparison with laboratory experiments</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shear-aggregation-and-binary-shear-fragmentation-only">17.2.27.2.4.1. <em>Shear aggregation and binary shear fragmentation only</em></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#shear-aggregation-binary-shear-fragmentation-and-floc-erosion">17.2.27.2.4.2. <em>Shear aggregation, binary shear fragmentation and floc erosion</em></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sed-toy-floc-1d-1dv-case">17.2.27.2.5. SED_TOY_FLOC_1D - 1DV case</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-differential-settling-aggregation">17.2.27.2.5.1. <em>Adding differential settling aggregation</em></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#adding-low-negative-mass-option-mneg-param-0-001-g-l">17.2.27.2.5.2. <em>Adding “low negative mass option” mneg_param = 0.001 g/L</em>.*</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#passing-from-15-classes-to-8-classes">17.2.27.2.5.3. <em>Passing from 15 classes to 8 classes</em></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tidal-flat-case">17.2.27.3. TIDAL_FLAT case</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#estuary-case">17.2.27.4. ESTUARY case</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

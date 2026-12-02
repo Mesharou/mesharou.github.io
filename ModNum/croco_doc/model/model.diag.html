@@ -1,0 +1,1113 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>16. I/O and Online Diagnostics &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css?v=7f9a90b1" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=32e37178"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'model/model.diag';</script>
+    <link rel="icon" href="../_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="17. Testing CROCO" href="model.test.html" />
+    <link rel="prev" title="15.4. Grids" href="model.coupling.grids.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../model.html">Model Documentation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.numerics.html">4. Numerics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.timestepping.html">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.parallel.html">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.river.html">9. Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.tide.html">10. Tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.stogen.html">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.obst.html">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.coupling.html">15. Coupling CROCO with other models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.codechart.html">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.test.html">17. Testing CROCO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.bench.html">17.1. Test Script</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.test_cases.html">17.2. Review of test cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sediment.html">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.appendices.html">18. Appendices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.cppdefs.h.html">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutos.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.07.compil.html">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.17.NBQ.html">16. NBQ Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.17.NBQ1.html">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.html">17. Coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/model/model.diag.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>I/O and Online Diagnostics</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#general-output-options">16.1. General output options</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-diagnostics-options">16.2. Advanced diagnostics options</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tracer-budget-terms">16.2.1. Tracer budget terms</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mixing-layer-calculation">16.2.1.1. Mixing layer calculation</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mixed-layer-calculation">16.2.1.2. Mixed layer calculation</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#barrier-layer-computation">16.2.1.3. Barrier layer computation</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mld-thresholds">16.2.1.4. MLD thresholds</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#budget-terms-outputs">16.2.1.5. Budget terms outputs</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#momentum-budget-terms">16.2.2. Momentum budget terms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kinetic-energy-budget-terms">16.2.3. Kinetic Energy budget terms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#barotropic-vorticity-budget-terms">16.2.4. Barotropic vorticity budget terms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eddy-budget-terms">16.2.5. Eddy budget terms</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="i-o-and-online-diagnostics">
+<h1><span class="section-number">16. </span>I/O and Online Diagnostics<a class="headerlink" href="#i-o-and-online-diagnostics" title="Link to this heading">#</a></h1>
+<section id="general-output-options">
+<h2><span class="section-number">16.1. </span>General output options<a class="headerlink" href="#general-output-options" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>AVERAGES</p></td>
+<td><p>Process and output time-averaged data</p></td>
+</tr>
+<tr class="row-even"><td><p>AVERAGES_K</p></td>
+<td><p>Process and output time-averaged vertical mixing</p></td>
+</tr>
+<tr class="row-odd"><td><p>PARALLEL_FILES</p></td>
+<td><p>Output one file per CPU</p></td>
+</tr>
+<tr class="row-even"><td><p>NC4PAR</p></td>
+<td><p>Use NetCDF4 parallel capabilities</p></td>
+</tr>
+<tr class="row-odd"><td><p>XIOS</p></td>
+<td><p>Use XIOS IO server (only version &gt;= 2 is supported)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>XIOS is an external library for output (developed at IPSL) providing for flexibility and
+design to improve performances for HPC : see <a class="reference external" href="http://forge.ipsl.jussieu.fr/ioserver">http://forge.ipsl.jussieu.fr/ioserver</a></p>
+<p><em>Preselected options:</em></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># define AVERAGES</span>
+<span class="c1"># define AVERAGES_K</span>
+<span class="c1"># undef PARALLEL_FILES</span>
+<span class="c1"># undef NC4PAR</span>
+<span class="c1"># undef XIOS</span>
+</pre></div>
+</div>
+<p>By default, with MPI activated input and output files are treated in a
+pseudo-sequential way, and one NetCDFfile corresponds to the whole domain.
+This has drawbacks when using a large number of computational cores, since each
+core is writing its part of the domain sequentially, the time dedicated to outputs
+increase with the number of cores. Three alternatives are implemented within CROCO.</p>
+<p><strong>Splited files (#define PARALLEL_FILES)</strong></p>
+<p>In this case, each core is writing its part only of the domain in separated files
+(one per MPI domain). This writing is performed concurrently. One other advantage is
+to avoid the creation of huge output files. The domain related output files can be
+recombined using ncjoin utility (in fortran) compiled in the same time than CROCO.
+Note that in this case, input files have to be splited as well, using partit utility.</p>
+<p><strong>Parallel NetCDF(#define NC4PAR)</strong></p>
+<p>This option requires NetcDF4 verion, installed with parallel capabilities. All cores
+are writing concurrently but in the same time.</p>
+<p><strong>IO server (#define XIOS)</strong></p>
+<p>XIOS is an external IO server interfaced with CROCO. Informations about use and
+installation can be found there <a class="reference external" href="https://forge.ipsl.jussieu.fr/ioserver">https://forge.ipsl.jussieu.fr/ioserver</a>. In this case,
+output variables are defined in .xml files. See also the Diagnostics chapter.</p>
+</section>
+<section id="advanced-diagnostics-options">
+<h2><span class="section-number">16.2. </span>Advanced diagnostics options<a class="headerlink" href="#advanced-diagnostics-options" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>DIAGNOSTICS_TS</p></td>
+<td><p>Store and output budget terms of the tracer equations</p></td>
+</tr>
+<tr class="row-even"><td><p>DIAGNOSTICS_TS_ADV</p></td>
+<td><p>Choose advection rather than transport formulation for tracer budgets</p></td>
+</tr>
+<tr class="row-odd"><td><p>DIAGNOSTICS_TS_MLD</p></td>
+<td><p>Integrate tracer budgets over the mixing layer depth (hbl, defined as the turbulent layer from the mixing param)</p></td>
+</tr>
+<tr class="row-even"><td><p>DIAGNOSTICS_TS_MLD_DENS</p></td>
+<td><p>Integrate tracer budgets over the mixed-layer depth (MLD, defined with criterion in density)</p></td>
+</tr>
+<tr class="row-odd"><td><p>DIAGNOSTICS_TSVAR</p></td>
+<td><p>Store and output budget terms of the tracer variance equations (instead of tracer)</p></td>
+</tr>
+<tr class="row-even"><td><p>DIAGNOSTICS_UV</p></td>
+<td><p>Store and output budget terms of the momentum equations.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DIAGNOSTICS_BARO</p></td>
+<td><p>Isolate contribution from barotropic/baroclinic coupling (included in the
+vertical mixing term otherwise) for momentum, barotropic vorticity and kinetic energy budgets</p></td>
+</tr>
+<tr class="row-even"><td><p>DIAGNOSTICS_VRT</p></td>
+<td><p>Store and output budget terms of the barotropic vorticity equation</p></td>
+</tr>
+<tr class="row-odd"><td><p>DIAGNOSTICS_EK</p></td>
+<td><p>Store and output budget terms of the kinetic energy equation (vertically integrated)</p></td>
+</tr>
+<tr class="row-even"><td><p>DIAGNOSTICS_EDDY</p></td>
+<td><p>Store and output time-averaged quadratic quantities u^2, v^2, u*v, u*w, v*w, u*b,
+v*b, w*b, u*sustr, v*svstr, u*bustr, v*bvstr, zeta^2</p></td>
+</tr>
+<tr class="row-odd"><td><p>DIAGNOSTICS_PV</p></td>
+<td><p>Store and output non conservative term in the momentum equations and diabatic term
+in the tracer equations. if DIAGNOSTICS_DISS is also defined, terms are multiplied by momentum and
+thermal/saline expension coefficients to be used to estimate kinetic and potential energy dissipation.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Preselected options:</em></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># undef DIAGNOSTICS_TS</span>
+<span class="c1"># undef DIAGNOSTICS_TS_ADV</span>
+<span class="c1"># undef DIAGNOSTICS_TS_MLD</span>
+<span class="c1"># undef DIAGNOSTICS_TS_MLD_DENS</span>
+<span class="c1"># undef DIAGNOSTICS_TSVAR</span>
+<span class="c1"># undef DIAGNOSTICS_UV</span>
+<span class="c1"># undef DIAGNOSTICS_BARO</span>
+<span class="c1"># undef DIAGNOSTICS_VRT</span>
+<span class="c1"># undef DIAGNOSTICS_EK</span>
+<span class="c1"># undef DIAGNOSTICS_PV</span>
+<span class="c1"># undef DIAGNOSTICS_EDDY</span>
+</pre></div>
+</div>
+<section id="tracer-budget-terms">
+<h3><span class="section-number">16.2.1. </span>Tracer budget terms<a class="headerlink" href="#tracer-budget-terms" title="Link to this heading">#</a></h3>
+<p><strong>DIAGNOSTICS_TS</strong> computes the tracer budgets in 3D.</p>
+<p><strong>DIAGNOSTICS_TS_MLD</strong> computes the tracer budgets in 2D:</p>
+<ul class="simple">
+<li><p>either over the mixing layer (<em>hbl</em>, defined as the turbulent layer from the vertical mixing parametrization)</p></li>
+<li><p>or over the mixed layer (MLD, defined as the homogeneous surface layer in density) if <strong>DIAGNOSTICS_TS_MLD_DENS</strong> is defined in addition.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To integrate tracer budgets over the mixed layer depth, the CPP key <strong>LMD_SKPP</strong> needs to be activated.</p>
+</div>
+<p>Tracer budgets will be stored in <strong>croco_dia.nc</strong> (instantaneous) and/or <strong>croco_dia_avg.nc</strong>
+(average) output files.</p>
+<section id="mixing-layer-calculation">
+<h4><span class="section-number">16.2.1.1. </span>Mixing layer calculation<a class="headerlink" href="#mixing-layer-calculation" title="Link to this heading">#</a></h4>
+<p>The turbulent mixing layer (hbl) is defined depending on the mixing parameterization (see <a class="reference internal" href="model.parametrizations.vmix.html#vertical-mixing-parametrizations"><span class="std std-ref">Vertical mixing parametrizations</span></a>).</p>
+</section>
+<section id="mixed-layer-calculation">
+<h4><span class="section-number">16.2.1.2. </span>Mixed layer calculation<a class="headerlink" href="#mixed-layer-calculation" title="Link to this heading">#</a></h4>
+<p>The mixed layer depth (MLD) is generally defined as the slice of the surface ocean where
+temperature, salinity and density are homogeneous.
+In reality, the mixed layer is not perfectly homogeneous, and a threshold value
+is applied to determine when temperature/density is no longer considered
+homogeneous.
+In addition, in regions of heavy rainfall (e.g. in some tropical regions),
+the density-homogeneous layer and the thermal-homogeneous layer may be different, and a salt barrier layer (BL) can form.</p>
+<p>The MLD is thus evaluated in CROCO under the <strong>DIAGNOSTICS_TS_MLD_DENS</strong> key as the depth of homogeneous density,
+i.e. where the density is equal to the surface density plus
+a threshold defined as 0.03 kg/m³ by default (according to <span id="id1">[<a class="reference internal" href="../ref.html#id130" title="de Boyer Montegut C., Madec G., S. Fischer A., Lazar A., and Iudicone D. Mixed layer depth over the global ocean : an examination of profile data and a profile-based climatology. Journal of Geophysical Research, 109():C12003, December 2004. URL: https://www.researchgate.net/publication/229010378_Mixed_layer_ depth_over_the_global_ocean_An_examination_of_profile_data_and_a_profile -based_climatology (visited on 2024-10-22), doi:10.1029/2004JC002378.">de Boyer Montegut C. <em>et al.</em>, 2004</a>]</span>), but that can be modified by the user in <strong>croco.nml</strong>.
+Starting from the surface, the mixed layer level corresponds to the last
+level that satisfies the following condition:</p>
+<div class="math notranslate nohighlight">
+\[D(x,y,k,t) \le D(x,y,N,t) + D_{\text{threshold}}\]</div>
+<p>where <span class="math notranslate nohighlight">\(D(x,y,k,t)\)</span> is the density, and <span class="math notranslate nohighlight">\(D_{\text{threshold}}\)</span>
+is 0.03 kg/m<sup>3</sup> by default (this value can be modified by the user
+in <strong>croco.nml</strong>).</p>
+<p>The MLD is stored in the variable <code class="docutils literal notranslate"><span class="pre">dens_mld_depth</span></code>.</p>
+</section>
+<section id="barrier-layer-computation">
+<h4><span class="section-number">16.2.1.3. </span>Barrier layer computation<a class="headerlink" href="#barrier-layer-computation" title="Link to this heading">#</a></h4>
+<p>In addition the isothermal layer depth is computed, to allow the evaluation of an eventual BL.
+Starting from the surface, the isothermal layer is computed as the last level that satisfies the following condition:</p>
+<div class="math notranslate nohighlight">
+\[T(x,y,k,t) \ge T(x,y,N,t) - T_{\text{threshold}}\]</div>
+<p>where <span class="math notranslate nohighlight">\(T(x,y,k,t)\)</span> is the temperature, and <span class="math notranslate nohighlight">\(T_{\text{threshold}}\)</span>
+is 0.2°C by default (this value can be modified by the user
+in <strong>croco.nml</strong>).</p>
+<p>The isothermal layer depth is stored in the variable <code class="docutils literal notranslate"><span class="pre">temp_mld_depth</span></code>.</p>
+<p>From <code class="docutils literal notranslate"><span class="pre">dens_mld_depth</span></code> and <code class="docutils literal notranslate"><span class="pre">temp_mld_depth</span></code> the BL thickness (BLT) can be computed:</p>
+<div class="math notranslate nohighlight">
+\[BLT = temp\_mld\_depth - dens\_mld\_depth\]</div>
+<figure class="align-center" id="id6">
+<img alt="../_images/schema_MLD_BLT.png" src="../_images/schema_MLD_BLT.png" />
+<figcaption>
+<p><span class="caption-text">Fig: schematic view of the calculation of the MLD based on the
+density criterion, and the calculation of the BLT (when existing, left).</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="mld-thresholds">
+<h4><span class="section-number">16.2.1.4. </span>MLD thresholds<a class="headerlink" href="#mld-thresholds" title="Link to this heading">#</a></h4>
+<p>The thresholds are defined and can be modified in the <strong>croco.nml</strong> file (or <strong>croco_inter.nml</strong>):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&amp;croco_diag_mld_dens
+  ! RHO threshold [kg/m3]
+  mld_crit_D = 3.d-2
+  ! T threshold [Celsius]
+  mld_crit_T = 2.d-1
+/
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These values depend on the study area and default values are generally valid for deep waters.
+The threshold values and the reference depth are user-modifiable parameters.</p>
+</div>
+</section>
+<section id="budget-terms-outputs">
+<h4><span class="section-number">16.2.1.5. </span>Budget terms outputs<a class="headerlink" href="#budget-terms-outputs" title="Link to this heading">#</a></h4>
+<p>The temperature and salinity budget terms over the homogenous-density MLD are computed, and stored in the following variables:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">temp_aver_mld</span> <span class="pre">/</span> <span class="pre">salt_aver_mld</span></code>: temperature/salinity averaged over the MLD</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">temp_rate_mld</span> <span class="pre">/</span> <span class="pre">salt_rate_mld</span></code>: temperature/salinity MLD rate of change term</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">temp_entr_mld</span> <span class="pre">/</span> <span class="pre">salt_entr_mld</span></code>: temperature/salinity MLD entrainment term</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">temp_xadv_mld</span> <span class="pre">/</span> <span class="pre">salt_xadv_mld</span></code>: temperature/salinity MLD x-component horizontal advection term</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">temp_yadv_mld</span> <span class="pre">/</span> <span class="pre">salt_yadv_mld</span></code>: temperature/salinity MLD y-component horizontal advection term</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">temp_vadv_mld</span> <span class="pre">/</span> <span class="pre">salt_vadv_mld</span></code>: temperature/salinity MLD vertical advection term</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">temp_hmix_mld</span> <span class="pre">/</span> <span class="pre">salt_hmix_mld</span></code>: temperature/salinity MLD horizontal mixing term</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">temp_vmix_mld</span> <span class="pre">/</span> <span class="pre">salt_vmix_mld</span></code>: temperature/salinity MLD vertical mixing term</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">temp_forc_mld</span> <span class="pre">/</span> <span class="pre">salt_forc_mld</span></code>: temperature/salinity MLD forcing term</p></li>
+</ul>
+<p>The user can choose which variables to include in the output files by flagging the tracers with T (True) or F (False).</p>
+<p>Temperature and salinity are examples of tracers.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&amp;croco_diag3D_history_fields
+ ! out_his_dia3D_tracer(1:NT)
+  out_his_dia3D_tracer(1:2) = 2*.true.
+  out_his_dia3D_tracer(3:50) = 2*.false.
+/
+
+&amp;croco_diag2D_history_fields
+  out_his_dia2D_tracer(1:2) = 2*.true.
+  out_his_dia2D_tracer(3:50) = 2*.false.
+/
+
+&amp;croco_diag3D_average_fields
+  out_avg_dia3D_tracer(1:2) = 2*.true.
+  out_avg_dia3D_tracer(3:50) = 2*.false.
+/
+
+&amp;croco_diag2D_average_fields
+  out_avg_dia2D_tracer(1:2) = 2*.true.
+  out_avg_dia2D_tracer(3:50) = 2*.false.
+/
+</pre></div>
+</div>
+</section>
+</section>
+<section id="momentum-budget-terms">
+<h3><span class="section-number">16.2.2. </span>Momentum budget terms<a class="headerlink" href="#momentum-budget-terms" title="Link to this heading">#</a></h3>
+<p><strong>DIAGNOSTICS_UV</strong> computes the momentum budget in 3D.</p>
+<p>Momentum budget will be stored in <strong>croco_diaM.nc</strong> (instantaneous) and/or <strong>croco_diaM_avg.nc</strong>
+(average) output files.</p>
+<p>The momentum budget terms (<span class="math notranslate nohighlight">\(M_{j}^{n+\frac{1}{2}}\)</span>) correspond to the volume integrated momentum changes
+between consecutive time-steps <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(n+1\)</span> (<em>see step3d_uv1.F, step3d_uv2.F</em>), such that:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\frac{H_z^{n+1}}{mn} u_i^{n+1} = \frac{H_z^{n}}{mn} u_i^n + \Delta t \sum_j \, M_{i,j}^{n+\frac{1}{2}}\]</div>
+</div></blockquote>
+<p>where <span class="math notranslate nohighlight">\(u_i\)</span> are the horizontal components of the velocity vector (<span class="math notranslate nohighlight">\(i = 1, 2\)</span>), <span class="math notranslate nohighlight">\(\Delta t\)</span>
+is the baroclinic time-step of the model, <span class="math notranslate nohighlight">\(H_z\)</span> the vertical grid spacing, <span class="math notranslate nohighlight">\(m(\xi,\eta)\)</span> and <span class="math notranslate nohighlight">\(n(\xi,\eta)\)</span> are the scale factors, and <span class="math notranslate nohighlight">\(M_{i,j}^{n+\frac{1}{2}}\)</span>
+are the terms for each contribution to the momentum equation (corresponding to index <span class="math notranslate nohighlight">\(j\)</span>).</p>
+<p>The terms are volume-integrated (with units of velocities <span class="math notranslate nohighlight">\(\times\)</span> cell volume / time) in order to exactly close the balance between any two time steps (<span class="math notranslate nohighlight">\(p,q\)</span>) using the time-averaged diagnostics.</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\frac{H_z^{p}}{mn} u_i^{p} -  \frac{H_z^{q}}{mn} u_i^q =  (q-p) \Delta t \sum_j \underbrace{\sum_p^{q-1}  \frac{1}{q-p} M_{i,j}^{p+\frac{1}{2}}}_{\overline{M_{i,j}}}\]</div>
+</div></blockquote>
+<p>These terms include the different contributions to the momentum budget (advection, Coriolis, pressure gradient, horizontal and vertical mixing, forcing/restoring, etc.) as computed in the code, and are output in the following variables:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">u_rate,</span> <span class="pre">v_rate</span></code> = rate of change of momentum (<code class="docutils literal notranslate"><span class="pre">step3d_uv2.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">u_xadv,</span> <span class="pre">v_xadv</span></code> = advection + implicit dissipation along xi-axis (<code class="docutils literal notranslate"><span class="pre">rhs3d.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">u_yadv,</span> <span class="pre">v_yadv</span></code> = advection + implicit dissipation along eta-axis (<code class="docutils literal notranslate"><span class="pre">rhs3d.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">u_vadv,</span> <span class="pre">v_vadv</span></code> = vertical advection (<code class="docutils literal notranslate"><span class="pre">rhs3d.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">u_cor,</span> <span class="pre">v_cor</span></code> = Coriolis term + grid curvature terms (see <code class="docutils literal notranslate"><span class="pre">CURVGRID</span></code>) (<code class="docutils literal notranslate"><span class="pre">rhs3d.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">u_prsgrd,</span> <span class="pre">v_prsgrd</span></code> = pressure gradient (<code class="docutils literal notranslate"><span class="pre">prsgrd.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">u_hmix,</span> <span class="pre">v_hmix</span></code> = horizontal mixing (explicit) (<code class="docutils literal notranslate"><span class="pre">uv3dmix4_GP.F</span></code>, <code class="docutils literal notranslate"><span class="pre">uv3dmix_GP.F</span></code>, <code class="docutils literal notranslate"><span class="pre">uv3dmix_spg.F</span></code>, <code class="docutils literal notranslate"><span class="pre">uv3dmix4_S.F</span></code>, <code class="docutils literal notranslate"><span class="pre">uv3dmix_S.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">u_vmix,</span> <span class="pre">v_vmix</span></code> = vertical mixing (<code class="docutils literal notranslate"><span class="pre">step3d_uv2.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">u_nudg,</span> <span class="pre">v_nudg</span></code> = nudging, restoring, boundary conditions, etc. (<code class="docutils literal notranslate"><span class="pre">step3d_uv2.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">u_fast,</span> <span class="pre">v_fast</span></code> = contribution from the fast momentum time stepping (<code class="docutils literal notranslate"><span class="pre">step3d_fast.F</span></code>). <em>If M3FAST is activated, it includes, in particular, the bottom-drag contribution.</em></p></li>
+</ul>
+</div></blockquote>
+<p>with additional terms:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">u_hdiff,</span> <span class="pre">v_hdiff</span></code> = horizontal mixing (implicit) (<code class="docutils literal notranslate"><span class="pre">rhs3d.F</span></code>). It is also included in the advective terms. This term corresponds to the estimation of thediffusive part of the advection and is evaluated by taking the difference with a centered scheme (C4 for UP3 and C6 for UP5/WENO5).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">u_baro,</span> <span class="pre">v_baro</span></code> = barotropic/baroclinic coupling (<code class="docutils literal notranslate"><span class="pre">step3d_uv2.F</span></code>). This is already included in <code class="docutils literal notranslate"><span class="pre">u_vmix,</span> <span class="pre">v_vmix</span></code> and is output as an additional term if <code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_BARO</span></code> is activated.</p></li>
+</ul>
+</div></blockquote>
+<p>All variables are 3D, defined on the horizontal u- and v-grids and on the vertical rho-grid (N levels).</p>
+<p>This pointwise momentum budget is closed (up to model precision):</p>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}\begin{cases}
+u_\mathrm{rate} &amp; =  u_\mathrm{xadv} + u_\mathrm{yadv} + u_\mathrm{vadv} +
+u_\mathrm{prsgrd} + u_\mathrm{cor} + u_\mathrm{vmix} + u_\mathrm{hmix} + u_\mathrm{nudg} \, (+ u_\mathrm{fast})\\v_\mathrm{rate} &amp; =  v_\mathrm{xadv} + v_\mathrm{yadv} + v_\mathrm{vadv} +
+v_\mathrm{prsgrd} + v_\mathrm{cor} + v_\mathrm{vmix} + v_\mathrm{hmix} + v_\mathrm{nudg} \, (+ v_\mathrm{fast})
+\end{cases}\end{aligned}\end{align} \]</div>
+<p>Other terms included in the output file (<code class="docutils literal notranslate"><span class="pre">u_hdiff</span></code> and <code class="docutils literal notranslate"><span class="pre">u_baro</span></code>) are already included in other terms and are therefore not required to close the budget.</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">hdiff</span></code> term is already included in <code class="docutils literal notranslate"><span class="pre">xadv</span></code> and <code class="docutils literal notranslate"><span class="pre">yadv</span></code>.
+But it can be used to separate the advective terms into pure advection and diffusion as follows:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}\begin{cases}
+u_\mathrm{adv} = u_\mathrm{xadv} + u_\mathrm{yadv} + u_\mathrm{vadv} - u_\mathrm{hdiff}\\u_\mathrm{hdiff} = u_\mathrm{hdiff}
+\end{cases}\end{aligned}\end{align} \]</div>
+<ul class="simple">
+<li><p>The optional <code class="docutils literal notranslate"><span class="pre">baro</span></code> term is included in <code class="docutils literal notranslate"><span class="pre">vmix</span></code> by default.
+However, from a physical perspective, it is more naturally associated with <code class="docutils literal notranslate"><span class="pre">prsgrd</span></code>.
+It can therefore be redistributed as follows:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}\begin{cases}
+u_\mathrm{vmix} = u_\mathrm{vmix} - u_\mathrm{baro}\\u_\mathrm{prsgrd} = u_\mathrm{prsgrd} + u_\mathrm{baro}
+\end{cases}\end{aligned}\end{align} \]</div>
+</div></blockquote>
+</section>
+<section id="kinetic-energy-budget-terms">
+<h3><span class="section-number">16.2.3. </span>Kinetic Energy budget terms<a class="headerlink" href="#kinetic-energy-budget-terms" title="Link to this heading">#</a></h3>
+<p><strong>DIAGNOSTICS_KE</strong> computes the kinetic energy budget in 3D.</p>
+<p>Kinetic energy budget will be stored in <strong>croco_diags_ek.nc</strong> (instantaneous) and/or <strong>croco_diags_ek_avg.nc</strong>
+(average) output files.</p>
+<p>The kinetic energy budget terms (<span class="math notranslate nohighlight">\(KE_{j}^{n+\frac{1}{2}}\)</span>) correspond to the volume integrated kinetic energy changes
+between consecutive time-steps <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(n+1\)</span> (<em>see step3d_uv1.F, step3d_uv2.F, set_diags_ek.F</em>), such that:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\frac{1}{2} \frac{  \frac{H_z^{n+1}}{mn} (u^{n+1}+v^{n+1})^2 -   \frac{H_z^{n}}{mn} (u^n+v^n)^2}{\Delta t} = \sum_j \, KE_{j}^{n+\frac{1}{2}}\]</div>
+</div></blockquote>
+<p>where <span class="math notranslate nohighlight">\(u_i\)</span> are the horizontal components of the velocity vector (<span class="math notranslate nohighlight">\(i = 1, 2\)</span>), <span class="math notranslate nohighlight">\(\Delta t\)</span>
+is the baroclinic time-step of the model, <span class="math notranslate nohighlight">\(H_z\)</span> the vertical grid spacing, <span class="math notranslate nohighlight">\(m(\xi,\eta)\)</span> and <span class="math notranslate nohighlight">\(n(\xi,\eta)\)</span> are the scale factors, and <span class="math notranslate nohighlight">\(KE_{i,j}^{n+\frac{1}{2}}\)</span>
+are the terms for each contribution to the momentum equation (corresponding to index <span class="math notranslate nohighlight">\(j\)</span>).</p>
+<p>The terms are volume-integrated (with units of velocities squared <span class="math notranslate nohighlight">\(\times\)</span> cell volume / time) in order to exactly close the balance between any two time steps (<span class="math notranslate nohighlight">\(p,q\)</span>) using the time-averaged diagnostics.</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\frac{1}{2} \left( \frac{H_z^{p}}{mn} (u_i^{p})^2 -  \frac{H_z^{q}}{mn} (u_i^q)^2 \right) =  (q-p) \Delta t \sum_j \underbrace{\sum_p^{q-1}  \frac{1}{q-p} KE_{i,j}^{p+\frac{1}{2}}}_{\overline{KE_{i,j}}}\]</div>
+</div></blockquote>
+<p>KE terms are computed from the respective momentum terms as:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[KE_{i,j}^{n+\frac{1}{2}} = \frac{u^{n+1}+{u^n}}{2} M_{i,j}^{n+\frac{1}{2}}\]</div>
+</div></blockquote>
+<p>with the addition of an extra volume correction term (<code class="docutils literal notranslate"><span class="pre">`ke_vol`</span></code>), because we have:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\sum_j \, KE_{i,j}^{n+\frac{1}{2}} = \frac{u^{n+1}+{u^n}}{2} \sum_j \, M_{i,j}^{n+\frac{1}{2}} \underbrace{- \frac{u^{n+1} {u^n}}{2}\left(\frac{H^{n+1} - H^{n}}{\Delta t}\right)}_{ke_{vol}}\]</div>
+</div></blockquote>
+<p>The terms (<span class="math notranslate nohighlight">\(j\)</span>) thus include the different contributions to the momentum budget (advection, Coriolis, pressure gradient, horizontal and vertical mixing, forcing/restoring, etc.) as computed in the code and the extra volume correction term, and are output in the following variables:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ke_rate</span></code> = rate of change of momentum (<code class="docutils literal notranslate"><span class="pre">step3d_uv2.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ke_hadv</span></code> = advection + implicit dissipation (<code class="docutils literal notranslate"><span class="pre">rhs3d.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ke_vadv</span></code> = vertical advection (<code class="docutils literal notranslate"><span class="pre">rhs3d.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ke_cor</span></code> = Coriolis term + grid curvature terms (see <code class="docutils literal notranslate"><span class="pre">CURVGRID</span></code>) (<code class="docutils literal notranslate"><span class="pre">rhs3d.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ke_prsgrd</span></code> = pressure gradient (<code class="docutils literal notranslate"><span class="pre">prsgrd.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ke_hmix</span></code> = horizontal mixing (explicit) (<code class="docutils literal notranslate"><span class="pre">uv3dmix4_GP.F</span></code>, <code class="docutils literal notranslate"><span class="pre">uv3dmix_GP.F</span></code>, <code class="docutils literal notranslate"><span class="pre">uv3dmix_spg.F</span></code>, <code class="docutils literal notranslate"><span class="pre">uv3dmix4_S.F</span></code>, <code class="docutils literal notranslate"><span class="pre">uv3dmix_S.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ke_vmix</span></code> = vertical mixing (<code class="docutils literal notranslate"><span class="pre">step3d_uv2.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ke_nudg</span></code> = nudging, restoring, boundary conditions, etc. (<code class="docutils literal notranslate"><span class="pre">step3d_uv2.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ke_fast</span></code> = contribution from the fast momentum time stepping (<code class="docutils literal notranslate"><span class="pre">step3d_fast.F</span></code>). <em>If M3FAST is activated, it includes, in particular, the bottom-drag contribution.</em></p></li>
+</ul>
+</div></blockquote>
+<p>with additional terms:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ke_hdiff</span></code> = horizontal mixing (implicit) (<code class="docutils literal notranslate"><span class="pre">rhs3d.F</span></code>). It is already included in the advective terms. This term corresponds to the estimation of the diffusive part of the advection and is evaluated by taking the difference with a centered scheme (C4 for UP3 and C6 for UP5/WENO5).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ke_baro</span></code> = barotropic/baroclinic coupling (<code class="docutils literal notranslate"><span class="pre">step3d_uv2.F</span></code>). This is already included in <code class="docutils literal notranslate"><span class="pre">ke_vmix</span></code> and is output as an additional term if <code class="docutils literal notranslate"><span class="pre">DIAGNOSTICS_BARO</span></code> is activated.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ke_wind</span></code> = wind stress (<code class="docutils literal notranslate"><span class="pre">rhs3d.F</span></code>). This is already included in <code class="docutils literal notranslate"><span class="pre">ke_vmix</span></code> and is output as an additional term.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ke_drag</span></code> = bottom drag (<code class="docutils literal notranslate"><span class="pre">step3d_uv2.F</span></code>). This is already included in <code class="docutils literal notranslate"><span class="pre">ke_vmix</span></code> and is output as an additional term.</p></li>
+</ul>
+</div></blockquote>
+<p>All variables are 3D, expect for <code class="docutils literal notranslate"><span class="pre">ke_wind</span></code>, <code class="docutils literal notranslate"><span class="pre">ke_drag</span></code>, and all are defined on the horizontal and vertical rho-grids.</p>
+<p>This pointwise momentum budget is closed (up to model precision):</p>
+<div class="math notranslate nohighlight">
+\[ke_\mathrm{rate}  =  ke_\mathrm{hadv}  + ke_\mathrm{vadv} + ke_\mathrm{cor} +
+ke_\mathrm{prsgrd}  + ke_\mathrm{hmix} + ke_\mathrm{vmix} + ke_\mathrm{nudg} + ke_\mathrm{vol} \, (+ ke_\mathrm{fast})\]</div>
+<p>Other terms included in the output file (<code class="docutils literal notranslate"><span class="pre">ke_hdiff</span></code>, <code class="docutils literal notranslate"><span class="pre">ke_baro</span></code>, <code class="docutils literal notranslate"><span class="pre">ke_wind</span></code>, and <code class="docutils literal notranslate"><span class="pre">ke_drag</span></code>) are already included in other terms and are therefore not required to close the budget.</p>
+</section>
+<section id="barotropic-vorticity-budget-terms">
+<h3><span class="section-number">16.2.4. </span>Barotropic vorticity budget terms<a class="headerlink" href="#barotropic-vorticity-budget-terms" title="Link to this heading">#</a></h3>
+<p><strong>DIAGNOSTICS_VRT</strong> computes the barotropic vorticity budget.</p>
+<p>The barotropic vorticity budget will be stored in <strong>croco_diags_vrt.nc</strong> (instantaneous) and/or <strong>croco_diags_vrt_avg.nc</strong>
+(average) output files.</p>
+<p>The barotropic vorticity is defined as the vorticity of the vertically integrated velocities:</p>
+<div class="math notranslate nohighlight">
+\[\Omega =  \frac{\partial \overline{v}}{\partial \xi} -  \frac{\partial \overline{u}}{\partial \eta}\]</div>
+<p>with <span class="math notranslate nohighlight">\((u,v)\)</span> the <span class="math notranslate nohighlight">\((\xi,\eta)\)</span> components of the horizontal flow, and where the overbar denotes a vertically integrated quantity:</p>
+<div class="math notranslate nohighlight">
+\[\overline{u} =  \int_{-h}^\zeta  u \;dz,\]</div>
+<p>The barotropic vorticity budget terms (<span class="math notranslate nohighlight">\(VRT_{j}^{n+\frac{1}{2}}\)</span>) correspond to the barotropic vorticity changes
+between consecutive time-steps <span class="math notranslate nohighlight">\(n\)</span> and <span class="math notranslate nohighlight">\(n+1\)</span> (<em>see set_diags_vrt.F</em>):</p>
+<div class="math notranslate nohighlight">
+\[\frac{  \Omega^{n+1} -   \Omega^n}{\Delta t} = \sum_j \, VRT_{j}^{n+\frac{1}{2}}\]</div>
+<p>They are directly computed from the corresponding momentum budget terms (<em>see set_diags_vrt.F</em>). The momentum-budget terms are first vertically integrated on their native u- and v-grids. The curl of each vertically integrated momentum term is then evaluated on the psi-grid:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{VRT}_{j}^{\,n+\frac{1}{2}}
+=
+\frac{1}{\Delta x}
+\left[
+   \sum_{k=1}^{N} M_{2,j,k}^{\,n+\frac{1}{2}}
+   -
+   \sum_{k=1}^{N} M_{2,j-1,k}^{\,n+\frac{1}{2}}
+\right]
+-
+\frac{1}{\Delta y}
+\left[
+   \sum_{k=1}^{N} M_{1,j,k}^{\,n+\frac{1}{2}}
+   -
+   \sum_{k=1}^{N} M_{1,j-1,k}^{\,n+\frac{1}{2}}
+\right]\]</div>
+<p>The terms (<span class="math notranslate nohighlight">\(j\)</span>) include the same contributions as the momentum-budget terms (advection, Coriolis, pressure-gradient torque, horizontal and vertical mixing, forcing/restoring, etc.),
+with the exception of vertical advection, whose contribution to the vertically integrated vorticity budget is identically zero.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">vrt_rate</span></code> = rate of change of barotropic vorticity (<code class="docutils literal notranslate"><span class="pre">step3d_uv2.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vrt_xadv</span></code> = contribution from advection along the <span class="math notranslate nohighlight">\(\xi\)</span>-direction, including implicit dissipation and grid-curvature terms (see <code class="docutils literal notranslate"><span class="pre">CURVGRID</span></code>) (<code class="docutils literal notranslate"><span class="pre">rhs3d.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vrt_yadv</span></code> = contribution from advection along the <span class="math notranslate nohighlight">\(\eta\)</span>-direction, including implicit dissipation (<code class="docutils literal notranslate"><span class="pre">rhs3d.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vrt_cor</span></code> = planetary-vorticity contribution (<code class="docutils literal notranslate"><span class="pre">rhs3d.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vrt_Prsgrd</span></code> = bottom-pressure torque (<code class="docutils literal notranslate"><span class="pre">prsgrd.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vrt_hmix</span></code> = contribution from explicit horizontal mixing (<code class="docutils literal notranslate"><span class="pre">uv3dmix4_GP.F</span></code>, <code class="docutils literal notranslate"><span class="pre">uv3dmix_GP.F</span></code>, <code class="docutils literal notranslate"><span class="pre">uv3dmix_spg.F</span></code>, <code class="docutils literal notranslate"><span class="pre">uv3dmix4_S.F</span></code>, <code class="docutils literal notranslate"><span class="pre">uv3dmix_S.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vrt_vmix</span></code> = contribution from vertical mixing (<code class="docutils literal notranslate"><span class="pre">step3d_uv2.F</span></code>), which is equal to the sum of the wind-stress curl and bottom-drag curl (<code class="docutils literal notranslate"><span class="pre">step3d_uv2.F</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vrt_nudg</span></code> = contribution from nudging, restoring, boundary conditions, etc. (<code class="docutils literal notranslate"><span class="pre">step3d_uv2.F</span></code>)</p></li>
+</ul>
+<p>with additional terms:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">vrt_hdiff</span></code> = contribution from implicit horizontal dissipation along the <span class="math notranslate nohighlight">\(\xi\)</span>- and <span class="math notranslate nohighlight">\(\eta\)</span>-directions (<code class="docutils literal notranslate"><span class="pre">rhs3d.F</span></code>). This term is already included in <code class="docutils literal notranslate"><span class="pre">vrt_xadv</span></code> and <code class="docutils literal notranslate"><span class="pre">vrt_yadv</span></code> and is therefore not required to close the budget.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vrt_wind</span></code> = wind-stress curl (<code class="docutils literal notranslate"><span class="pre">step3d_uv2.F</span></code>). This term is already included in <code class="docutils literal notranslate"><span class="pre">vrt_vmix</span></code> and is output as an additional diagnostic.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vrt_drag</span></code> = bottom-drag curl (<code class="docutils literal notranslate"><span class="pre">step3d_uv2.F</span></code>). This term is already included in <code class="docutils literal notranslate"><span class="pre">vrt_vmix</span></code> and is output as an additional diagnostic.</p></li>
+</ul>
+<p>All variables are 2D and defined on the horizontal psi-grid.</p>
+<p>The following pointwise vorticity budget is closed (up to model precision):</p>
+<div class="math notranslate nohighlight">
+\[vrt_\mathrm{rate}  =  vrt_\mathrm{xadv}  + vrt_\mathrm{yadv} + vrt_\mathrm{cor} +
+vrt_\mathrm{prsgrd}  + vrt_\mathrm{hmix} + vrt_\mathrm{vmix} + vrt_\mathrm{nudg}\, (+ vrt_\mathrm{fast})\]</div>
+<p>The additional output terms <code class="docutils literal notranslate"><span class="pre">vrt_hdiff</span></code>, <code class="docutils literal notranslate"><span class="pre">vrt_wind</span></code>, and <code class="docutils literal notranslate"><span class="pre">vrt_drag</span></code> are already included in other terms
+and are therefore not required to close the vorticity budget. It is however useful to output them separately for diagnostic purposes.
+In particular the vertical mixing term can be separated into the wind-stress curl and bottom-drag curl: <span class="math notranslate nohighlight">\(vrt_\mathrm{vmix} = vrt_\mathrm{wind} + vrt_\mathrm{drag}\)</span>
+(the interior mixing contribution integrates to zero over the water column).</p>
+<p>Note that we recover the barotropic vorticity budget classically expressed as the balance between
+the rate of change of barotropic vorticity and the contributions from planetary-vorticity advection,
+bottom-pressure torque, wind-stress curl, bottom-drag curl, horizontal diffusion, and nonlinear advection (see <span id="id2">Gula <em>et al.</em> [<a class="reference internal" href="../ref.html#id151" title="J. Gula, M.J. Molemaker, and James C. McWilliams. Gulf Stream dynamics along the Southeastern U.S. Seaboard. J. Phys. Oceanogr., 45(3):690-715, 2015.">2015</a>]</span>, <span id="id3">Schoonover <em>et al.</em> [<a class="reference internal" href="../ref.html#id152" title="J. Schoonover, W. Dewar, N. Wienders, J. Gula, James C. McWilliams, M.J. Molemaker, S. Bates, G. Danabasoglu, and S. Yeager. North atlantic barotropic vorticity balances in numerical models. J. Phys. Oceanogr., 46:289-303, 2016.">2016</a>]</span>):</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\underbrace{\frac{\partial \Omega}{\partial t}}_{\rm rate} &amp;= - \underbrace{\vec{\nabla}.(f \vec{ \bar{u}}) }_{\rm planet.\;vort.\;adv.} + \underbrace{ \frac{\mathbf{J}(P_b,h)}{\rho_0} }_{\rm bot.\;pres.\;torque} + \underbrace{ \vec{k} .\vec{\nabla} \times \frac{\vec{\tau}^{wind}}{\rho_0}}_{\rm wind\;curl} - \underbrace{ \vec{k} .\vec{\nabla} \times \frac{ \vec{\tau}^{bot}}{\rho_0}}_{\rm bot.\;drag\;curl} \\
+&amp;+ \underbrace{\mathcal{D}_\Sigma}_{\rm horiz.\;diffusion} - \underbrace{ A_\Sigma}_{\rm NL\;advection}\end{split}\]</div>
+<p>where the following correspondences are made between the terms in the equation and the output variables:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\frac{\partial \Omega}{\partial t}
+&amp;\equiv vrt_\mathrm{rate},
+\\
+-\vec{\nabla}\cdot\left(f\,\overline{\vec{u}}\right)
+&amp;\equiv vrt_\mathrm{cor},
+\\
+\frac{\mathbf{J}(P_b,h)}{\rho_0}
+&amp;\equiv vrt_\mathrm{prsgrd},
+\\
+\vec{k}\cdot\vec{\nabla}\times
+\left(\frac{\vec{\tau}^{wind}}{\rho_0}\right)
+&amp;\equiv vrt_\mathrm{wind},
+\\
+-\vec{k}\cdot\vec{\nabla}\times
+\left(\frac{\vec{\tau}^{bot}}{\rho_0}\right)
+&amp;\equiv vrt_\mathrm{drag},
+\\
+\mathcal{D}_{\Sigma}
+&amp;\equiv vrt_\mathrm{hdiff} + vrt_\mathrm{hmix},
+\\
+A_{\Sigma}
+&amp;\equiv vrt_\mathrm{xadv} + vrt_\mathrm{yadv} - vrt_\mathrm{hdiff}.
+\end{aligned}\end{split}\]</div>
+</section>
+<section id="eddy-budget-terms">
+<h3><span class="section-number">16.2.5. </span>Eddy budget terms<a class="headerlink" href="#eddy-budget-terms" title="Link to this heading">#</a></h3>
+<p><strong>DIAGNOSTICS_EDDY</strong> outputs time-averaged quadratic quantities <span class="math notranslate nohighlight">\(\overline{\zeta^2}\)</span>, <span class="math notranslate nohighlight">\(\overline{u^2}\)</span>,
+<span class="math notranslate nohighlight">\(\overline{v^2}\)</span>, <span class="math notranslate nohighlight">\(\overline{u \, v}\)</span>, <span class="math notranslate nohighlight">\(\overline{u \, w}\)</span>, <span class="math notranslate nohighlight">\(\overline{v \, w}\)</span>, <span class="math notranslate nohighlight">\(\overline{u \, b}\)</span>, <span class="math notranslate nohighlight">\(\overline{v \, b}\)</span>, <span class="math notranslate nohighlight">\(\overline{w \, b}\)</span>,
+<span class="math notranslate nohighlight">\(\overline{u \, bustr}\)</span>, <span class="math notranslate nohighlight">\(\overline{v \, bvstr}\)</span>, <span class="math notranslate nohighlight">\(\overline{u \, sustr}\)</span>, <span class="math notranslate nohighlight">\(\overline{v \, svstr}\)</span>, <span class="math notranslate nohighlight">\(\overline{u_g \, sustr}\)</span>, <span class="math notranslate nohighlight">\(\overline{v_g \, svstr}\)</span>.</p>
+<p>These quantities are stored in <strong>croco_diags_eddy_avg.nc</strong> (average) output files.</p>
+<p>In conjunction with the <strong>DIAGNOSTICS_UV</strong> and <strong>DIAGNOSTICS_KE</strong> options,
+and using the time-averaged variables (<span class="math notranslate nohighlight">\(\overline{\zeta}\)</span>, <span class="math notranslate nohighlight">\(\overline{u}\)</span>,
+<span class="math notranslate nohighlight">\(\overline{v}\)</span>, <span class="math notranslate nohighlight">\(\overline{w}\)</span>, <span class="math notranslate nohighlight">\(\overline{b}\)</span>),
+mean and eddy kinetic energy budgets (see e.g., <span id="id4">Harrison and Robinson [<a class="reference internal" href="../ref.html#id153" title="D.E. Harrison and A.R. Robinson. Energy analysis of open regions of turbulent flows: Mean eddy energetics of a numerical ocean circulation experiment. Dyn. Atmos. Ocean, 2:185-211, 1978.">1978</a>]</span>) can be recomputed exactly in post-processing by residuals
+(e.g., <span class="math notranslate nohighlight">\(\overline{u'^2} = \overline{u^2} - \overline{u}^2\)</span>).</p>
+<p>The mean kinetic energy (MKE) budget can be expressed as follows:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\overline{u}_i \overline{\frac{\partial u_i }{\partial{\rm t}} }  +
+\underbrace{ \frac{\partial \left( \frac{1}{2} \overline{u}_j  \overline{u}_i^{2} +
+\frac{1}{\rho_0} \overline{u}_j \overline{p} \right)  }{\partial x_j} }_{{\rm Boundary\, Transport}} = \\
+\underbrace{- \overline{u_i} \frac{\partial \overline{u_j^{\prime} u_i^{\prime}}}{\partial x_j}}_{{\rm EKE \rightarrow MKE}} +
+\underbrace{\overline{w} \overline{b }}_{{\rm MPE \rightarrow MKE}}  +
+\underbrace{\overline{\mathcal{V}_i}    \overline{u_i}}_{{\rm Vertical\,mixing}}+
+\underbrace{\overline{\mathcal{D}_i}    \overline{u_i}}_{{\rm Horizontal\,diffusion}}+
+\underbrace{\overline{\mathcal{S}_i}    \overline{u_i}}_{{\rm sources/sinks}},
+\end{aligned}\end{split}\]</div>
+<p>The eddy kinetic energy (EKE) budget can be expressed as follows:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\overline{u_i^{\prime}\frac{\partial{ {u_i^{\prime}}}}{\partial{\rm t}}}+
+\underbrace{\frac{\partial \left( \frac{1}{2} \overline{u_j}\,\overline{u_i^{\prime 2}} + \frac{1}{2} \overline{u_j^{\prime} u_i^{\prime 2}}  +
+\frac{1}{\rho_0} \overline{u_j^{\prime} p^{\prime}} \right) }{\partial x_j}}_{{\rm Boundary\, Transport}}  =   \\
+\underbrace{-\overline{u_j^{\prime} u_i^{\prime}} \frac{\partial \overline{u_i}}{\partial x_j}}_{{\rm MKE \rightarrow EKE}} +
+\underbrace{\overline{w^{\prime} b^{\prime} }}_{{\rm EPE \rightarrow EKE}} +
+\underbrace{\overline{\mathcal{V}^{\prime}_i    u^{\prime}_i}}_{{\rm Vertical\,mixing}}+
+\underbrace{\overline{\mathcal{D}^{\prime}_i    u^{\prime}_i}}_{{\rm Horizontal\,diffusion}}+
+\underbrace{\overline{\mathcal{S}^{\prime}_i    u^{\prime}_i}}_{{\rm sources/sinks}}
+\end{aligned}\end{split}\]</div>
+<p>Examples of such kinetic energy budgets with CROCO can be found in <span id="id5">Gula <em>et al.</em> [<a class="reference internal" href="../ref.html#id154" title="J. Gula, M.J. Molemaker, and James C. McWilliams. Topographic generation of submesoscale centrifugal instability and energy dissipation. Nat. Commu., 7:12811, 2016. doi:10.1038/ncomms12811.">2016</a>]</span>.</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="model.coupling.grids.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">15.4. </span>Grids</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="model.test.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">17. </span>Testing CROCO</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#general-output-options">16.1. General output options</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-diagnostics-options">16.2. Advanced diagnostics options</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tracer-budget-terms">16.2.1. Tracer budget terms</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mixing-layer-calculation">16.2.1.1. Mixing layer calculation</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mixed-layer-calculation">16.2.1.2. Mixed layer calculation</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#barrier-layer-computation">16.2.1.3. Barrier layer computation</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mld-thresholds">16.2.1.4. MLD thresholds</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#budget-terms-outputs">16.2.1.5. Budget terms outputs</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#momentum-budget-terms">16.2.2. Momentum budget terms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kinetic-energy-budget-terms">16.2.3. Kinetic Energy budget terms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#barotropic-vorticity-budget-terms">16.2.4. Barotropic vorticity budget terms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eddy-budget-terms">16.2.5. Eddy budget terms</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

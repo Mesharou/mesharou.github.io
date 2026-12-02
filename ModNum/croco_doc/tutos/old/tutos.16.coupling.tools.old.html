@@ -1,0 +1,902 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Coupling tools &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=32e37178"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutos/old/tutos.16.coupling.tools.old';</script>
+    <link rel="icon" href="../../_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../../_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../model.html">Model Documentation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.numerics.html">4. Numerics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.timestepping.html">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.parallel.html">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.river.html">9. Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.tide.html">10. Tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.stogen.html">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../model/model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.modules.obst.html">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.coupling.html">15. Coupling CROCO with other models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.coupling.codechart.html">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.diag.html">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.test.html">17. Testing CROCO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.bench.html">17.1. Test Script</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../model/model.test_cases.html">17.2. Review of test cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.sediment.html">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.appendices.html">18. Appendices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.appendices.cppdefs.h.html">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutos.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.07.compil.html">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.17.NBQ.html">16. NBQ Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.17.NBQ1.html">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.18.coupling.html">17. Coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../ref.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/tutos/old/tutos.16.coupling.tools.old.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Coupling tools</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="coupling-tools">
+<h1>Coupling tools<a class="headerlink" href="#coupling-tools" title="Link to this heading">#</a></h1>
+<p>A set of coupling tools is provided in <code class="docutils literal notranslate"><span class="pre">croco_tools/Coupling_tools</span></code> to help building and running coupled configurations:</p>
+<ul class="simple">
+<li><p>First a few general scripts:</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>create_config</p></td>
+<td><div class="line-block">
+<div class="line">Script to create your configuration directory tree and copy all the useful</div>
+<div class="line">scripts and files in the appropriate directories</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>run_env</p></td>
+<td><div class="line-block">
+<div class="line">Source script to define a set of useful environment variables for your run.</div>
+<div class="line">It needs to be edited carefully when you start working on your configuration.</div>
+<div class="line">It is called at the begining of all other scripts!</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>run_cpl</p></td>
+<td><p>Script to launch a coupled run</p></td>
+</tr>
+<tr class="row-even"><td><p>run_frc_croco</p></td>
+<td><div class="line-block">
+<div class="line">Script to launch CROCO in forced mode</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>run_frc_wrf</p></td>
+<td><div class="line-block">
+<div class="line">Script to launch WRF in forced mode</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>run_frc_ww3</p></td>
+<td><div class="line-block">
+<div class="line">Script to launch WW3 in forced mode</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">croco_in</span></code></p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>readme_preprocess</p></td>
+<td><p>Readme to use croco_tools classic pre-processing (in matlab)</p></td>
+</tr>
+<tr class="row-even"><td><p>crocotools_param.m</p></td>
+<td><p>Paths and parameter file for pre-processing</p></td>
+</tr>
+<tr class="row-odd"><td><p>start.m</p></td>
+<td><p>Paths setup (for matlab)</p></td>
+</tr>
+<tr class="row-even"><td><p>make_ww3_grd_input_i…_grd.m</p></td>
+<td><div class="line-block">
+<div class="line">Script to generate coord. and bathy. file for WW3 from</div>
+<div class="line">croco_grd.nc file</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>cppdefs.h.frc</p></td>
+<td><p>Example of cppdefs.h for forced mode</p></td>
+</tr>
+<tr class="row-even"><td><p>cppdefs.h.frc.cfsr.online</p></td>
+<td><p>Example of cppdefs.h for forced mode with online forcing</p></td>
+</tr>
+<tr class="row-odd"><td><p>cppdefs.h.oa</p></td>
+<td><p>Example of cppdefs.h for OA coupled mode</p></td>
+</tr>
+<tr class="row-even"><td><p>cppdefs.h.ow</p></td>
+<td><p>Example of cppdefs.h for OW coupled mode</p></td>
+</tr>
+<tr class="row-odd"><td><p>cppdefs.h.owa</p></td>
+<td><div class="line-block">
+<div class="line">Example of cppdefs.h for OWA coupled mode</div>
+<div class="line"><br /></div>
+<div class="line"><em>Note: all these ``cppdefs.h.*`` will be linked to ``cppdefs.h``</em></div>
+<div class="line"><em>for compilation by ``make_CROCO_compil``</em></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>make_CROCO_compil</p></td>
+<td><p>Script to define some variables and launch CROCO jobcomp</p></td>
+</tr>
+<tr class="row-odd"><td><p>croco.in.base</p></td>
+<td><div class="line-block">
+<div class="line">CROCO namelist file in which some stuff (timestep, etc)</div>
+<div class="line">will be replaced by <code class="docutils literal notranslate"><span class="pre">run_frc_croco</span></code> or <code class="docutils literal notranslate"><span class="pre">run_cpl</span></code> scripts</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ww3_in</span></code></p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>make_WW3_compil</p></td>
+<td><p>Script to define some variables and launch WW3 compilation</p></td>
+</tr>
+<tr class="row-even"><td><p>script_make_CFSR_wind_for_ww3.sh</p></td>
+<td><p>Script to create wind input file for WW3 from CFSR</p></td>
+</tr>
+<tr class="row-odd"><td><p>script_make_WRF_wind_for_ww3.sh</p></td>
+<td><p>Script to create wind input file for WW3 from WRF</p></td>
+</tr>
+<tr class="row-even"><td><p>script_make_CROCO_current….sh</p></td>
+<td><p>Script to create current and level input files for WW3</p></td>
+</tr>
+<tr class="row-odd"><td><p>UV2T.sh</p></td>
+<td><p>Useful function to change from U,V to T grid</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p><strong>inputs_ww3</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>switch_*_BENGUELA</p></td>
+<td><p>Switches for the different modes</p></td>
+</tr>
+<tr class="row-even"><td><p>ww3_grid.inp.base</p></td>
+<td><div class="line-block">
+<div class="line">Grid input file in which some stuff (timesteps, etc)</div>
+<div class="line">will be replaced by <code class="docutils literal notranslate"><span class="pre">run_frc_ww3</span></code> or <code class="docutils literal notranslate"><span class="pre">run_cpl</span></code> scripts</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>ww3_prnc.inp.*</p></td>
+<td><p>prnc input file for prerpating ww3 input files</p></td>
+</tr>
+<tr class="row-even"><td><p>ww3_strt.inp</p></td>
+<td><p>strt input file for running <code class="docutils literal notranslate"><span class="pre">ww3_strt</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>ww3_shel.inp.base.*</p></td>
+<td><div class="line-block">
+<div class="line">shel input files for the different modes in which some</div>
+<div class="line">stuff (dates, etc) will be replaced by <code class="docutils literal notranslate"><span class="pre">run_*</span></code> script</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>ww3_ounf.inp.base</p></td>
+<td><p>ounf input file in which dates will be replaced</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">wrf_in</span></code></p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>readme_download_CFSR_data</p></td>
+<td><p>Some useful readme for WPS</p></td>
+</tr>
+<tr class="row-even"><td><p>readme_wps</p></td>
+<td><p>Some useful readme for WPS</p></td>
+</tr>
+<tr class="row-odd"><td><p>readme.Vtable</p></td>
+<td><p>Some useful readme for WPS</p></td>
+</tr>
+<tr class="row-even"><td><p>configure.namelist.wps_BENGUELA</p></td>
+<td><p>Configure file to edit for running WPS and real</p></td>
+</tr>
+<tr class="row-odd"><td><p>run_wps.bash</p></td>
+<td><p>Script to run wps (wrf pre-processing)</p></td>
+</tr>
+<tr class="row-even"><td><p>run_real.bash</p></td>
+<td><p>Script to run real (wrf pre-processing)</p></td>
+</tr>
+<tr class="row-odd"><td><p>make_WRF_compil</p></td>
+<td><p>Script to compile wrf</p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p><strong>inputs_wrf</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>configure.wrf.coupled</p></td>
+<td><p>Example of configure file for compiling wrf in coupled mode</p></td>
+</tr>
+<tr class="row-even"><td><p>configure.wrf.uncoupled</p></td>
+<td><p>Example of configure file for compiling wrf in forced mode</p></td>
+</tr>
+<tr class="row-odd"><td><p>readme.Vtable</p></td>
+<td><p>Some useful readme for WPS</p></td>
+</tr>
+<tr class="row-even"><td><p>Vtable.CFSR_sfc_flxf06</p></td>
+<td><p>Vtables for CFSR data</p></td>
+</tr>
+<tr class="row-odd"><td><p>Vtable.CFSR_press_pgbh06</p></td>
+<td><p>Vtables for CFSR data</p></td>
+</tr>
+<tr class="row-even"><td><p>namelist.input.base.complete</p></td>
+<td><p>Namelist base in which stuff will be replaced by <code class="docutils literal notranslate"><span class="pre">run_real</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>namelist.input.prep.BEN…</p></td>
+<td><p>Namelist example for a coupled AW run</p></td>
+</tr>
+<tr class="row-even"><td><p>README.namelist</p></td>
+<td><p>Readme to know all the namelist options available</p></td>
+</tr>
+<tr class="row-odd"><td><p>myoutfields.txt</p></td>
+<td><div class="line-block">
+<div class="line">Example of file that can be prescribed in wrf namelist to</div>
+<div class="line">add/remove variable outputs</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">oasis_in</span></code></p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>create_oasis_grids_for_wrf.sh</p></td>
+<td><div class="line-block">
+<div class="line">Script to create grids.nc and masks.nc files for</div>
+<div class="line">OASIS for WRF(call the the oasis function not</div>
+<div class="line">implemented in WRF yet). Will be called in <code class="docutils literal notranslate"><span class="pre">run_cpl</span></code></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>create_oasis_restart_from_cal…</p></td>
+<td><p>Script to create restart files for OASIS from calm condition</p></td>
+</tr>
+<tr class="row-odd"><td><p>create_oasis_restart_from_pre…</p></td>
+<td><div class="line-block">
+<div class="line">Script to create restart files for OASIS from  pre-existing</div>
+<div class="line">model files. These scripts can be called in <code class="docutils literal notranslate"><span class="pre">run_cpl</span></code>.</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>from_*.sh</p></td>
+<td><p>Useful functions called by the previous scripts</p></td>
+</tr>
+<tr class="row-odd"><td><p>to_wrf_stag_grid.sh</p></td>
+<td><p>Useful functions called by the previous scripts</p></td>
+</tr>
+<tr class="row-even"><td><p>create_oasis_toy_files.sh</p></td>
+<td><div class="line-block">
+<div class="line">Script to create files that will be used by the toy model</div>
+<div class="line">to mimic another model</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p><strong>inputs_oasis</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>make.ada_my</p></td>
+<td><p>Example file for OASIS compilation on ADA IDRIS cluster</p></td>
+</tr>
+<tr class="row-odd"><td><p>make.DATARMOR</p></td>
+<td><p>Example file for OASIS compilation on DATARMOR cluster</p></td>
+</tr>
+<tr class="row-even"><td><p>namcouple.base.*</p></td>
+<td><div class="line-block">
+<div class="line">Namelist files for the different coupled modes in which</div>
+<div class="line">stuff will be replaced by <code class="docutils literal notranslate"><span class="pre">run_cpl</span></code></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>namcouple.base.aw.debug</p></td>
+<td><p>Example of a namelist file with debug options</p></td>
+</tr>
+<tr class="row-even"><td><p>namcouple.base.aw.nointerp</p></td>
+<td><p>Example of namlist with given interpolation file</p></td>
+</tr>
+<tr class="row-odd"><td><p>namcouple.base.*.toy*</p></td>
+<td><div class="line-block">
+<div class="line">Namelist files for the different coupled modes in which</div>
+<div class="line">stuff will be replaced by <code class="docutils literal notranslate"><span class="pre">run_cpl</span></code> when using toy model</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">toy_in</span></code>: toy model sources and namelists. This toy model can be used to test coupling, it mimics a model by exchanging prescribed fields with oasis. For example if you are using CROCO and want to couple it with a wave model, you should first try to couple it with the toy wave model.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">script_run_cpl_inter</span></code>: Scripts for interannual runs in forced or coupled mode</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>submitjob.sh</p></td>
+<td><p>Script to create and launch job</p></td>
+</tr>
+<tr class="row-even"><td><p>header_*.sh</p></td>
+<td><div class="line-block">
+<div class="line">Job header for different machine.</div>
+<div class="line">Path toward model’s executable, input directories,</div>
+<div class="line">namelist but also execution, output and restart directories</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>mynamelist.sh</p></td>
+<td><p>Namelist for the run ( models, dt, output,…)</p></td>
+</tr>
+<tr class="row-even"><td><p>myjobs.sh</p></td>
+<td><p>Informations about the job (date, job duration,…)</p></td>
+</tr>
+<tr class="row-odd"><td><p>myenv_mypath.sh</p></td>
+<td><p>Environement for the machine and path to models</p></td>
+</tr>
+<tr class="row-even"><td><p>module.sh</p></td>
+<td><p>Load necessary module for the run</p></td>
+</tr>
+<tr class="row-odd"><td><p>lauch_*.sh</p></td>
+<td><p>Script to create app.conf for MPMD run</p></td>
+</tr>
+<tr class="row-even"><td><p>nam*.sh</p></td>
+<td><p>Update pre-filled namelist with namelist_exp.sh informations</p></td>
+</tr>
+<tr class="row-odd"><td><p>get*.sh</p></td>
+<td><p>Get input file for the models</p></td>
+</tr>
+<tr class="row-even"><td><p>putfile_*.sh</p></td>
+<td><div class="line-block">
+<div class="line">Retrieve output and restart files and put them where it is</div>
+<div class="line">specified in header_*.sh</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>chained_job.sh</p></td>
+<td><div class="line-block">
+<div class="line">Submit all jobs at the beginning with the following having</div>
+<div class="line">condition on the previous</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>caldat.sh</p></td>
+<td><p>Return the calendar date and time given julian date</p></td>
+</tr>
+<tr class="row-odd"><td><p>julday.sh</p></td>
+<td><div class="line-block">
+<div class="line">Calculate the Julian Day Number for a given month, day,</div>
+<div class="line">and year.</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>caltools.sh</p></td>
+<td><p>Compute date for the experiment</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

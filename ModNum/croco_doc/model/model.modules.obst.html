@@ -1,0 +1,1297 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>14.3. OBSTRUCTIONS module : flow in presence of various obstructions &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=32e37178"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'model/model.modules.obst';</script>
+    <link rel="icon" href="../_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="14.4. Biogeochemical models" href="model.modules.biogeo.html" />
+    <link rel="prev" title="14.2.2. MUSTANG Sediment model" href="model.modules.sediment_mustang.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../model.html">Model Documentation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.numerics.html">4. Numerics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.timestepping.html">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.parallel.html">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.river.html">9. Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.tide.html">10. Tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.stogen.html">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.coupling.html">15. Coupling CROCO with other models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.codechart.html">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.diag.html">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.test.html">17. Testing CROCO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.bench.html">17.1. Test Script</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.test_cases.html">17.2. Review of test cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sediment.html">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.appendices.html">18. Appendices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.cppdefs.h.html">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutos.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.07.compil.html">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.17.NBQ.html">16. NBQ Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.17.NBQ1.html">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.html">17. Coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/model/model.modules.obst.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>OBSTRUCTIONS module : flow in presence of various obstructions</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">14.3.1. Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inputs-files">14.3.2. Inputs files</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obstruction-main-parameter-file">14.3.2.1. Obstruction main parameter file</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obstruction-variable-specific-characteristics-file">14.3.2.2. Obstruction variable specific characteristics file</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obstruction-variable-specific-vertical-distribution-file">14.3.2.3. Obstruction variable specific vertical distribution file</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obstruction-position-file">14.3.2.4. Obstruction position file</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obstruction-initialization-spatial-file">14.3.2.5. Obstruction initialization spatial file</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obstruction-temporal-file">14.3.2.6. Obstruction temporal file</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#outputs">14.3.3. Outputs</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-croco-output-file">14.3.3.1. Using CROCO output file</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-xios">14.3.3.2. Using XIOS</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">14.3.4. Example</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="obstructions-module-flow-in-presence-of-various-obstructions">
+<span id="croco-obst"></span><h1><span class="section-number">14.3. </span>OBSTRUCTIONS module : flow in presence of various obstructions<a class="headerlink" href="#obstructions-module-flow-in-presence-of-various-obstructions" title="Link to this heading">#</a></h1>
+<section id="introduction">
+<h2><span class="section-number">14.3.1. </span>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>In coastal environments, hydrodynamics is often modified by obstructions (natural or anthropogenic) such as
+seagrass meadows, oyster and mussels farming, salt-marsh and estuarine vegetation.</p>
+<p>The OBSTRUCTIONS module have been implemented to take account for these modifications of hydrodynamics
+induced by differents kinds of obstructions.
+This is a generic module adapted to various types of natural and anthropogenic obstructions
+that can be found in coastal ecosystems (i.e. rigid/flexible, submerged/emergent, upward/downward/3D).</p>
+<p>The module as been designed to need a minimal, optimized, number of empirical
+calibration parameters. Multiple obstruction types can be defined in the same grid cell.</p>
+<p>The influence of obstruction elements on three-dimensional flow is taken into account through:</p>
+<ul class="simple">
+<li><p>the loss of momentum due to the drag exerted on obstruction elements</p></li>
+<li><p>the balance between turbulence production and dissipation introduced within the
+k-<span class="math notranslate nohighlight">\(\epsilon\)</span> turbulence closure scheme</p></li>
+</ul>
+<p>The OBSTRUCTIONS module is coupled with the hydrodynamic CROCO model.</p>
+<p>This module was primarily designed to describe the three-dimensional hydrodynamic effects
+of flexible seagrass Zostera noltei on flow <span id="id1">Kombiadou <em>et al.</em> [<a class="reference internal" href="../ref.html#id16" title="Katerini Kombiadou, Florian Ganthy, Verney Romaric, Martin Plus, and Sottolichio Aldo. Modelling the effects of zostera noltei meadows on sediment dynamics: application to the arcachon lagoon. Ocean Dynamics, 64(10):1499-1516, 2014. URL:, doi:https://doi.org/10.1007/s10236-014-0754-1.">2014</a>]</span>. In its updated present state
+(<span id="id2">Ganthy <em>et al.</em> [<a class="reference internal" href="../ref.html#id11" title="Florian Ganthy, Romaric Verney, Arnaud Le Pevedic, and Franck Dumas. Modelling water flow in presence of various obstructions: description and validation of a generic module for 2- and 3-dimensional simulations. Continental Shelf Research, 295:105580, 2025. URL: https://www.sciencedirect.com/science/article/pii/S0278434325001803, doi:https://doi.org/10.1016/j.csr.2025.105580.">2025</a>]</span>),
+the module allows the simulation of various types of obstructions.
+The numerical scheme has also been modified to allow multiple obstructions
+in the same grid cell. The computation procedure for flexible obstructions height has been improved.</p>
+<p>Currently three generic obstructions types can be taken into account :</p>
+<ul class="simple">
+<li><p><strong>Upward obstructions (UP)</strong>: obstructions starting from the seabed and erected toward the water
+surface (e.g. vegetation, mussel post…). These obstructions can be rigid or flexible.</p></li>
+<li><p><strong>Downward obstructions (DO)</strong>: obstruction starting from the water surface and hanging toward
+the bottom (e.g. mussel/oyster lines). As for the UP type, these obstructions can be rigid or flexible.</p></li>
+<li><p><strong>Three dimensional obstruction (3D)</strong>: specific case of upward type,
+describes obstructions which are in mid-water (no structures near the bed nor the surface).
+This specific type has been typically dedicated to represent oyster bags.</p></li>
+</ul>
+<figure class="align-center" id="id14">
+<a class="reference internal image-reference" href="../_images/obstruction_intro.png"><img alt="../_images/obstruction_intro.png" src="../_images/obstruction_intro.png" style="width: 12cm;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Description of 3 types of obstructions</span><a class="headerlink" href="#id14" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Each obstruction element can be described in two ways depending on its geometry:</p>
+<ul class="simple">
+<li><p><strong>cylinder-like</strong> (e.g reeds or mussel rops)</p></li>
+<li><p><strong>parallelepiped-like</strong> (e.g. seagrass leaves)</p></li>
+</ul>
+<p>For upward or downward obstruction, obstruction can be <strong>flexible</strong>.
+This means the obstruction elements will interact with ambient current flow while bending,
+leading to changes in obstruction height, element density and horizontal cross-sectional area
+depending on their bending angle.</p>
+<figure class="align-center" id="id15">
+<a class="reference internal image-reference" href="../_images/obstruction_flexibility.png"><img alt="../_images/obstruction_flexibility.png" src="../_images/obstruction_flexibility.png" style="width: 12cm;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Description of the effect of flexibility on obstructions</span><a class="headerlink" href="#id15" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p id="obst-equations">The main formulations (cylinder case) of the module are :</p>
+<ul>
+<li><p>for the drag part :</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}F_{u}(z) &amp;= -\frac{1}{2} \cdot C_d \cdot \rho \cdot d_0(z) \cdot n(z) \cdot u(z) \cdot \sqrt{u(z)^2+v(z)^2} \cdot f_{z}(z) \cdot f_{xy}(z) \\
+F_{v}(z) &amp;= -\frac{1}{2} \cdot C_d \cdot \rho \cdot d_0(z) \cdot n(z) \cdot v(z) \cdot \sqrt{u(z)^2+v(z)^2} \cdot f_{z}(z) \cdot f_{xy}(z)\end{split}\]</div>
+</li>
+<li><p>for the turbulence part :</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}(\frac{\partial k}{\partial t})_{obstruction} &amp;= \frac{1}{1-A(z)} \cdot \frac{\partial }{\partial z} \biggl\{ (1-A(z)) \cdot \frac{\nu+\nu_t}{\sigma_k} \cdot \frac{\partial k}{\partial z} \biggr\} +T(z) \\
+(\frac{\partial \epsilon}{\partial t})_{obstruction} &amp;= \frac{1}{1-A(z)} \cdot \frac{\partial }{\partial z} \biggl\{ (1-A(z)) \cdot \frac{\nu+\nu_t}{\sigma_{\epsilon}} \cdot \frac{\partial \epsilon}{\partial z} \biggr\} +T(z) \cdot \tau_{\epsilon}^{-1}\end{split}\]</div>
+</li>
+</ul>
+<p>With :</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(C_d\)</span> : the drag coefficient</p></li>
+<li><p><span class="math notranslate nohighlight">\(d_0\)</span> : the obsruction diameter</p></li>
+<li><p><span class="math notranslate nohighlight">\(n\)</span> : the obsruction density</p></li>
+<li><p><span class="math notranslate nohighlight">\(f_z\)</span> : the fraction of layer effectively occupied by obstructions</p></li>
+<li><p><span class="math notranslate nohighlight">\(f_{xy}\)</span> : the fraction of grid cell effectively occupied by obstructions</p></li>
+<li><p><span class="math notranslate nohighlight">\(A\)</span> : the horizontal cross-sectional obstruction area per unit area</p></li>
+<li><p><span class="math notranslate nohighlight">\(T\)</span> : a function of <span class="math notranslate nohighlight">\(F_{u},F_{v}, u,v,\rho\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\tau_{\epsilon}\)</span> : a function of <span class="math notranslate nohighlight">\(A, n, k, \epsilon, T\)</span></p></li>
+</ul>
+<p>This module have been developped by Florian Ganthy coupled with MARS model
+since 2011 (<span id="id3">Ganthy <em>et al.</em> [<a class="reference internal" href="../ref.html#id11" title="Florian Ganthy, Romaric Verney, Arnaud Le Pevedic, and Franck Dumas. Modelling water flow in presence of various obstructions: description and validation of a generic module for 2- and 3-dimensional simulations. Continental Shelf Research, 295:105580, 2025. URL: https://www.sciencedirect.com/science/article/pii/S0278434325001803, doi:https://doi.org/10.1016/j.csr.2025.105580.">2025</a>]</span>).
+It has been implemented in CROCO in 2023-2024 with an 1DV module
+(all computing are done within one (i,j) grid cell).</p>
+<p>At each time step, the module execute the steps:</p>
+<ul class="simple">
+<li><p>Reading forcing height,density, width and thickness of obstruction (if time varying)</p></li>
+<li><p>Preparing hydrodynamic variables from CROCO :</p>
+<ul>
+<li><p>current component u,v at the center of the cell</p></li>
+<li><p>thicknesses of layers at the center of the cell</p></li>
+<li><p>height of the center of each layer at the center of the cell</p></li>
+</ul>
+</li>
+<li><p>Computes obstructions height and bending angle (if flexible)</p></li>
+<li><p>Computes vertical distribution of obstructions densities</p></li>
+<li><p>Computes the fraction of sigma layer occupied by obstructions</p></li>
+<li><p>Computes obstructions width and thickness according to bending angle (if flexible)</p></li>
+<li><p>Computes obstructions correction term for coverage (fragmentation) within one single grid cell</p></li>
+<li><p>Computes obstructions projected horizontal and vertical area</p></li>
+<li><p>Computes obstructions bottom roughness (for obstruction represented as
+macro-roughness instead of turbulent approach)</p></li>
+<li><p>Computes obstructions parameters used after by CROCO (drag and turbulence)</p>
+<ul>
+<li><p>the sink terms for 3D friction force component at the center of the cell : <span class="math notranslate nohighlight">\(F_{u}, F_{u}\)</span></p></li>
+<li><p>the source terms : <span class="math notranslate nohighlight">\(T, \tau_{\epsilon}\)</span> for 3D turbulent dissipation at the center of the cell</p></li>
+<li><p>the 3D obstruction vertical area for all obstructions <span class="math notranslate nohighlight">\(A\)</span></p></li>
+</ul>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>OBSTRUCTIONS module can only be used if #SOLVE3D and #GLS_KEPSILON are activated as the turbulence closure scheme
+in the equations is k-<span class="math notranslate nohighlight">\(\epsilon\)</span></p>
+</div>
+</section>
+<section id="inputs-files">
+<h2><span class="section-number">14.3.2. </span>Inputs files<a class="headerlink" href="#inputs-files" title="Link to this heading">#</a></h2>
+<p>To use the OBSTRUCTIONS module in CROCO you will need to :</p>
+<ul class="simple">
+<li><p>activate module OBSTRUCTIONS within CROCO environment by defining the <strong>#OBSTRUCTION</strong>
+cppkey.</p></li>
+<li><p>define path to the module main parameter file in CROCO
+input file <strong>croco.nml</strong> as follow. In this example, the file is
+located in TEST_CASES/SEAGRASS/ directory but it
+could be placed in any directory.</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&amp;</span><span class="n">croco_obstruction</span>
+  <span class="n">obstname</span> <span class="o">=</span> <span class="s2">"TEST_CASES/SEAGRASS/obstruction_seagrass_para.txt"</span>
+<span class="o">/</span>
+</pre></div>
+</div>
+<p>Then you can compile and run CROCO as any other CROCO run.</p>
+<section id="obstruction-main-parameter-file">
+<span id="obst-main-param-file"></span><h3><span class="section-number">14.3.2.1. </span>Obstruction main parameter file<a class="headerlink" href="#obstruction-main-parameter-file" title="Link to this heading">#</a></h3>
+<p>This file is the main file of obstruction module. It’s where the number of obstruction and
+the path to specific parameters files are defined. It’s also where the output of obstruction
+variables is defined.</p>
+<p>The file is structured in 3 namelists :</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#obst-nml-main"><span class="std std-ref">obst_main</span></a> : number of obstruction and parameter
+for unconfined conditions</p></li>
+<li><p><a class="reference internal" href="#obst-nml-input"><span class="std std-ref">obst_input</span></a> : paths to each obstruction variable
+file and to position file</p></li>
+<li><p><a class="reference internal" href="#obst-nml-output"><span class="std std-ref">obst_output</span></a> : booleans to choose which variable
+will be outputed</p></li>
+</ul>
+<p>Each namelist is described bellow with the description of each parameter.</p>
+<p id="obst-nml-main">&amp;obst_main namelist:</p>
+<ul class="simple">
+<li><p><strong>obst_nbvar</strong> : number of obstructions</p></li>
+<li><p><strong>obst_c_paramhuv</strong> : coefficient for unconfined conditions.
+For flexible obstructions, when model
+from <span id="id4">Abdelrhman [<a class="reference internal" href="../ref.html#id14" title="Mohamed Abdelrhman. Modeling coupling between eelgrass zostera marina and water flow. Marine Ecology-progress Series - MAR ECOL-PROGR SER, 338:81-96, 05 2007. doi:10.3354/meps338081.">2007</a>]</span> is not used but exponential formula is used
+(see parameter <a class="reference internal" href="#obst-r-l-obst-param-height"><span class="std std-ref">r_l_obst_param_height</span></a>),
+obstruction’s height is compute using partial depth averaged velocity
+corresponding to unconfined canopy. This partial depth is computed from bottom
+(or surface depending on obstruction type) with formula:
+obst_c_paramhuv * height of obstruction at precedent time step.
+As default value, one could take obst_c_paramhuv=10.</p></li>
+</ul>
+<p id="obst-nml-input">&amp;obst_input namelist:</p>
+<ul class="simple">
+<li><p><strong>obst_fn_position</strong> : file name for input obstruction variables positions,
+see <a class="reference internal" href="#obst-position-file"><span class="std std-ref">position file</span></a></p></li>
+<li><p><strong>obst_fn_var</strong> : list of paths to the parameter file of each obstruction variable.
+For example with obst_nbvar = 2 : ‘file1.txt’,’file2.txt’.
+See <a class="reference internal" href="#obst-variable-specific-file"><span class="std std-ref">variable specific file</span></a></p></li>
+</ul>
+<p id="obst-nml-output">&amp;obst_output namelist:</p>
+<ul class="simple">
+<li><p><strong>l_obstout_pos</strong> : write obstructions position within output file,
+one 2D variable per obstruction</p></li>
+<li><p><strong>l_obstout_height_f</strong> : write obstructions forcing height within output file,
+one 2D variable per obstruction</p></li>
+<li><p><strong>l_obstout_height_e</strong> : write obstructions effective height within output file,
+one 2D variable per obstruction</p></li>
+<li><p><strong>l_obstout_dens_f</strong> : write obstructions forcing density within output file,
+one 2D variable per obstruction</p></li>
+<li><p><strong>l_obstout_dens_e</strong> : write obstructions effective density within output file,
+one 3D variable per obstruction</p></li>
+<li><p><strong>l_obstout_width_f</strong> : write obstructions forcing width,
+one 2D variable per obstruction</p></li>
+<li><p><strong>l_obstout_width_e</strong> : write obstructions effective width,
+one 3D variable per obstruction</p></li>
+<li><p><strong>l_obstout_thick_f</strong> : write obstructions forcing thick,
+one 2D variable per obstruction</p></li>
+<li><p><strong>l_obstout_thick_e</strong> : write obstructions effective thick,
+one 3D variable per obstruction</p></li>
+<li><p><strong>l_obstout_theta</strong> : write obstructions bending angle,
+one 3D variable per obstruction</p></li>
+<li><p><strong>l_obstout_frac_xy</strong> : write obstructions fragmentation correction factor,
+one 2D variable per obstruction</p></li>
+<li><p><strong>l_obstout_frac_z</strong> : write obstructions fraction of sigma layer occupied,
+one 3D variable per obstruction</p></li>
+<li><p><strong>l_obstout_fuzvz</strong> : write obstructions resistance force 3D,
+two 3D variable (vector)</p></li>
+<li><p><strong>l_obstout_a2d</strong> : write 2D obstructions horizontal area,
+one 2D variable per obstruction and 3 additionnal 2D variables to distinguish
+“No_turb” variables, “Turb” variable and “All” variables</p></li>
+<li><p><strong>l_obstout_a3d</strong> : write 3D obstructions horizontal area,
+one 3D variable per obstruction and 3 additionnal 3D variables to distinguish
+“No_turb” variables, “Turb” variable and “All” variables</p></li>
+<li><p><strong>l_obstout_s2d</strong> : write 2D obstructions vertical area,
+one 2D variable per obstruction and 3 additionnal 2D variables to distinguish
+“No_turb” variables, “Turb” variable and “All” variables</p></li>
+<li><p><strong>l_obstout_s3d</strong> : write 3D obstructions vertical area,
+one 3D variable per obstruction and 3 additionnal 3D variables to distinguish
+“No_turb” variables, “Turb” variable and “All” variables</p></li>
+<li><p><strong>l_obstout_drag</strong> : write obstructions drag coefficient,
+one 3D variable per obstruction</p></li>
+<li><p><strong>l_obstout_tau</strong> : write obstructions turbulent stress, 3D variable</p></li>
+</ul>
+<p>If you have several type of obstructions, the number of variables could become huge.
+Be careful to output only the needed variables.</p>
+<p>“Turb”(“No_turb”) variables correspond to the contribution of obstructions with
+<a class="reference internal" href="#obst-r-l-obst-noturb"><span class="std std-ref">r_l_obst_noturb</span></a> == False (True), see <a class="reference internal" href="#obst-variable-specific-file"><span class="std std-ref">variable specific file</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Variables dens_e, width_e, thick_e, theta, frac_xy, frac_z, a2d, s2d, s3d and
+drag are not allocated if not wanted in output.
+If you do not need them, put False in the corresponding boolean to reduce
+space disk and memory needs of your simulation</p>
+</div>
+</section>
+<section id="obstruction-variable-specific-characteristics-file">
+<span id="obst-variable-specific-file"></span><h3><span class="section-number">14.3.2.2. </span>Obstruction variable specific characteristics file<a class="headerlink" href="#obstruction-variable-specific-characteristics-file" title="Link to this heading">#</a></h3>
+<p>This file contains the characteristics of one type of obstruction structured in
+7 namelists :</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#obst-nml-var-main"><span class="std std-ref">obst_var_main</span></a> : main variable parameters</p></li>
+<li><p><a class="reference internal" href="#obst-nml-var-option"><span class="std std-ref">obst_var_option</span></a> : variable  behaviour’s options</p></li>
+<li><p><a class="reference internal" href="#obst-nml-var-init"><span class="std std-ref">obst_var_init</span></a> : parameters relative to initialization</p></li>
+<li><p><a class="reference internal" href="#obst-nml-var-flexibility"><span class="std std-ref">obst_var_flexibility</span></a> : parameters relative to the flexible obctructions</p></li>
+<li><p><a class="reference internal" href="#obst-nml-var-roughdrag"><span class="std std-ref">obst_var_roughdrag</span></a> : parameters relative to the roughness length and drag computing</p></li>
+<li><p><a class="reference internal" href="#obst-nml-var-fracxy"><span class="std std-ref">obst_var_fracxy</span></a> : parameters relative to small-scale patchiness correction</p></li>
+<li><p><a class="reference internal" href="#obst-nml-var-bstress"><span class="std std-ref">obst_var_bstress</span></a> : parameters relative to the bottom shear stress</p></li>
+</ul>
+<p>Each namelist is described bellow with the description of each parameter.</p>
+<p id="obst-nml-var-main">&amp;obst_var_main namelist:</p>
+<ul class="simple">
+<li><p><strong>r_obst_varname</strong> : Name (identifier) of the variable, for example “Seagrass”</p></li>
+<li><p><strong>r_obst_type</strong> : choice between “UP”, “DO”, “3D” :</p>
+<ul>
+<li><p>“UP” : if variable start from the bed</p></li>
+<li><p>“DO” : if variable hang from sea-surface (down)</p></li>
+<li><p>“3D” : if variable is full 3D (based on vertical density variation,
+see <a class="reference internal" href="#obst-r-l-obst-filedistri"><span class="std std-ref">r_l_obst_filedistri</span></a>
+and <a class="reference internal" href="#obst-variable-vertdistri-file"><span class="std std-ref">variable vertical distribution file</span></a>)</p></li>
+</ul>
+</li>
+<li><p><strong>r_l_obst_cylinder</strong> : boolean, True if variable representation is a cylinder
+(if False : parallelepiped)</p></li>
+</ul>
+<p id="obst-nml-var-option">&amp;obst_var_option namelist:</p>
+<ul class="simple">
+<li><p><strong>r_l_obst_flexible</strong> : boolean, True if variable is flexible (if False : rigid)</p></li>
+</ul>
+<ul class="simple" id="obst-r-l-obst-noturb">
+<li><p><strong>r_l_obst_noturb</strong> : boolean, True, if variable should be represented as
+macro-roughness (instead of turbulent approach) (only for obstruction of type “UP”)</p></li>
+<li><p><strong>r_l_obst_filetimeserie</strong> : boolean, True to use a time-series (not spatial) of
+obstructions characteristics. NOT AVAILABLE with r_l_obst_init_spatial = .TRUE.</p></li>
+<li><p><strong>r_obst_fn_timeserie</strong>    : Netcdf file containing temporal obstructions characteristics
+(if r_l_obst_filetimeserie = .TRUE.),
+For information about format, see <a class="reference internal" href="#obst-temporal-file"><span class="std std-ref">variable temporal file</span></a></p></li>
+</ul>
+<ul class="simple" id="obst-r-l-obst-filedistri">
+<li><p><strong>r_l_obst_filedistri</strong> : To use a file describing the vertical distribution of obstruction density</p></li>
+<li><p><strong>r_obst_fn_distrib</strong> : File containing the vertical distribution of
+obstruction density (if r_l_obst_filedistri = .TRUE.),
+see <a class="reference internal" href="#obst-variable-vertdistri-file"><span class="std std-ref">variable vertical distribution file</span></a></p></li>
+</ul>
+<p id="obst-nml-var-init">&amp;obst_var_init namelist:</p>
+<ul class="simple">
+<li><p><strong>r_l_obst_init_spatial</strong> : boolean, True to use spatially variable file (not temporal)
+of obstructions characteristics. NOT AVAILABLE with r_l_obst_filetimeserie = .TRUE.</p></li>
+<li><p><strong>r_obst_fn_initspatial</strong> : Netcdf file containing spatial obstructions
+characteristics (if r_l_obst_init_spatial = .TRUE.) (variables : height,width,thick and dens)
+For information about format see : <a class="reference internal" href="#obst-init-spatial-file"><span class="std std-ref">initialization spatial file</span></a></p></li>
+<li><p><strong>r_obst_i_height</strong> : Initial height (unbent, eg. leaf-length for segrasses) of obstructions,
+used if not spatial initialisation (r_l_obst_init_spatial = .FALSE.)</p></li>
+<li><p><strong>r_obst_i_width</strong> : Initial width (or diameter for cylindric obstructions) of obstructions (perpendicular to flow),
+used if not spatial initialisation (r_l_obst_init_spatial = .FALSE.)</p></li>
+<li><p><strong>r_obst_i_thick</strong> : Initial thick (or diameter for cylindric obstructions) of obstructions (along the flow),
+used if not spatial initialisation (r_l_obst_init_spatial = .FALSE.).</p></li>
+<li><p><strong>r_obst_i_dens</strong> : Initial density of obstructions (maximum density if using a
+<a class="reference internal" href="#obst-variable-vertdistri-file"><span class="std std-ref">vertical distribution file</span></a>),
+used if not spatial initialisation (r_l_obst_init_spatial = .FALSE.)</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Width (r_obst_i_width) should equal thickness (r_obst_i_thick)
+for cylindric obstructions</p>
+</div>
+<p id="obst-nml-var-flexibility">If the obstruction is flexible, the obstruction posture
+is computed at each time step depending on current (u,v) with an update of obstruction
+bending depending on the folowing 3 options :</p>
+<ul class="simple">
+<li><p><span id="id5">Abdelrhman [<a class="reference internal" href="../ref.html#id14" title="Mohamed Abdelrhman. Modeling coupling between eelgrass zostera marina and water flow. Marine Ecology-progress Series - MAR ECOL-PROGR SER, 338:81-96, 05 2007. doi:10.3354/meps338081.">2007</a>]</span> procedure,</p></li>
+<li><p>exponential decrease, using r_obst_c_height_x0 and r_obst_c_height_x1,</p></li>
+<li><p>proportional (no influence of current), using only r_obst_c_height_x0</p></li>
+</ul>
+<p>To choose an option and the corresponding parameters, fill the
+&amp;obst_var_flexibility namelist:</p>
+<ul class="simple">
+<li><p><strong>r_l_obst_abdelposture</strong> : boolean, True to use <span id="id6">Abdelrhman [<a class="reference internal" href="../ref.html#id14" title="Mohamed Abdelrhman. Modeling coupling between eelgrass zostera marina and water flow. Marine Ecology-progress Series - MAR ECOL-PROGR SER, 338:81-96, 05 2007. doi:10.3354/meps338081.">2007</a>]</span> procedure
+to compute bending</p></li>
+<li><p><strong>r_obst_c_abdel_nmax</strong> : Number of segments for <span id="id7">Abdelrhman [<a class="reference internal" href="../ref.html#id14" title="Mohamed Abdelrhman. Modeling coupling between eelgrass zostera marina and water flow. Marine Ecology-progress Series - MAR ECOL-PROGR SER, 338:81-96, 05 2007. doi:10.3354/meps338081.">2007</a>]</span> procedure</p></li>
+<li><p><strong>r_obst_c_rho</strong> : Volumic mass of obstructions for <span id="id8">Abdelrhman [<a class="reference internal" href="../ref.html#id14" title="Mohamed Abdelrhman. Modeling coupling between eelgrass zostera marina and water flow. Marine Ecology-progress Series - MAR ECOL-PROGR SER, 338:81-96, 05 2007. doi:10.3354/meps338081.">2007</a>]</span> procedure</p></li>
+<li><p><strong>r_obst_c_lift</strong> : Lift coefficient for <span id="id9">Abdelrhman [<a class="reference internal" href="../ref.html#id14" title="Mohamed Abdelrhman. Modeling coupling between eelgrass zostera marina and water flow. Marine Ecology-progress Series - MAR ECOL-PROGR SER, 338:81-96, 05 2007. doi:10.3354/meps338081.">2007</a>]</span> procedure</p></li>
+<li><p><strong>r_obst_c_shelter</strong> : Sheltering coefficient A for <span id="id10">Abdelrhman [<a class="reference internal" href="../ref.html#id14" title="Mohamed Abdelrhman. Modeling coupling between eelgrass zostera marina and water flow. Marine Ecology-progress Series - MAR ECOL-PROGR SER, 338:81-96, 05 2007. doi:10.3354/meps338081.">2007</a>]</span> procedure</p></li>
+</ul>
+<ul class="simple" id="obst-r-l-obst-param-height">
+<li><p><strong>r_l_obst_param_height</strong> : boolean, True to use exponential decrease formulation to
+compute bending (height = r_obst_c_height_x0 * height * EXP(r_obst_c_height_x1*uv),
+with uv the partial depth averaged velocity corresponding to unconfined canopy)</p></li>
+<li><p><strong>r_obst_c_height_x0</strong> : First parameter for empirical formulation</p></li>
+<li><p><strong>r_obst_c_height_x1</strong> : Second parameter for empirical formulation</p></li>
+</ul>
+<p id="obst-nml-var-roughdrag">&amp;obst_var_roughdrag namelist:</p>
+<ul class="simple">
+<li><p><strong>r_l_obst_drag_cste</strong> : To use a constant drag coefficient (r_obst_c_drag)
+for <span class="math notranslate nohighlight">\(C_d\)</span> (see <a class="reference internal" href="#obst-equations"><span class="std std-ref">equations</span></a>)
+(if false, drag varies depending on the bending angle)</p></li>
+<li><p><strong>r_obst_c_drag</strong> : Drag coefficient <span class="math notranslate nohighlight">\(C_d\)</span> (maximum value if not constant)
+for obstructions elements</p></li>
+<li><p><strong>r_obst_c_lz</strong> : Coefficient for turbulent dissipation time-scale between
+obstructions elements (used to compute <span class="math notranslate nohighlight">\(\tau_{\epsilon}\)</span> in  <a class="reference internal" href="#obst-equations"><span class="std std-ref">equations</span></a>)</p></li>
+<li><p><strong>r_l_obst_abdelrough_cste</strong> : To use a constant coefficient during <span id="id11">Abdelrhman [<a class="reference internal" href="../ref.html#id15" title="Mohamed Abdelrhman. Effect of eelgrass zostera marina canopies on flow and transport. Marine Ecology-progress Series - MAR ECOL-PROGR SER, 248:67-83, 02 2003. doi:10.3354/meps248067.">2003</a>]</span> procedure
+used to compute obstruction macro-roughness</p></li>
+<li><p><strong>r_obst_c_crough_x0</strong> : First coefficient for drag coefficient during <span id="id12">Abdelrhman [<a class="reference internal" href="../ref.html#id15" title="Mohamed Abdelrhman. Effect of eelgrass zostera marina canopies on flow and transport. Marine Ecology-progress Series - MAR ECOL-PROGR SER, 248:67-83, 02 2003. doi:10.3354/meps248067.">2003</a>]</span> procedure</p></li>
+<li><p><strong>r_obst_c_crough_x1</strong> :  Second coefficient for drag coefficient during <span id="id13">Abdelrhman [<a class="reference internal" href="../ref.html#id15" title="Mohamed Abdelrhman. Effect of eelgrass zostera marina canopies on flow and transport. Marine Ecology-progress Series - MAR ECOL-PROGR SER, 248:67-83, 02 2003. doi:10.3354/meps248067.">2003</a>]</span> procedure</p></li>
+</ul>
+<p id="obst-nml-var-fracxy">If obstructions do not fill completly the cell surface, a patchiness correction can be applied using
+the fraction of cell occupied by obstructions (given in <a class="reference internal" href="#obst-position-file"><span class="std std-ref">position file</span></a>)
+and several parametrization given in &amp;obst_var_fracxy namelist:</p>
+<ul class="simple">
+<li><p><strong>r_l_obst_fracxy</strong> : boolean, True to take account for patchiness correction
+(if false, no correction is applied)</p></li>
+<li><p><strong>r_obst_fracxy_type</strong> : if r_l_obst_fracxy is True, choose the kind of correction method :</p>
+<ul>
+<li><p>0 : patchiness correction is equal to the fraction of cell occupied by obstructions
+(given in <a class="reference internal" href="#obst-position-file"><span class="std std-ref">position file</span></a>)</p></li>
+<li><p>1 : patchiness correction is equal to an exponential of the fraction of cell occupied
+by obstructions with one coefficient (r_obst_c_fracxy_k0)</p></li>
+<li><p>2 : patchiness correction is equal to an exponential of the fraction of cell occupied
+by obstructions with several coefficients (r_obst_c_fracxy_k0, r_obst_c_fracxy_k1 and
+r_obst_c_fracxy_l)</p></li>
+<li><p>3 : patchiness correction is equal to the product of the fraction of cell occupied by obstructions
+and r_obst_c_fracxy_k0</p></li>
+</ul>
+</li>
+<li><p><strong>r_obst_c_fracxy_k0</strong> : Coefficient for the corrections type 1, 2 and 3</p></li>
+<li><p><strong>r_obst_c_fracxy_k1</strong> : First parameter for correction of the exponential coefficient (type 2)</p></li>
+<li><p><strong>r_obst_c_fracxy_l</strong> : Second parameter for correction of the exponential coefficient (type 2)</p></li>
+</ul>
+<p id="obst-nml-var-bstress">If a sediment model is used (here available with MUSTANG), the OBSTRUCTIONS module can be used to modify
+the roughness length used to compute the bottom shear stress.
+The corresponding parameters are in &amp;obst_var_bstress namelist:</p>
+<ul class="simple">
+<li><p><strong>r_l_obst_z0bstress</strong> : To activate the impact of obstruction on roughness length
+used to compute the bottom shear stress (only for UP type)</p></li>
+<li><p><strong>r_obst_z0bstress_option</strong> : Option to compute the obstruction induced roughness length:</p>
+<ul>
+<li><p>0 : constant z0 (r_obst_c_z0bstress)</p></li>
+<li><p>1 : parameterization</p></li>
+</ul>
+</li>
+<li><p><strong>r_obst_c_z0bstress</strong> : Constant (uncorrected value of roughness length)</p></li>
+<li><p><strong>r_obst_c_z0bstress_x0</strong> : First parameter for rouhgness length computation (in 3D)</p></li>
+<li><p><strong>r_obst_c_z0bstress_x1</strong> : Second parameter for rouhgness length computation (in 3D)</p></li>
+</ul>
+</section>
+<section id="obstruction-variable-specific-vertical-distribution-file">
+<span id="obst-variable-vertdistri-file"></span><h3><span class="section-number">14.3.2.3. </span>Obstruction variable specific vertical distribution file<a class="headerlink" href="#obstruction-variable-specific-vertical-distribution-file" title="Link to this heading">#</a></h3>
+<p>To specified 3D obstruction or a variation of obstruction density on its height,
+a text file can be used to specified the fraction (in %, between 0 and 100)
+of density to apply at a fraction of height (in %, between 0 and 100) .</p>
+<p>Example for a density equal to 100% of the specified density through 0 to 50%
+of specified height and 50% above :</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">name</span>
+<span class="n">nb_hnorm</span>
+<span class="mi">4</span>
+<span class="n">Hnorm</span>    <span class="n">nnorm</span>
+<span class="mf">0.</span>       <span class="mi">100</span>
+<span class="mf">50.</span>      <span class="mi">100</span>
+<span class="mf">50.0001</span>  <span class="mi">50</span>
+<span class="mf">100.100</span>  <span class="mi">50</span>
+<span class="n">END</span> <span class="n">OF</span> <span class="n">FILE</span>
+</pre></div>
+</div>
+<p>The number of vertical discretization is given on line number 3.
+The readed lines begin at line number 5.</p>
+<p>Example to specified a 3D obsctruction :</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Table</span>
+<span class="n">nb_hnorm</span>
+<span class="mi">4</span>
+<span class="n">Hnorm</span>    <span class="n">nnorm</span>
+<span class="mf">0.0000</span>   <span class="mi">0</span>
+<span class="mf">87.5</span>     <span class="mi">0</span>
+<span class="mf">87.5001</span>  <span class="mf">100.</span>
+<span class="mf">100.100</span>  <span class="mf">100.</span>
+<span class="n">END</span> <span class="n">OF</span> <span class="n">FILE</span>
+</pre></div>
+</div>
+</section>
+<section id="obstruction-position-file">
+<span id="obst-position-file"></span><h3><span class="section-number">14.3.2.4. </span>Obstruction position file<a class="headerlink" href="#obstruction-position-file" title="Link to this heading">#</a></h3>
+<p>This file is a netcdf file containing the fraction of cell occupied
+by obstructions (value from 0 to 1) on the model grid.</p>
+<p>The dimension are the same as the grid file (eta_rho, xi_rho).
+The name of the variable must be pos_&lt;obstruction name&gt;
+(with obstruction name given in <a class="reference internal" href="#obst-nml-var-main"><span class="std std-ref">obst_var_main</span></a>)</p>
+<p>Example with an obstruction named Obstruct :</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">netcdf</span> <span class="n">obstruction_seagrass_position</span> <span class="p">{</span>
+<span class="n">dimensions</span><span class="p">:</span>
+    <span class="n">eta_rho</span> <span class="o">=</span> <span class="mi">7</span> <span class="p">;</span>
+    <span class="n">time</span> <span class="o">=</span> <span class="n">UNLIMITED</span> <span class="p">;</span> <span class="o">//</span> <span class="p">(</span><span class="mi">1</span> <span class="n">currently</span><span class="p">)</span>
+    <span class="n">xi_rho</span> <span class="o">=</span> <span class="mi">38</span> <span class="p">;</span>
+<span class="n">variables</span><span class="p">:</span>
+    <span class="nb">float</span> <span class="n">pos_Obstruct</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">eta_rho</span><span class="p">,</span> <span class="n">xi_rho</span><span class="p">)</span> <span class="p">;</span>
+        <span class="n">pos_Obstruct</span><span class="p">:</span><span class="n">_FillValue</span> <span class="o">=</span> <span class="n">NaN</span> <span class="p">;</span>
+    <span class="n">double</span> <span class="n">time</span><span class="p">(</span><span class="n">time</span><span class="p">)</span> <span class="p">;</span>
+        <span class="n">time</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"time since initialization"</span> <span class="p">;</span>
+        <span class="n">time</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"seconds since 2019/01/01 00:00:00"</span> <span class="p">;</span>
+        <span class="n">time</span><span class="p">:</span><span class="n">field</span> <span class="o">=</span> <span class="s2">"time, scalar, series"</span> <span class="p">;</span>
+        <span class="n">time</span><span class="p">:</span><span class="n">standard_name</span> <span class="o">=</span> <span class="s2">"time"</span> <span class="p">;</span>
+        <span class="n">time</span><span class="p">:</span><span class="n">axis</span> <span class="o">=</span> <span class="s2">"T"</span> <span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Only the first time index is read.</p>
+</section>
+<section id="obstruction-initialization-spatial-file">
+<span id="obst-init-spatial-file"></span><h3><span class="section-number">14.3.2.5. </span>Obstruction initialization spatial file<a class="headerlink" href="#obstruction-initialization-spatial-file" title="Link to this heading">#</a></h3>
+<p>This file is a netcdf file containing the variables : height, density, width and thickness
+on the model grid.</p>
+<p>The dimension are the same as the grid file (eta_rho, xi_rho).
+The name of the variable must be :</p>
+<ul class="simple">
+<li><p>height_f_&lt;obstruction name&gt;</p></li>
+<li><p>dens_f_&lt;obstruction name&gt;</p></li>
+<li><p>width_f_&lt;obstruction name&gt;</p></li>
+<li><p>thick_f_&lt;obstruction name&gt;</p></li>
+</ul>
+<p>(with obstruction name given in <a class="reference internal" href="#obst-nml-var-main"><span class="std std-ref">obst_var_main</span></a>)</p>
+<p>Example with an obstruction named Obstruct :</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ncdump</span> <span class="o">-</span><span class="n">h</span> <span class="o">../</span><span class="n">ktest</span><span class="o">/</span><span class="n">SEAGRASS_initspatial</span><span class="o">/</span><span class="n">spatial</span><span class="o">.</span><span class="n">nc</span>
+<span class="n">netcdf</span> <span class="n">spatial</span> <span class="p">{</span>
+<span class="n">dimensions</span><span class="p">:</span>
+    <span class="n">xi_rho</span> <span class="o">=</span> <span class="mi">38</span> <span class="p">;</span>
+    <span class="n">eta_rho</span> <span class="o">=</span> <span class="mi">7</span> <span class="p">;</span>
+    <span class="n">time</span> <span class="o">=</span> <span class="n">UNLIMITED</span> <span class="p">;</span> <span class="o">//</span> <span class="p">(</span><span class="mi">1</span> <span class="n">currently</span><span class="p">)</span>
+<span class="n">variables</span><span class="p">:</span>
+    <span class="n">double</span> <span class="n">time</span><span class="p">(</span><span class="n">time</span><span class="p">)</span> <span class="p">;</span>
+        <span class="n">time</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"time since initialization"</span> <span class="p">;</span>
+        <span class="n">time</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"seconds since 2019/01/01 00:00:00"</span> <span class="p">;</span>
+        <span class="n">time</span><span class="p">:</span><span class="n">field</span> <span class="o">=</span> <span class="s2">"time, scalar, series"</span> <span class="p">;</span>
+        <span class="n">time</span><span class="p">:</span><span class="n">standard_name</span> <span class="o">=</span> <span class="s2">"time"</span> <span class="p">;</span>
+        <span class="n">time</span><span class="p">:</span><span class="n">axis</span> <span class="o">=</span> <span class="s2">"T"</span> <span class="p">;</span>
+    <span class="nb">float</span> <span class="n">height_f_Obstruct</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">eta_rho</span><span class="p">,</span> <span class="n">xi_rho</span><span class="p">)</span> <span class="p">;</span>
+        <span class="n">height_f_Obstruct</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"Obstruction forcing height for Obstruct"</span> <span class="p">;</span>
+        <span class="n">height_f_Obstruct</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"m"</span> <span class="p">;</span>
+        <span class="n">height_f_Obstruct</span><span class="p">:</span><span class="n">field</span> <span class="o">=</span> <span class="s2">""</span> <span class="p">;</span>
+        <span class="n">height_f_Obstruct</span><span class="p">:</span><span class="n">coordinates</span> <span class="o">=</span> <span class="s2">"time lat_rho lon_rho"</span> <span class="p">;</span>
+    <span class="nb">float</span> <span class="n">dens_f_Obstruct</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">eta_rho</span><span class="p">,</span> <span class="n">xi_rho</span><span class="p">)</span> <span class="p">;</span>
+        <span class="n">dens_f_Obstruct</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"Obstruction forcing density for Obstruct"</span> <span class="p">;</span>
+        <span class="n">dens_f_Obstruct</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"m-2"</span> <span class="p">;</span>
+        <span class="n">dens_f_Obstruct</span><span class="p">:</span><span class="n">field</span> <span class="o">=</span> <span class="s2">""</span> <span class="p">;</span>
+        <span class="n">dens_f_Obstruct</span><span class="p">:</span><span class="n">coordinates</span> <span class="o">=</span> <span class="s2">"time lat_rho lon_rho"</span> <span class="p">;</span>
+    <span class="nb">float</span> <span class="n">width_f_Obstruct</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">eta_rho</span><span class="p">,</span> <span class="n">xi_rho</span><span class="p">)</span> <span class="p">;</span>
+        <span class="n">width_f_Obstruct</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"Obstruction forcing width for Obstruct"</span> <span class="p">;</span>
+        <span class="n">width_f_Obstruct</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"m"</span> <span class="p">;</span>
+        <span class="n">width_f_Obstruct</span><span class="p">:</span><span class="n">field</span> <span class="o">=</span> <span class="s2">""</span> <span class="p">;</span>
+        <span class="n">width_f_Obstruct</span><span class="p">:</span><span class="n">coordinates</span> <span class="o">=</span> <span class="s2">"time lat_rho lon_rho"</span> <span class="p">;</span>
+    <span class="nb">float</span> <span class="n">thick_f_Obstruct</span><span class="p">(</span><span class="n">time</span><span class="p">,</span> <span class="n">eta_rho</span><span class="p">,</span> <span class="n">xi_rho</span><span class="p">)</span> <span class="p">;</span>
+        <span class="n">thick_f_Obstruct</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"Obstruction forcing thickness for Obstruct"</span> <span class="p">;</span>
+        <span class="n">thick_f_Obstruct</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"m"</span> <span class="p">;</span>
+        <span class="n">thick_f_Obstruct</span><span class="p">:</span><span class="n">field</span> <span class="o">=</span> <span class="s2">""</span> <span class="p">;</span>
+        <span class="n">thick_f_Obstruct</span><span class="p">:</span><span class="n">coordinates</span> <span class="o">=</span> <span class="s2">"time lat_rho lon_rho"</span> <span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Only the first time index is read.</p>
+</section>
+<section id="obstruction-temporal-file">
+<span id="obst-temporal-file"></span><h3><span class="section-number">14.3.2.6. </span>Obstruction temporal file<a class="headerlink" href="#obstruction-temporal-file" title="Link to this heading">#</a></h3>
+<p>This file is a netcdf file containing the variables : height, density, width and thickness.</p>
+<p>The name of the variable must be :</p>
+<ul class="simple">
+<li><p>height_f_&lt;obstruction name&gt;</p></li>
+<li><p>dens_f_&lt;obstruction name&gt;</p></li>
+<li><p>width_f_&lt;obstruction name&gt;</p></li>
+<li><p>thick_f_&lt;obstruction name&gt;</p></li>
+</ul>
+<p>(with obstruction name given in <a class="reference internal" href="#obst-nml-var-main"><span class="std std-ref">obst_var_main</span></a>)</p>
+<p>The only axis heare is time. The height, density, width and thickness values are applied where
+the fraction of cell occupied by obstructions is greater than 0
+(given in <a class="reference internal" href="#obst-position-file"><span class="std std-ref">position file</span></a>).</p>
+<p>Example with an obstruction named Obstruct :</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">netcdf</span> <span class="n">timeserie2</span> <span class="p">{</span>
+<span class="n">dimensions</span><span class="p">:</span>
+    <span class="n">time</span> <span class="o">=</span> <span class="n">UNLIMITED</span> <span class="p">;</span> <span class="o">//</span> <span class="p">(</span><span class="mi">741</span> <span class="n">currently</span><span class="p">)</span>
+<span class="n">variables</span><span class="p">:</span>
+    <span class="nb">float</span> <span class="n">dens_f_Obstruct</span><span class="p">(</span><span class="n">time</span><span class="p">)</span> <span class="p">;</span>
+        <span class="n">dens_f_Obstruct</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"Obstruction forcing density for Obstruct"</span> <span class="p">;</span>
+        <span class="n">dens_f_Obstruct</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"m-2"</span> <span class="p">;</span>
+        <span class="n">dens_f_Obstruct</span><span class="p">:</span><span class="n">field</span> <span class="o">=</span> <span class="s2">""</span> <span class="p">;</span>
+        <span class="n">dens_f_Obstruct</span><span class="p">:</span><span class="n">coordinates</span> <span class="o">=</span> <span class="s2">"time lat_rho lon_rho"</span> <span class="p">;</span>
+        <span class="n">dens_f_Obstruct</span><span class="p">:</span><span class="n">cell_methods</span> <span class="o">=</span> <span class="s2">"eta_rho, xi_rho: mean"</span> <span class="p">;</span>
+    <span class="nb">float</span> <span class="n">height_f_Obstruct</span><span class="p">(</span><span class="n">time</span><span class="p">)</span> <span class="p">;</span>
+        <span class="n">height_f_Obstruct</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"Obstruction forcing height for Obstruct"</span> <span class="p">;</span>
+        <span class="n">height_f_Obstruct</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"m"</span> <span class="p">;</span>
+        <span class="n">height_f_Obstruct</span><span class="p">:</span><span class="n">field</span> <span class="o">=</span> <span class="s2">""</span> <span class="p">;</span>
+        <span class="n">height_f_Obstruct</span><span class="p">:</span><span class="n">coordinates</span> <span class="o">=</span> <span class="s2">"time lat_rho lon_rho"</span> <span class="p">;</span>
+        <span class="n">height_f_Obstruct</span><span class="p">:</span><span class="n">cell_methods</span> <span class="o">=</span> <span class="s2">"eta_rho, xi_rho: mean"</span> <span class="p">;</span>
+    <span class="nb">float</span> <span class="n">thick_f_Obstruct</span><span class="p">(</span><span class="n">time</span><span class="p">)</span> <span class="p">;</span>
+        <span class="n">thick_f_Obstruct</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"Obstruction forcing thickness for Obstruct"</span> <span class="p">;</span>
+        <span class="n">thick_f_Obstruct</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"m"</span> <span class="p">;</span>
+        <span class="n">thick_f_Obstruct</span><span class="p">:</span><span class="n">field</span> <span class="o">=</span> <span class="s2">""</span> <span class="p">;</span>
+        <span class="n">thick_f_Obstruct</span><span class="p">:</span><span class="n">coordinates</span> <span class="o">=</span> <span class="s2">"time lat_rho lon_rho"</span> <span class="p">;</span>
+        <span class="n">thick_f_Obstruct</span><span class="p">:</span><span class="n">cell_methods</span> <span class="o">=</span> <span class="s2">"eta_rho, xi_rho: mean"</span> <span class="p">;</span>
+    <span class="n">double</span> <span class="n">time</span><span class="p">(</span><span class="n">time</span><span class="p">)</span> <span class="p">;</span>
+        <span class="n">time</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"time since initialization"</span> <span class="p">;</span>
+        <span class="n">time</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"seconds since 2019/01/01 00:00:00"</span> <span class="p">;</span>
+        <span class="n">time</span><span class="p">:</span><span class="n">field</span> <span class="o">=</span> <span class="s2">"time, scalar, series"</span> <span class="p">;</span>
+        <span class="n">time</span><span class="p">:</span><span class="n">standard_name</span> <span class="o">=</span> <span class="s2">"time"</span> <span class="p">;</span>
+        <span class="n">time</span><span class="p">:</span><span class="n">axis</span> <span class="o">=</span> <span class="s2">"T"</span> <span class="p">;</span>
+    <span class="nb">float</span> <span class="n">width_f_Obstruct</span><span class="p">(</span><span class="n">time</span><span class="p">)</span> <span class="p">;</span>
+        <span class="n">width_f_Obstruct</span><span class="p">:</span><span class="n">long_name</span> <span class="o">=</span> <span class="s2">"Obstruction forcing width for Obstruct"</span> <span class="p">;</span>
+        <span class="n">width_f_Obstruct</span><span class="p">:</span><span class="n">units</span> <span class="o">=</span> <span class="s2">"m"</span> <span class="p">;</span>
+        <span class="n">width_f_Obstruct</span><span class="p">:</span><span class="n">field</span> <span class="o">=</span> <span class="s2">""</span> <span class="p">;</span>
+        <span class="n">width_f_Obstruct</span><span class="p">:</span><span class="n">coordinates</span> <span class="o">=</span> <span class="s2">"time lat_rho lon_rho"</span> <span class="p">;</span>
+        <span class="n">width_f_Obstruct</span><span class="p">:</span><span class="n">cell_methods</span> <span class="o">=</span> <span class="s2">"eta_rho, xi_rho: mean"</span> <span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="outputs">
+<h2><span class="section-number">14.3.3. </span>Outputs<a class="headerlink" href="#outputs" title="Link to this heading">#</a></h2>
+<section id="using-croco-output-file">
+<h3><span class="section-number">14.3.3.1. </span>Using CROCO output file<a class="headerlink" href="#using-croco-output-file" title="Link to this heading">#</a></h3>
+<p>To select whether a variable is written to the output file, the boolean
+in namelist <a class="reference internal" href="#obst-nml-output"><span class="std std-ref">&amp;obst_output</span></a> has to be filled in.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Variables dens_e, width_e, thick_e, theta, frac_xy, frac_z, a2d, s2d, s3d and
+drag are not allocated if not wanted in output.
+If you do not need them, put False in the corresponding boolean to reduce
+space disk and memory needs of your simulation</p>
+</div>
+</section>
+<section id="using-xios">
+<h3><span class="section-number">14.3.3.2. </span>Using XIOS<a class="headerlink" href="#using-xios" title="Link to this heading">#</a></h3>
+<p>XIOS can be used to output the same variables as in CROCO output file.</p>
+<p>Example of a .xml field file for a case with one obstruction called “Obstruct”.
+The id of each field has to be coherent with the given name of obstruction.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">field_group</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"rho"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_2D"</span><span class="o">&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"pos_Obstruct"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"Obstruction occupation rate for Obstruct"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_2D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"height_f_Obstruct"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"Obstruction forcing height for Obstruct"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"m"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_2D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"height_e_Obstruct"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"Obstruction effective height for Obstruct"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"m"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_2D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"dens_f_Obstruct"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"Obstruction forcing density for Obstruct"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"m-2"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_2D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"dens_e_Obstruct"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"Obstruction effective density for Obstruct"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"m-2"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_3D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"width_f_Obstruct"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"Obstruction forcing width for Obstruct"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"m"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_2D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"width_e_Obstruct"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"Obstruction effective width for Obstruct"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"m"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_3D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"thick_f_Obstruct"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"Obstruction forcing thickness for Obstruct"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"m"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_2D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"thick_e_Obstruct"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"Obstruction effective thickness for Obstruct"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"m"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_3D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"theta_Obstruct"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"Obstruction bending angle for Obstruct"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"deg"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_3D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"frac_xy_Obstruct"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"Obstruction fragmentation correction factor for Obstruct"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_2D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"frac_z_Obstruct"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"Obstruction sigma fraction for Obstruct"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_2D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"cd3d_Obstruct"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"Obstruction drag coefficient for Obstruct"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_3D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"a2d_Obstruct"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"2D Obstruction horizontal area for Obstruct"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_2D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"a3d_Obstruct"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"3D Obstruction horizontal area for Obstruct"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_3D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"s2d_Obstruct"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"2D Obstruction vertical area for Obstruct"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_2D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"s3d_Obstruct"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"3D Obstruction vertical area for Obstruct"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_3D"</span> <span class="o">/&gt;</span>
+
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"a2d_NoTurb"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"2D Obstruction horizontal area for NoTurb variables"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_2D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"a2d_Turb"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"2D Obstruction horizontal area for Turb variables"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_2D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"a2d_All"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"2D Obstruction horizontal area for All variables"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_2D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"a3d_NoTurb"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"3D Obstruction horizontal area for NoTurb variables"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_3D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"a3d_Turb"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"3D Obstruction horizontal area for Turb variables"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_3D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"a3d_All"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"3D Obstruction horizontal area for All variables"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_3D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"s2d_NoTurb"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"2D Obstruction vertical area for NoTurb variables"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_2D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"s2d_Turb"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"2D Obstruction vertical area for Turb variables"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_2D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"s2d_All"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"2D Obstruction vertical area for All variables"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_2D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"s3d_NoTurb"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"3D Obstruction vertical area for NoTurb variables"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_3D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"s3d_Turb"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"3D Obstruction vertical area for Turb variables"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_3D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"s3d_All"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"3D Obstruction vertical area for All variables"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"-"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_3D"</span> <span class="o">/&gt;</span>
+
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"fuzvz_uz"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"Obstruction 3D friction force FUZ"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"N.m-2"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_3D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"fuzvz_vz"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"Obstruction 3D friction force FVZ"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"N.m-2"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_3D"</span> <span class="o">/&gt;</span>
+    <span class="o">&lt;</span><span class="n">field</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"tau3d"</span>
+    <span class="n">long_name</span><span class="o">=</span><span class="s2">"Obstruction 3D turbulent dissipation"</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"N.m-2"</span> <span class="n">grid_ref</span><span class="o">=</span><span class="s2">"rho_3D"</span> <span class="o">/&gt;</span>
+
+<span class="o">&lt;/</span><span class="n">field_group</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="example">
+<h2><span class="section-number">14.3.4. </span>Example<a class="headerlink" href="#example" title="Link to this heading">#</a></h2>
+<p>A test case is provided with cppkey #SEAGRASS.
+See <a class="reference internal" href="model.test_cases.seagrass.html#testcase-seagrass"><span class="std std-ref">SEAGRASS</span></a> for more informations.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="model.modules.sediment_mustang.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">14.2.2. </span>MUSTANG Sediment model</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="model.modules.biogeo.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">14.4. </span>Biogeochemical models</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">14.3.1. Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inputs-files">14.3.2. Inputs files</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obstruction-main-parameter-file">14.3.2.1. Obstruction main parameter file</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obstruction-variable-specific-characteristics-file">14.3.2.2. Obstruction variable specific characteristics file</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obstruction-variable-specific-vertical-distribution-file">14.3.2.3. Obstruction variable specific vertical distribution file</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obstruction-position-file">14.3.2.4. Obstruction position file</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obstruction-initialization-spatial-file">14.3.2.5. Obstruction initialization spatial file</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#obstruction-temporal-file">14.3.2.6. Obstruction temporal file</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#outputs">14.3.3. Outputs</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-croco-output-file">14.3.3.1. Using CROCO output file</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#using-xios">14.3.3.2. Using XIOS</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">14.3.4. Example</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

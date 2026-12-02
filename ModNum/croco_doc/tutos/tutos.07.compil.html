@@ -1,0 +1,1020 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>8. Compiling &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=32e37178"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutos/tutos.07.compil';</script>
+    <link rel="icon" href="../_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="9. Running the model" href="tutos.08.run.html" />
+    <link rel="prev" title="7. Preprocessing" href="tutos.06.prepro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../model.html">Model Documentation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.numerics.html">4. Numerics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.timestepping.html">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.parallel.html">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.river.html">9. Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.tide.html">10. Tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.stogen.html">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../model/model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.modules.obst.html">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.coupling.html">15. Coupling CROCO with other models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.coupling.codechart.html">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.diag.html">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.test.html">17. Testing CROCO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.bench.html">17.1. Test Script</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../model/model.test_cases.html">17.2. Review of test cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.sediment.html">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.appendices.html">18. Appendices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.appendices.cppdefs.h.html">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../tutos.html">Tutorials</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos.17.NBQ.html">16. NBQ Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos.17.NBQ1.html">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos.18.coupling.html">17. Coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/tutos/tutos.07.compil.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Compiling</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cppdefs-h">8.1. cppdefs.h</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#param-h">8.2. param.h</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compilation-using-jobcomp">8.3. Compilation using jobcomp</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compilation-options">8.4. Compilation options</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tips-in-case-of-errors-during-compilation">8.5. Tips in case of errors during compilation</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="compiling">
+<h1><span class="section-number">8. </span>Compiling<a class="headerlink" href="#compiling" title="Link to this heading">#</a></h1>
+<p>The files that you need to edit for compilation are:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 85.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code></p></td>
+<td><p>CPP-keys allowing to select numerical schemes, parameterizations,
+forcing and boundary conditions. See <a class="reference internal" href="../model/model.appendices.cppdefs.h.html#cppdefs"><span class="std std-ref">CPP keys files</span></a> for the full
+list of CPP keys.</p>
+<p><em>CROCO extensively uses the C preprocessor (cpp) during
+compilation to replace code statements, insert files into the
+code, and select relevant parts of the code depending on its
+directives.</em></p>
+</td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">param.h</span></code></p></td>
+<td><p>Grid settings: the values of the model grid size are:</p>
+<ul class="simple">
+<li><p>LLm0 points in the X direction</p></li>
+<li><p>MMm0 points in the Y direction</p></li>
+<li><p>N vertical levels</p></li>
+</ul>
+<p>For realistic regional cases, LLm0 and MMm0 are given in
+croco_tools (by running <code class="docutils literal notranslate"><span class="pre">make_grid.m</span></code>) or in croco_pytools
+(by running <code class="docutils literal notranslate"><span class="pre">make_grid.py</span></code>). N is defined in
+<code class="docutils literal notranslate"><span class="pre">crocotools_param.m</span></code> or <code class="docutils literal notranslate"><span class="pre">ibc.ini</span></code> (IBC_Sigma_params).</p>
+<p><code class="docutils literal notranslate"><span class="pre">param.h</span></code> also contains other settings. See <a class="reference internal" href="../model/model.appendices.param.h.html#paramh"><span class="std std-ref">Parameter files</span></a> for
+the full list of parameters.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jobcomp</span></code></p></td>
+<td><p>the compilation script (including settings for paths, compilers,
+libraries, etc)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>CROCO needs to be compiled for each configuration (domain, coupled, uncoupled,
+parameterizations…), <em>i.e.</em>, each time you change something in <code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code> or <code class="docutils literal notranslate"><span class="pre">param.h</span></code></p>
+</div>
+<p>Let’s explore, check, and edit the 3 aforementionned files:</p>
+<section id="cppdefs-h">
+<h2><span class="section-number">8.1. </span>cppdefs.h<a class="headerlink" href="#cppdefs-h" title="Link to this heading">#</a></h2>
+<p>Let’s explore, check, and edit: <code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code></p>
+<ol class="arabic">
+<li><p>First in <code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code>, you can choose standard options:</p>
+<ul>
+<li><p>You can set parallelization option (you can set <code class="docutils literal notranslate"><span class="pre">define</span> <span class="pre">MPI</span></code> if you want to run in parallel)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>/*
+!====================================================================
+!               REGIONAL (realistic) Configurations
+!====================================================================
+!
+!----------------------
+! BASIC OPTIONS
+!----------------------
+!
+*/
+                      /* Parallelization */
+# undef  OPENMP
+# undef  MPI
+</pre></div>
+</div>
+</li>
+<li><p>Non-hydrostatic option</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="o">/*</span> <span class="n">Non</span><span class="o">-</span><span class="n">hydrostatic</span> <span class="n">option</span> <span class="o">*/</span>
+<span class="c1"># undef  NBQ</span>
+<span class="c1"># undef  CROCO_QH</span>
+</pre></div>
+</div>
+</li>
+<li><p>Nesting settings</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Nesting</span> <span class="o">*/</span>
+<span class="c1"># undef  AGRIF</span>
+<span class="c1"># undef  AGRIF_2WAY</span>
+</pre></div>
+</div>
+</li>
+<li><p>Coupling with other models (atmosphere, waves)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">OA</span> <span class="ow">and</span> <span class="n">OW</span> <span class="n">Coupling</span> <span class="n">via</span> <span class="n">OASIS</span> <span class="p">(</span><span class="n">MPI</span><span class="p">)</span> <span class="o">*/</span>
+<span class="c1"># undef  OA_COUPLING</span>
+<span class="c1"># ifdef OA_COUPLING</span>
+<span class="c1">#  define READ_PATM</span>
+<span class="c1">#  define OBC_PATM</span>
+<span class="c1">#  undef  OA_GRID_UV</span>
+<span class="c1"># endif</span>
+<span class="c1"># undef  OW_COUPLING</span>
+<span class="c1"># ifdef OW_COUPLING</span>
+<span class="c1">#  undef OW_COUPLING_FULL</span>
+<span class="c1">#  undef WAVE_SMFLUX</span>
+<span class="c1"># endif</span>
+</pre></div>
+</div>
+</li>
+<li><p>Including wave-current interactions</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Wave</span><span class="o">-</span><span class="n">current</span> <span class="n">interactions</span> <span class="o">*/</span>
+<span class="c1"># undef  MRL_WCI</span>
+</pre></div>
+</div>
+</li>
+<li><p>Managing open boundaries (you can choose to close one of
+the boundaries, useful in coastal cases)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Open</span> <span class="n">Boundary</span> <span class="n">Conditions</span> <span class="o">*/</span>
+<span class="c1"># undef  TIDES</span>
+<span class="c1"># define OBC_EAST</span>
+<span class="c1"># define OBC_WEST</span>
+<span class="c1"># define OBC_NORTH</span>
+<span class="c1"># define OBC_SOUTH</span>
+</pre></div>
+</div>
+</li>
+<li><p>Activating applications</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Applications</span> <span class="o">*/</span>
+<span class="c1"># undef  BIOLOGY</span>
+<span class="c1"># undef  STATIONS</span>
+<span class="c1"># undef  PASSIVE_TRACER</span>
+<span class="c1"># undef  SUBSTANCE</span>
+<span class="c1"># undef  MUSTANG</span>
+<span class="c1"># undef  SEDIMENT</span>
+<span class="c1"># undef  BBL</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Stochastic</span> <span class="ow">and</span> <span class="n">Ensemble</span> <span class="o">*/</span>
+<span class="c1"># undef STOGEN</span>
+<span class="c1"># undef ENSEMBLE</span>
+</pre></div>
+</div>
+</li>
+<li><p>Then, you can set I/O options (XIOS server, netcdf 4 parallel option,
+NB: we will have a dedicated tutorial on XIOS)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">I</span><span class="o">/</span><span class="n">O</span> <span class="n">server</span> <span class="o">*/</span>
+<span class="c1"># undef  XIOS</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Custion</span> <span class="n">IO</span> <span class="o">*/</span>
+<span class="c1"># undef  FILLVAL</span>
+</pre></div>
+</div>
+</li>
+<li><p>Time reference setting:</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>By default no reference time is used, and time is referred to the beginning of
+the simulation only</p>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Calendar</span> <span class="o">*/</span>
+<span class="c1"># undef  USE_CALENDAR</span>
+</pre></div>
+</div>
+</li>
+<li><p>Defining a dedicated log file for CROCO standard output
+(default is undef but you can <code class="docutils literal notranslate"><span class="pre">define</span> <span class="pre">LOGFILE</span></code>
+to facilitate the reading of model output, particularly
+useful for coupled simulations)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">dedicated</span> <span class="n">croco</span><span class="o">.</span><span class="n">log</span> <span class="n">file</span> <span class="o">*/</span>
+<span class="c1"># undef  LOGFILE</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Then you have detailed settings (you can find a description of available
+cpp keys in <a class="reference internal" href="../model/model.appendices.cppdefs.h.html#cppdefs"><span class="std std-ref">cppdefs.h</span></a>).</p>
+<p>Let’s just highlight a few ones:</p>
+<ul>
+<li><p>In grid configuration</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Grid</span> <span class="n">configuration</span> <span class="o">*/</span>
+<span class="c1"># define CURVGRID</span>
+<span class="c1"># define SPHERICAL</span>
+<span class="c1"># define MASKING</span>
+<span class="c1"># undef  WET_DRY</span>
+<span class="c1"># define NEW_S_COORD</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>you should check that the vertical coordinate setting <code class="docutils literal notranslate"><span class="pre">NEW_S_COORD</span></code> is in
+adequation with your pre-processing setting (<code class="docutils literal notranslate"><span class="pre">vtransform=2</span></code> in <code class="docutils literal notranslate"><span class="pre">crocotools_param.m</span></code>).
+In croco_pytools, using <code class="docutils literal notranslate"><span class="pre">NEW_S_COORD</span></code> is mandatory.</p>
+</div>
+</li>
+<li><p>In surface forcing subsection:</p>
+<ul>
+<li><p>if you have prepared <code class="docutils literal notranslate"><span class="pre">croco_frc.nc</span></code> file (using <code class="docutils literal notranslate"><span class="pre">make_frc.m</span></code>)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Surface</span> <span class="n">Forcing</span> <span class="o">*/</span>
+<span class="c1"># undef BULK_FLUX</span>
+</pre></div>
+</div>
+</li>
+<li><p>if you have prepared <code class="docutils literal notranslate"><span class="pre">croco_blk.nc</span></code> file (using <code class="docutils literal notranslate"><span class="pre">make_blk.m</span></code>)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Surface</span> <span class="n">Forcing</span> <span class="o">*/</span>
+<span class="c1"># define BULK_FLUX</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Then, you have to set your lateral forcing according to your
+pre-processing as well:</p>
+<ul>
+<li><p>If you have prepared <code class="docutils literal notranslate"><span class="pre">croco_clm.nc</span></code> file (using <code class="docutils literal notranslate"><span class="pre">make_clim.m</span></code>)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Lateral</span> <span class="n">Forcing</span> <span class="o">*/</span>
+<span class="c1"># define CLIMATOLOGY</span>
+</pre></div>
+</div>
+<p>and</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># undef  FRC_BRY</span>
+</pre></div>
+</div>
+</li>
+<li><p>Or, if you have prepared <code class="docutils literal notranslate"><span class="pre">croco_bry.nc</span></code> file (using <code class="docutils literal notranslate"><span class="pre">make_bry.m</span></code>)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Lateral</span> <span class="n">Forcing</span> <span class="o">*/</span>
+<span class="c1"># undef CLIMATOLOGY</span>
+</pre></div>
+</div>
+<p>and</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># define FRC_BRY</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p>The other CPP-keys will be explored in other tutorials.</p>
+</li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="param-h">
+<h2><span class="section-number">8.2. </span>param.h<a class="headerlink" href="#param-h" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">param.h</span></code> is composed of the following sections:</p>
+<ul class="simple">
+<li><p>Dimensions of Physical Grid and array dimensions</p></li>
+<li><p>MPI related variables</p></li>
+<li><p>Number maximum of weights for the barotropic mode</p></li>
+<li><p>OA-Coupling, Tides, Wetting-Drying, Point sources, Floast, Stations</p></li>
+<li><p>Derived dimension parameters</p></li>
+<li><p>I/O : flag for type sigma vertical transformation</p></li>
+<li><p>Number of tracers</p></li>
+<li><p>Tracer identification indices</p></li>
+</ul>
+<p>Most of the time you only need to check/edit the 2 first sections:</p>
+<ol class="arabic">
+<li><p>Check the grid settings:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">integer</span><span class="p">,</span> <span class="n">parameter</span> <span class="p">::</span> <span class="n">LLm0</span> <span class="o">=</span> <span class="mi">41</span>
+<span class="n">integer</span><span class="p">,</span> <span class="n">parameter</span> <span class="p">::</span> <span class="n">MMm0</span> <span class="o">=</span> <span class="mi">42</span>
+<span class="n">integer</span><span class="p">,</span> <span class="n">parameter</span> <span class="p">::</span> <span class="n">N</span> <span class="o">=</span> <span class="mi">32</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>LLm0</strong>: Dimension (ghost points included) in the <span class="math notranslate nohighlight">\(\xi\)</span> direction.</p></li>
+<li><p><strong>MMm0</strong>: Dimension (ghost points included) in the <span class="math notranslate nohighlight">\(\eta\)</span> direction.</p></li>
+<li><p><strong>N</strong>: Number of <span class="math notranslate nohighlight">\(\rho\)</span>-vertical points, in the vertical grid.</p></li>
+</ul>
+</li>
+<li><p>Check and eventually edit the parallelization settings:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#ifdef MPI</span>
+  <span class="n">integer</span><span class="p">,</span> <span class="n">parameter</span> <span class="p">::</span> <span class="n">NP_XI</span> <span class="o">=</span> <span class="mi">1</span>
+  <span class="n">integer</span><span class="p">,</span> <span class="n">parameter</span> <span class="p">::</span> <span class="n">NP_ETA</span> <span class="o">=</span> <span class="mi">4</span>
+  <span class="n">integer</span><span class="p">,</span> <span class="n">parameter</span> <span class="p">::</span> <span class="n">NNODES</span> <span class="o">=</span> <span class="n">NP_XI</span><span class="o">*</span><span class="n">NP_ETA</span>
+  <span class="n">integer</span><span class="p">,</span> <span class="n">parameter</span> <span class="p">::</span> <span class="n">NPP</span> <span class="o">=</span> <span class="mi">1</span>
+  <span class="n">integer</span><span class="p">,</span> <span class="n">parameter</span> <span class="p">::</span> <span class="n">NSUB_X</span> <span class="o">=</span> <span class="mi">1</span>
+  <span class="n">integer</span><span class="p">,</span> <span class="n">parameter</span> <span class="p">::</span> <span class="n">NSUB_E</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="c1">#elif defined OPENMP</span>
+  <span class="n">integer</span><span class="p">,</span> <span class="n">parameter</span> <span class="p">::</span> <span class="n">NPP</span> <span class="o">=</span> <span class="mi">4</span>
+  <span class="n">integer</span><span class="p">,</span> <span class="n">parameter</span> <span class="p">::</span> <span class="n">NSUB_X</span> <span class="o">=</span> <span class="mi">1</span>
+  <span class="n">integer</span><span class="p">,</span> <span class="n">parameter</span> <span class="p">::</span> <span class="n">NSUB_E</span> <span class="o">=</span> <span class="n">NPP</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>In the case of OpenMP parallelization, NPP is the number of cpu used in the computation</p></li>
+<li><p>In the case of MPI parallelization, it is equal to to NNODES.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>MPI tiles should be at least 20x20 points.</p>
+</div>
+</li>
+</ol>
+</section>
+<section id="compilation-using-jobcomp">
+<span id="id1"></span><h2><span class="section-number">8.3. </span>Compilation using jobcomp<a class="headerlink" href="#compilation-using-jobcomp" title="Link to this heading">#</a></h2>
+<p>Now that your input files are set up, you can proceed to compilation.</p>
+<p>You have to copy the jobcomp script in your working directory.</p>
+<p>Here we assume that you have set a few environment variables for
+compilers and libraries. Here is an example with Intel compilers
+and a netcdf library located in $HOME/softs/netcdf. Adapt these
+to your own settings (in your .bashrc file):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># compilers</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">CC</span><span class="o">=</span>icc
+<span class="nb">export</span><span class="w"> </span><span class="nv">FC</span><span class="o">=</span>ifort
+<span class="nb">export</span><span class="w"> </span><span class="nv">F90</span><span class="o">=</span>ifort
+<span class="nb">export</span><span class="w"> </span><span class="nv">F77</span><span class="o">=</span>ifort
+<span class="nb">export</span><span class="w"> </span><span class="nv">MPIF90</span><span class="o">=</span>mpiifort
+
+<span class="c1"># netcdf library</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">NETCDF</span><span class="o">=</span><span class="nv">$HOME</span>/softs/netcdf
+<span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="nv">$NETCDF</span>/bin:<span class="si">${</span><span class="nv">PATH</span><span class="si">}</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span><span class="si">${</span><span class="nv">LD_LIBRARY_PATH</span><span class="si">}</span>:<span class="si">${</span><span class="nv">NETCDF</span><span class="si">}</span>/lib
+</pre></div>
+</div>
+<p>To use the jobcomp script, you can first explore the available option through :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./jobcomp<span class="w"> </span>-h
+</pre></div>
+</div>
+<p>Available option are :</p>
+<ul class="simple">
+<li><p>–src &lt;path&gt; : Specify the CROCO source directory (default: ../croco/OCEAN).</p></li>
+<li><p>–fc &lt;compiler&gt; : Specify the Fortran compiler (default: gfortran).
+Available = gfortran, ifort, ifc, nvfortran, pgfortran</p></li>
+<li><p>–mpif90 &lt;compiler&gt; : Specify the MPI Fortran compiler (default: mpif90).</p></li>
+<li><p>–fflags &lt;flags&gt; : Specify the compilation flags</p>
+<ul>
+<li><p>default: if fc=ifort or ifx : ‘-O2 -mcmodel=medium -fno-alias -i4 -r8 -fp-model precise’ .</p></li>
+<li><p>default: if fc=gfortran : ‘-O2 -mcmodel=medium -fdefault-real-8 -fdefault-double-8 -std=legacy’ .</p></li>
+<li><p>default: if fc=nvfortran or pgfortran : ‘-g -fast -r8 -i4 -mcmodel=medium -Mbackslash’ .</p></li>
+</ul>
+</li>
+<li><p>–jobs &lt;flags&gt; : Number of processes for compilation (default: 1).</p></li>
+<li><p>–netcdf-inc &lt;path&gt; : Specify the NetCDF include directory.
+(default: nf-config –includedir)</p></li>
+<li><p>–netcdf-lib &lt;path&gt; : Specify the NetCDF library directory.
+(default: nf-config –flibs)</p></li>
+<li><p>–xios-dir &lt;path&gt; : Specify the XIOS root directory. (default: $HOME/xios)</p></li>
+<li><p>–prism-dir &lt;path&gt; : Specify the OASIS-MCT root directory.
+(default: ../../../oasis3-mct/compile_oa3-mct)</p></li>
+</ul>
+<p>If you use default options, you can compile with :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./jobcomp<span class="w"> </span>&gt;<span class="w"> </span>jobcomp.log
+</pre></div>
+</div>
+<p>Or you can for example use ifort instead of gfortran :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./jobcomp<span class="w"> </span>--fc<span class="w"> </span>ifort<span class="w"> </span>--mpif90<span class="w"> </span>mpiifort<span class="w"> </span>&gt;<span class="w"> </span>jobcomp.log
+</pre></div>
+</div>
+<p>If compilation is successful, you should have a <code class="docutils literal notranslate"><span class="pre">croco</span></code> executable in your directory.</p>
+<p>You will also find a <code class="docutils literal notranslate"><span class="pre">Compile</span></code> directory containing the model source files:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">.F</span></code> files: original model source files that have been copied from <code class="docutils literal notranslate"><span class="pre">~/croco/croco/OCEAN</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_.f</span></code> files: pre-compiled files in which only parts defined by cpp-keys are kept</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.o</span></code> object files</p></li>
+</ul>
+</section>
+<section id="compilation-options">
+<h2><span class="section-number">8.4. </span>Compilation options<a class="headerlink" href="#compilation-options" title="Link to this heading">#</a></h2>
+<p>A very summarized information on compilation options is given here. For further details, search
+information on the web, or with your cluster assistance team. Useful informations can also be found
+on this page: <a class="reference external" href="http://www.idris.fr/jean-zay/cpu/jean-zay-cpu-comp_options.html">http://www.idris.fr/jean-zay/cpu/jean-zay-cpu-comp_options.html</a></p>
+<ul class="simple">
+<li><p>Optimization options:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">-O0</span></code>, <code class="docutils literal notranslate"><span class="pre">-O1</span></code>, <code class="docutils literal notranslate"><span class="pre">-O2</span></code>, <code class="docutils literal notranslate"><span class="pre">-O3</span></code>, <code class="docutils literal notranslate"><span class="pre">-fast</span></code> : optimization level. <code class="docutils literal notranslate"><span class="pre">-O0</span></code> is no optimization,
+use it for debug. <code class="docutils literal notranslate"><span class="pre">-O3</span></code> and <code class="docutils literal notranslate"><span class="pre">-fast</span></code> are more agressive optimization options that can lead
+to problems in reproducibility of your run (especially it is better to avoid -fast).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-xCORE-AVX2</span></code> : vectorization option, very agressive optimization =&gt; non-reproducibility of CROCO</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-fno-alias</span></code>, <code class="docutils literal notranslate"><span class="pre">-no-fma</span></code>, <code class="docutils literal notranslate"><span class="pre">-ip</span></code> : other optimization options, commonly used</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-ftz</span></code>: set to 0 denormal very small numbers. It is set by default
+with <code class="docutils literal notranslate"><span class="pre">-O1</span></code>, <code class="docutils literal notranslate"><span class="pre">-O2</span></code>, <code class="docutils literal notranslate"><span class="pre">-O3</span></code> (can be a problem in calculation precision)</p></li>
+</ul>
+</li>
+<li><p>Debug options:
+<code class="docutils literal notranslate"><span class="pre">-O0</span> <span class="pre">-g</span> <span class="pre">-debug</span> <span class="pre">-fpe-all=0</span> <span class="pre">-no-ftz</span> <span class="pre">-traceback</span> <span class="pre">-check</span> <span class="pre">all</span> <span class="pre">-fbacktrace</span> <span class="pre">-fbounds-check</span> <span class="pre">-finit-real=nan</span> <span class="pre">-finit-integer=8888</span></code></p></li>
+<li><p>Precision and writing options:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">-fp-model</span> <span class="pre">precise</span></code>: important to have good precision and reproducibility of your calculations</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-assume</span> <span class="pre">byterecl</span></code>: way of writing: byte instead of bit</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-convert</span> <span class="pre">big_endian</span></code>: way of writing binaries (important for avoiding huge negative numbers)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-i4</span></code>, -r8``: way of writing integers and reals (important also for reproducibility between different clusters)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-72</span></code>: specifies that  the statement field of each fixed-form source line ends at column 72.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-mcmodel=medium</span> <span class="pre">-shared-intel</span></code> : do not limit memory to 2Go for data (useful for writing large output files)</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="tips-in-case-of-errors-during-compilation">
+<h2><span class="section-number">8.5. </span>Tips in case of errors during compilation<a class="headerlink" href="#tips-in-case-of-errors-during-compilation" title="Link to this heading">#</a></h2>
+<p>In case of strange errors during compilation (<em>e.g.</em> “catastrophic error:
+could not find …”), try one of these solutions:</p>
+<ul class="simple">
+<li><p>check your home space is not full ;-)</p></li>
+<li><p>check your paths to compilers and libraries (especially Netcdf library)</p></li>
+<li><p>check that you have the good permissions, and check that your executable files
+(configure, make…) do are executable</p></li>
+<li><p>check that your shell scripts headers are correct or add them if
+necessary (<em>e.g.</em> for bash: <code class="docutils literal notranslate"><span class="pre">#!/bin/bash</span></code>)</p></li>
+<li><p>try to exit/log out the machine, log in back, clean and restart compilation</p></li>
+</ul>
+<p>Errors and tips related to netcdf library:</p>
+<ul>
+<li><p>with netcdf 4.3.3.1: need to add the following compilation flag for all models:  <code class="docutils literal notranslate"><span class="pre">-mt_mpi</span></code></p>
+<p>The error associated to a missing <code class="docutils literal notranslate"><span class="pre">-mt_mpi</span></code> flag is of this
+type: “ /opt/intel//impi/4.1.1.036/intel64/lib/libmpi_mt.so.4:
+could not read symbols: Bad value “</p>
+</li>
+<li><p>with netcdf 4.1.3: do NOT add <code class="docutils literal notranslate"><span class="pre">-mt_mpi</span></code> flag</p></li>
+<li><p>with netcdf4, need to place hdf5 library path in your environment:</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>export LD_LIBRARY_PATH=YOUR_HDF5_DIR/lib:$LD_LIBRARY_PATH
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>with netcdf 4, if you use the library splitted in 2: C part and Fortran part,
+you need to place links to C library before links to Fortran library and need
+to put both path in this same order in your LD_LIBRARY_PATH</p></li>
+</ul>
+<p>In case of ‘segmentation fault’ error:</p>
+<ul class="simple">
+<li><p>try  to allocate more memory with “unlimited -s unlimited”</p></li>
+<li><p>try to launch the compilation as a job (batch) with more allocated memory</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tutos.06.prepro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">7. </span>Preprocessing</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tutos.08.run.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">9. </span>Running the model</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cppdefs-h">8.1. cppdefs.h</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#param-h">8.2. param.h</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compilation-using-jobcomp">8.3. Compilation using jobcomp</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compilation-options">8.4. Compilation options</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tips-in-case-of-errors-during-compilation">8.5. Tips in case of errors during compilation</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

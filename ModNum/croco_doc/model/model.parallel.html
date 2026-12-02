@@ -1,0 +1,925 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6. Parallelisation &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=32e37178"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'model/model.parallel';</script>
+    <link rel="icon" href="../_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="7. Atmospheric Surface Boundary Layer" href="model.forcing.html" />
+    <link rel="prev" title="5.3. Bottom friction" href="model.parametrizations.friction.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../model.html">Model Documentation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.numerics.html">4. Numerics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.timestepping.html">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.river.html">9. Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.tide.html">10. Tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.stogen.html">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.obst.html">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.coupling.html">15. Coupling CROCO with other models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.codechart.html">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.diag.html">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.test.html">17. Testing CROCO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.bench.html">17.1. Test Script</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.test_cases.html">17.2. Review of test cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sediment.html">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.appendices.html">18. Appendices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.cppdefs.h.html">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutos.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.07.compil.html">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.17.NBQ.html">16. NBQ Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.17.NBQ1.html">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.html">17. Coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/model/model.parallel.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Parallelisation</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parallel-strategy-overview">6.1. Parallel strategy overview</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmp-define-openmp">6.1.1. OpenMP (<code class="docutils literal notranslate"><span class="pre">#define</span> <span class="pre">OPENMP</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mpi-define-mpi">6.1.2. MPI (<code class="docutils literal notranslate"><span class="pre">#define</span> <span class="pre">MPI</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variable-placement-for-staggered-grids">6.2. Variable placement for staggered grids</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loops-and-indexes-for-staggered-grids">6.3. Loops and indexes for staggered grids</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#parallel-sequential-correspondence">6.3.1. Parallel/sequential correspondence:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decomposition">6.3.2. Decomposition:</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#halo-layer-exchanges">6.4. Halo layer exchanges</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dealing-with-outputs">6.5. Dealing with outputs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-with-gpu">6.6. Run with GPU</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#general-implementation">6.6.1. General implementation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-directives">6.6.2. Data directives</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#d-loop-tunning-with-preprocessing-by-compilation">6.6.3. 3D loop tunning with preprocessing by compilation</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="parallelisation">
+<h1><span class="section-number">6. </span>Parallelisation<a class="headerlink" href="#parallelisation" title="Link to this heading">#</a></h1>
+<p>CROCO has been designed to be optimized on both shared and distributed memory parallel computer
+architectures. Parallelization is done by two dimensional sub-domains partitioning. Multiple
+sub-domains can be assigned to each processor in order to optimize the use of processor cache
+memory. This allow super-linear scaling when performance growth even faster than the number of CPUs.</p>
+<p><strong>Related CPP options:</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>OPENMP</p></td>
+<td><p>Activate OpenMP parallelization protocol</p></td>
+</tr>
+<tr class="row-even"><td><p>MPI</p></td>
+<td><p>Activate MPI parallelization protocol</p></td>
+</tr>
+<tr class="row-odd"><td><p>OPENACC</p></td>
+<td><p>Activate GPU computation protocol</p></td>
+</tr>
+<tr class="row-even"><td><p>MPI_NOLAND</p></td>
+<td><p>No computation on land only CPUs (needs preprocessing)</p></td>
+</tr>
+<tr class="row-odd"><td><p>PARALLEL_FILES</p></td>
+<td><p>Output one file per CPU</p></td>
+</tr>
+<tr class="row-even"><td><p>NC4_PAR</p></td>
+<td><p>Use NetCDF4 capabilities</p></td>
+</tr>
+<tr class="row-odd"><td><p>XIOS</p></td>
+<td><p>Dedicated CPU for output (needs XIOS installed)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Preselected options:</em></p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="cp"># undef MPI</span>
+<span class="cp"># undef OPENMP</span>
+<span class="cp"># undef MPI_NOLAND</span>
+<span class="cp"># undef PARALLEL_FILES</span>
+<span class="cp"># undef NC4_PAR</span>
+<span class="cp"># undef XIOS</span>
+</pre></div>
+</div>
+<section id="parallel-strategy-overview">
+<h2><span class="section-number">6.1. </span>Parallel strategy overview<a class="headerlink" href="#parallel-strategy-overview" title="Link to this heading">#</a></h2>
+<p>Two kinds of parallelism are currently supported by CROCO: MPI (distributed memory) or OpenMP (shared memory).</p>
+<p>CROCO doesn’t currently support MPI+OpenMP hybrid parallelisation: use of cpp keys <code class="docutils literal notranslate"><span class="pre">MPI</span></code> or <code class="docutils literal notranslate"><span class="pre">OPENMP</span></code> is exclusive.</p>
+<section id="openmp-define-openmp">
+<h3><span class="section-number">6.1.1. </span>OpenMP (<code class="docutils literal notranslate"><span class="pre">#define</span> <span class="pre">OPENMP</span></code>)<a class="headerlink" href="#openmp-define-openmp" title="Link to this heading">#</a></h3>
+<img alt="../_images/parallel_openmp.png" src="../_images/parallel_openmp.png" />
+<p><strong>Variables in param.h:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NPP</span></code>: a number of threads</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NSUB_X</span></code>: number of tiles in XI direction</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NSUB_E</span></code>: number of threads in ETA direction</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">NSUB_X</span></code> x <code class="docutils literal notranslate"><span class="pre">NSUB_E</span></code> has to be a multiple of <code class="docutils literal notranslate"><span class="pre">NPP</span></code>. Most of the time, we set <code class="docutils literal notranslate"><span class="pre">NPP=NSUB_X*NSUB_E</span></code></p>
+<p><strong>Example 1:</strong></p>
+<p>One node with 8 cores:
+NPP=8, NSUB_X=2, NSUB_E=4</p>
+<img alt="../_images/parallel_openmp_example1.png" src="../_images/parallel_openmp_example1.png" />
+<p>Each thread computes <strong>one</strong> sub-domain.</p>
+<p><strong>Example 2:</strong></p>
+<p>Still one node with 8 cores:
+NPP=8, NSUB_X=2, NSUB_E=8</p>
+<img alt="../_images/parallel_openmp_example2.png" src="../_images/parallel_openmp_example2.png" />
+<p>Each thread computes <strong>two</strong> sub-domains.</p>
+<p><strong>Code structure</strong></p>
+<ul class="simple">
+<li><p>OpenMP is <strong>NOT</strong> implemented at loop level</p></li>
+<li><p>but uses a domain decomposition (similar to MPI) with parallel region</p></li>
+<li><p>use of <em>First touch initialisation</em> so working arrays are attached to the same thread</p></li>
+<li><p>working arrays have the size of the sub-domain only</p></li>
+</ul>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../_images/parallel_openmp_region1.png"><img alt="../_images/parallel_openmp_region1.png" src="../_images/parallel_openmp_region1.png" style="width: 334.5px; height: 82.0px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Example of a parallel region</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="../_images/parallel_openmp_region2.png"><img alt="../_images/parallel_openmp_region2.png" src="../_images/parallel_openmp_region2.png" style="width: 518.0px; height: 326.0px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Inside a parallel region</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Here Compute_1 and Compute2 can’t write on the same index of a global array.</p>
+</section>
+<section id="mpi-define-mpi">
+<h3><span class="section-number">6.1.2. </span>MPI (<code class="docutils literal notranslate"><span class="pre">#define</span> <span class="pre">MPI</span></code>)<a class="headerlink" href="#mpi-define-mpi" title="Link to this heading">#</a></h3>
+<p><strong>Variables in param.h:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NP_XI</span></code>: decompostion in XI direction</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NP_ETA</span></code>: decomposition in ETA direction</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NNODES</span></code>: number of cores (=``NP_XI*NP_ETA``, except with <code class="docutils literal notranslate"><span class="pre">MPI_NOLAND</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NPP</span> <span class="pre">=</span> <span class="pre">1</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NSUB_X</span></code> and <code class="docutils literal notranslate"><span class="pre">NSUB_ETA</span></code>, number of sub-tiles (almost always =1)</p></li>
+</ul>
+<a class="reference internal image-reference" href="../_images/parallel_mpi.png"><img alt="../_images/parallel_mpi.png" src="../_images/parallel_mpi.png" style="width: 534.6px; height: 337.26px;" />
+</a>
+<p><strong>Example 1:</strong></p>
+<p>8 cores:</p>
+<ul class="simple">
+<li><p>NP_XI=2, NP_ETA=4, NNODES=8</p></li>
+<li><p>NPP=1, NSUB_X=1, NSUB_E=1</p></li>
+</ul>
+<a class="reference internal image-reference" href="../_images/parallel_mpi_example1.png"><img alt="../_images/parallel_mpi_example1.png" src="../_images/parallel_mpi_example1.png" style="width: 402.0px; height: 255.5px;" />
+</a>
+<p><strong>Example 2:</strong></p>
+<p>8 cores:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NP_XI=2</span></code>, <code class="docutils literal notranslate"><span class="pre">NP_ETA=4</span></code>, <code class="docutils literal notranslate"><span class="pre">NNODES=8</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NPP=1</span></code>, <code class="docutils literal notranslate"><span class="pre">NSUB_X=1</span></code>, <code class="docutils literal notranslate"><span class="pre">NSUB_ETA=2</span></code></p></li>
+</ul>
+<a class="reference internal image-reference" href="../_images/parallel_mpi_example2.png"><img alt="../_images/parallel_mpi_example2.png" src="../_images/parallel_mpi_example2.png" style="width: 402.0px; height: 255.5px;" />
+</a>
+</section>
+</section>
+<section id="variable-placement-for-staggered-grids">
+<span id="parallel-staggered-grid"></span><h2><span class="section-number">6.2. </span>Variable placement for staggered grids<a class="headerlink" href="#variable-placement-for-staggered-grids" title="Link to this heading">#</a></h2>
+<p>We are working on a staggered grid.</p>
+<p>For the barotropic solver, there are 3 different grid points where the variables are stored:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">RHO</span></code>: This variable is “centered” at each grid cell.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">U</span></code>: This variable is at the left/right edge of the grid cell.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">V</span></code>: This variable is at the top/bottom edge of the grid cell</p></li>
+</ul>
+</section>
+<section id="loops-and-indexes-for-staggered-grids">
+<h2><span class="section-number">6.3. </span>Loops and indexes for staggered grids<a class="headerlink" href="#loops-and-indexes-for-staggered-grids" title="Link to this heading">#</a></h2>
+<section id="parallel-sequential-correspondence">
+<h3><span class="section-number">6.3.1. </span>Parallel/sequential correspondence:<a class="headerlink" href="#parallel-sequential-correspondence" title="Link to this heading">#</a></h3>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../_images/parallel_local_global.png"><img alt="../_images/parallel_local_global.png" src="../_images/parallel_local_global.png" style="width: 804.5px; height: 430.0px;" />
+</a>
+</figure>
+<p>The top image depicts a decomposition of the domain into 2 sub-domains.</p>
+<p>The bottom image shows the indices for the total (sequential) domain.</p>
+</section>
+<section id="decomposition">
+<h3><span class="section-number">6.3.2. </span>Decomposition:<a class="headerlink" href="#decomposition" title="Link to this heading">#</a></h3>
+<p>Example : 2 MPI domains, with 2 sub-domains for each MPI rank (with or without OpenMP)</p>
+<a class="reference internal image-reference" href="../_images/parallel_mpi_decomp.png"><img alt="../_images/parallel_mpi_decomp.png" src="../_images/parallel_mpi_decomp.png" style="width: 801.0px; height: 210.0px;" />
+</a>
+<p><code class="docutils literal notranslate"><span class="pre">Istr</span></code>, <code class="docutils literal notranslate"><span class="pre">Iend</span></code> are the limits of the sub-domains (without overlap).
+They are calculated at the beginning of the subroutine by including</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../_images/parallel_mpi_routine.png"><img alt="../_images/parallel_mpi_routine.png" src="../_images/parallel_mpi_routine.png" style="width: 489.0px; height: 224.5px;" />
+</a>
+</figure>
+<p>Computation of <code class="docutils literal notranslate"><span class="pre">Istr</span></code>, <code class="docutils literal notranslate"><span class="pre">Iend</span></code> and use of working arrays.</p>
+</section>
+</section>
+<section id="halo-layer-exchanges">
+<h2><span class="section-number">6.4. </span>Halo layer exchanges<a class="headerlink" href="#halo-layer-exchanges" title="Link to this heading">#</a></h2>
+<p>CROCO makes use 2 or 3 ghost cells depending on the chosen numerical schemes.</p>
+<a class="reference internal image-reference" href="../_images/parallel_mpi_exchange1.png"><img alt="../_images/parallel_mpi_exchange1.png" src="../_images/parallel_mpi_exchange1.png" style="width: 783.5px; height: 326.5px;" />
+</a>
+<p>In the example above (2 ghosts cells), for correct exchanges, after computation:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\eta\)</span> has to be valid on <code class="docutils literal notranslate"><span class="pre">(1:Iend)</span></code></p></li>
+<li><p><span class="math notranslate nohighlight">\(u\)</span> has to be valid on <code class="docutils literal notranslate"><span class="pre">(1:Iend)</span></code> except on the left domain <code class="docutils literal notranslate"><span class="pre">(2:Iend)</span></code></p></li>
+</ul>
+</div></blockquote>
+<a class="reference internal image-reference" href="../_images/parallel_mpi_index.png"><img alt="../_images/parallel_mpi_index.png" src="../_images/parallel_mpi_index.png" style="width: 834.5px; height: 125.0px;" />
+</a>
+<p><code class="docutils literal notranslate"><span class="pre">IstrU</span></code> is the lower limit of validity of the <code class="docutils literal notranslate"><span class="pre">U</span></code> points.</p>
+<p>Computation of auxiliary indexes is done by including a file:</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="k">subroutine </span><span class="n">step2D_FB_tile</span><span class="w"> </span><span class="p">(</span><span class="n">Istr</span><span class="p">,</span><span class="w"> </span><span class="n">Iend</span><span class="p">,</span><span class="w"> </span><span class="n">Jstr</span><span class="p">,</span><span class="w"> </span><span class="n">Jend</span><span class="p">,</span><span class="w"> </span><span class="n">zeta_new</span><span class="p">,</span><span class="w"> </span><span class="p">...</span>
+<span class="p">...</span>
+<span class="cp">#include "compute_auxiliary_bounds.h"   ! Compute IstrU, IstrR</span>
+</pre></div>
+</div>
+</section>
+<section id="dealing-with-outputs">
+<h2><span class="section-number">6.5. </span>Dealing with outputs<a class="headerlink" href="#dealing-with-outputs" title="Link to this heading">#</a></h2>
+<p>By default, with MPI activated input and output files are treated in a
+pseudo-sequential way, and one NetCDFfile corresponds to the whole domain.
+This has drawbacks when using a large number of computational cores, since each
+core is writing its part of the domain sequentially, the time dedicated to outputs
+increase with the number of cores. Three alternatives are implemented within CROCO.</p>
+<p><strong>Splited files (#define PARALLEL_FILES)</strong></p>
+<p>In this case, each core is writing its part only of the domain in separated files
+(one per MPI domain). This writing is performed concurrently. One other advantage is
+to avoid the creation of huge output files. The domain related output files can be
+recombined using ncjoin utility (in fortran) compiled in the same time than CROCO.
+Note that in this case, input files have to be splited as well, using partit utility.</p>
+<p><strong>Parallel NetCDF(#define NC4PAR)</strong></p>
+<p>This option requires NetcDF4 verion, installed with parallel capabilities. All cores
+are writing concurrently but in the same time.</p>
+<p><strong>IO server (#define XIOS)</strong></p>
+<p>XIOS is an external IO server interfaced with CROCO. Informations about use and
+installation can be found there <a class="reference external" href="https://forge.ipsl.jussieu.fr/ioserver">https://forge.ipsl.jussieu.fr/ioserver</a>. In this case,
+output variables are defined in .xml files. See also the Diagnostics chapter.</p>
+</section>
+<section id="run-with-gpu">
+<h2><span class="section-number">6.6. </span>Run with GPU<a class="headerlink" href="#run-with-gpu" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>OpenACC directive-based approach is the most appropriate method to develop the
+GPU version of croco. Low development cost, a single program repository can be
+shared by CPU and GPU. Similar to OpenMP style which is familiar to many users.
+An openacc compiler compatible is necessary : only nvfortran, and old pgi have
+been tested.</p></li>
+<li><p>To run croco on GPUs, the key OPENACC as to be set in the cppdefs.h file. With
+MPI, all the mpi process are dispatch over the GPUs. Effiency is better with
+one or two mpi by GPU card.</p></li>
+</ul>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="cp">#define OPENACC</span>
+</pre></div>
+</div>
+<section id="general-implementation">
+<h3><span class="section-number">6.6.1. </span>General implementation<a class="headerlink" href="#general-implementation" title="Link to this heading">#</a></h3>
+<p>Implementation is done by inserting basic OpenACC directives :</p>
+<ul class="simple">
+<li><p>Kernels or parallel directives : Basically, inserted into the outermost of nested loops</p></li>
+<li><p>Loop independent/seq directives : Inserted according to the loop algorithms</p></li>
+</ul>
+<p>No quantitative configurations for GPU threads are specified.
+Gang or vector clauses are not applied, leaving it to the compiler’s decision.</p>
+<p>Exemple from <code class="docutils literal notranslate"><span class="pre">pre_step3.F</span></code></p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="c">!$acc kernels if(compute_on_device) default(present)</span>
+<span class="c">!$acc end kernels</span>
+<span class="c">!$acc parallel loop if(compute_on_device) default(present)</span>
+</pre></div>
+</div>
+</section>
+<section id="data-directives">
+<h3><span class="section-number">6.6.2. </span>Data directives<a class="headerlink" href="#data-directives" title="Link to this heading">#</a></h3>
+<p>Remove redundant data transfer between CPU and GPU.
+There is one main copy data to device, on copy-back before output.
+The file copy_to_devices.h do this job.</p>
+<p>Python script <code class="docutils literal notranslate"><span class="pre">common2device.py</span></code> generate the file <code class="docutils literal notranslate"><span class="pre">copy_to_devices.h</span></code>
+and have to be rerun when <code class="docutils literal notranslate"><span class="pre">*.h</span></code> files are modified.</p>
+</section>
+<section id="d-loop-tunning-with-preprocessing-by-compilation">
+<h3><span class="section-number">6.6.3. </span>3D loop tunning with preprocessing by compilation<a class="headerlink" href="#d-loop-tunning-with-preprocessing-by-compilation" title="Link to this heading">#</a></h3>
+<p>For GPU efficiency some 3D loops have to be reordered or variable expand.
+This is done by en additional preprocesing (in python). And it’s added in jobcomp compilation procedure. Two kind of transformations, first one transforms  2D variables internal to loops in 3D variables. Second restructures loop with z dependencies.</p>
+<p>Example 1:</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="cp">#   if defined OPENACC</span>
+<span class="w">        </span><span class="n">DOEXTEND</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="n">N</span><span class="p">,</span><span class="n">FX</span><span class="p">,</span><span class="n">FE</span><span class="p">,</span><span class="n">WORK</span><span class="p">)</span>
+<span class="cp">#   endif</span>
+<span class="p">...</span><span class="w"> </span><span class="n">FX</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="n">will</span><span class="w"> </span><span class="n">become</span><span class="w"> </span><span class="n">FX_3D</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="w">  </span><span class="p">(</span><span class="n">FE_3D</span><span class="p">,</span><span class="w"> </span><span class="n">WORK_3D</span><span class="w"> </span><span class="p">)</span>
+<span class="cp">#   if defined OPENACC</span>
+<span class="w">        </span><span class="n">ENDDOEXTEND</span>
+<span class="cp">#   endif</span>
+</pre></div>
+</div>
+<p>Example 2:</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="n">DOLOOP2D</span><span class="p">(</span><span class="n">Istr</span><span class="p">,</span><span class="n">Iend</span><span class="p">,</span><span class="n">Jstr</span><span class="p">,</span><span class="n">Jend</span><span class="p">)</span>
+<span class="w">    </span><span class="k">do </span><span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">N</span>
+<span class="w">      </span><span class="k">do </span><span class="n">i</span><span class="o">=</span><span class="n">Istr</span><span class="p">,</span><span class="n">Iend</span>
+<span class="w">         </span><span class="n">DC</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="o">=</span><span class="mf">1.</span><span class="o">/</span><span class="n">Hz_half</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)</span>
+<span class="w">      </span><span class="k">enddo</span>
+<span class="k">    enddo</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="n">ENDDOLOOP2D</span>
+</pre></div>
+</div>
+<p>Become in CPU version:</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="c">!$acc kernels if(compute_on_device) default(present)</span>
+<span class="c">!$acc loop private( DC, FC, CF)</span>
+<span class="w">    </span><span class="k">do </span><span class="n">j</span><span class="o">=</span><span class="n">Jstr</span><span class="p">,</span><span class="n">Jend</span>
+<span class="w">    </span><span class="k">do </span><span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">N</span>
+<span class="w">      </span><span class="k">do </span><span class="n">i</span><span class="o">=</span><span class="n">Istr</span><span class="p">,</span><span class="n">Iend</span>
+<span class="w">         </span><span class="n">DC</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">k</span><span class="p">)</span><span class="o">=</span><span class="mf">1.D0</span><span class="o">/</span><span class="n">Hz_half</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)</span>
+<span class="w">      </span><span class="k">enddo</span>
+<span class="k">    enddo</span>
+<span class="k">    do </span><span class="n">i</span><span class="o">=</span><span class="n">Istr</span><span class="p">,</span><span class="n">Iend</span>
+<span class="w">       </span><span class="n">DC</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span><span class="o">=</span><span class="n">cdt</span><span class="o">*</span><span class="n">pn</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">)</span><span class="o">*</span><span class="n">pm</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">)</span>
+<span class="w">    </span><span class="k">enddo</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="w">    </span><span class="k">enddo</span>
+</pre></div>
+</div>
+<p>And become in GPU version :</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="c">!$acc kernels if(compute_on_device) default(present)</span>
+<span class="w">  </span><span class="k">DO </span><span class="n">j</span><span class="o">=</span><span class="n">Jstr</span><span class="p">,</span><span class="n">Jend</span>
+<span class="c">!$acc loop private(DC1D,CF1D,FC1D) vector</span>
+<span class="w">    </span><span class="k">DO </span><span class="n">i</span><span class="o">=</span><span class="n">Istr</span><span class="p">,</span><span class="n">Iend</span>
+<span class="w">    </span><span class="k">do </span><span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">N</span>
+<span class="w">         </span><span class="n">DC1D</span><span class="p">(</span><span class="n">k</span><span class="p">)</span><span class="o">=</span><span class="mf">1.D0</span><span class="o">/</span><span class="n">Hz_half</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">,</span><span class="n">k</span><span class="p">)</span>
+<span class="w">    </span><span class="k">enddo</span>
+<span class="k">       </span><span class="n">DC1D</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">=</span><span class="n">cdt</span><span class="o">*</span><span class="n">pn</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">)</span><span class="o">*</span><span class="n">pm</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">)</span>
+<span class="w">    </span><span class="k">ENDDO</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="w">  </span><span class="k">ENDDO</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="model.parametrizations.friction.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">5.3. </span>Bottom friction</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="model.forcing.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">7. </span>Atmospheric Surface Boundary Layer</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parallel-strategy-overview">6.1. Parallel strategy overview</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openmp-define-openmp">6.1.1. OpenMP (<code class="docutils literal notranslate"><span class="pre">#define</span> <span class="pre">OPENMP</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mpi-define-mpi">6.1.2. MPI (<code class="docutils literal notranslate"><span class="pre">#define</span> <span class="pre">MPI</span></code>)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#variable-placement-for-staggered-grids">6.2. Variable placement for staggered grids</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loops-and-indexes-for-staggered-grids">6.3. Loops and indexes for staggered grids</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#parallel-sequential-correspondence">6.3.1. Parallel/sequential correspondence:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decomposition">6.3.2. Decomposition:</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#halo-layer-exchanges">6.4. Halo layer exchanges</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dealing-with-outputs">6.5. Dealing with outputs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#run-with-gpu">6.6. Run with GPU</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#general-implementation">6.6.1. General implementation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-directives">6.6.2. Data directives</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#d-loop-tunning-with-preprocessing-by-compilation">6.6.3. 3D loop tunning with preprocessing by compilation</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

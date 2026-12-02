@@ -1,0 +1,993 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>11. Ensemble simulations and Stochastic processes &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=32e37178"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'model/model.stogen';</script>
+    <link rel="icon" href="../_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="12. Wavemaker" href="model.wavemaker.html" />
+    <link rel="prev" title="10. Tides" href="model.tide.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../model.html">Model Documentation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.numerics.html">4. Numerics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.timestepping.html">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.parallel.html">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.river.html">9. Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.tide.html">10. Tides</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.obst.html">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.coupling.html">15. Coupling CROCO with other models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.codechart.html">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.diag.html">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.test.html">17. Testing CROCO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.bench.html">17.1. Test Script</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.test_cases.html">17.2. Review of test cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sediment.html">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.appendices.html">18. Appendices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.cppdefs.h.html">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutos.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.07.compil.html">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.17.NBQ.html">16. NBQ Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.17.NBQ1.html">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.html">17. Coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/model/model.stogen.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Ensemble simulations and Stochastic processes</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stogen-presentation">11.1. STOGEN presentation</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#space-correlation">11.1.1. Space correlation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-correlation">11.1.2. Time correlation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#marginal-distribution">11.1.3. Marginal distribution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#random-number-generator">11.1.4. Random number generator</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stogen-code-description">11.2. STOGEN code description</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stochastic-modules">11.2.1. Stochastic modules</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interface-with-croco">11.2.2. Interface with CROCO</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stochastic-parameterizations-in-croco">11.2.3. Stochastic parameterizations in CROCO</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ensemble-code-description">11.3. ENSEMBLE code description</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parameters-of-the-stochastic-fields">11.4. Parameters of the stochastic fields</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="ensemble-simulations-and-stochastic-processes">
+<h1><span class="section-number">11. </span>Ensemble simulations and Stochastic processes<a class="headerlink" href="#ensemble-simulations-and-stochastic-processes" title="Link to this heading">#</a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">croco/STOGEN</span></code> source directory contains modules to introduce stochastic
+parameterizations in CROCO (based on the original tool described in
+<span id="id1">Brankart <em>et al.</em> [<a class="reference internal" href="../ref.html#id147" title="J-M Brankart, Guillem Candille, F Garnier, C Calone, A Melet, P-A Bouttier, Pierre Brasseur, and J Verron. A generic approach to explicit simulation of uncertainty in the nemo ocean model. Geoscientific Model Development, 8(5):1285–1297, 2015.">2015</a>]</span>, and available at <a class="github reference external" href="https://github.com/brankart/stogen.git">brankart/stogen.git</a>).</p>
+<p>It includes the modules to generate stochastic processes with the required
+statistical properties, the interface with CROCO, and the stochastic
+parameterizations (described below in the <a class="reference internal" href="#stogen-description"><span class="std std-ref">STOGEN code description</span></a> section).</p>
+<p>To use the ensemble and stochastic modules in CROCO, define the following
+CPP keys in <strong>cppdefs.h</strong>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p>STOGEN</p></td>
+<td><p>Activate the option to generate stochastic processes</p></td>
+</tr>
+<tr class="row-even"><td><p>ENSEMBLE</p></td>
+<td><p>Activate the option to generate parallel ensemble simulations</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Deactivating these keys remove all ensemble and stochastic features.</p>
+<p>Verify that the namelist file <code class="docutils literal notranslate"><span class="pre">namelist_sto</span></code> is copied in the running directory (from the <code class="docutils literal notranslate"><span class="pre">croco/STOGEN</span></code> source directory).</p>
+<p>Edit <strong>namelist_sto</strong> to modify the parameters of the stochastic fields (<a class="reference internal" href="#stochastic-parameters"><span class="std std-ref">see below</span></a>).</p>
+<p>The module can be used with (or without) MPI, but not yet with OpenMP.</p>
+<section id="stogen-presentation">
+<h2><span class="section-number">11.1. </span>STOGEN presentation<a class="headerlink" href="#stogen-presentation" title="Link to this heading">#</a></h2>
+<p>This tool generate maps of stochastic processes to pertubate various model
+parameters or variables:</p>
+<ul class="simple">
+<li><p>with various space and time correlation structures,</p></li>
+<li><p>with various marginal probability distributions (at a given time and
+location).</p></li>
+</ul>
+<section id="space-correlation">
+<h3><span class="section-number">11.1.1. </span>Space correlation<a class="headerlink" href="#space-correlation" title="Link to this heading">#</a></h3>
+<p>Spatial correlation can be obtained by any of the following algorithms:</p>
+<ul class="simple">
+<li><p>the recursive application of a diffusion operator on a white noise (more
+efficient for short-range correlation spatial scales), in module <code class="docutils literal notranslate"><span class="pre">stodiff</span></code>,</p></li>
+<li><p>the convolution of a white noise with a filtering kernel, with a
+Quasi Monte Carlo approximation of the convolution integral (more efficient
+for long-range correlation spatial scales), in module <code class="docutils literal notranslate"><span class="pre">stokernel</span></code>.</p></li>
+</ul>
+<p>Other algorithms can easily be introduced in the code as a new possible option
+(in routine <code class="docutils literal notranslate"><span class="pre">sto_new_2d</span></code> in module <code class="docutils literal notranslate"><span class="pre">stopar</span></code>).</p>
+</section>
+<section id="time-correlation">
+<h3><span class="section-number">11.1.2. </span>Time correlation<a class="headerlink" href="#time-correlation" title="Link to this heading">#</a></h3>
+<p>Time correlation is obtained by autoregressive processes (in module <code class="docutils literal notranslate"><span class="pre">stopar</span></code>):</p>
+<ul class="simple">
+<li><p>a new map of spatially correlated noise is used to feed the autoregressive
+equation at each time step,</p></li>
+<li><p>different time correlation spectras can be produced by using autoregressive
+processes of various orders (the higher the order, the smoother the process),</p></li>
+<li><p>for long correlation time scales (as compared to time step) the process can
+be only updated every n time steps, and then interpolated in time in between.
+This can save a substantial computation time if the generation of the
+spatially correlated random noise is expensive.</p></li>
+</ul>
+<p>In the current version, only a linear time interpolation is available, but the
+code allows for storing an arbitrary number of time slices in memory to allow
+for higher order interpolation schemes.</p>
+</section>
+<section id="marginal-distribution">
+<h3><span class="section-number">11.1.3. </span>Marginal distribution<a class="headerlink" href="#marginal-distribution" title="Link to this heading">#</a></h3>
+<p>By default, the marginal distribution of the stochastic fields is a normal
+distribution (with zero mean and unit standard deviation). Other distributions
+can be obtained by applying a transformation to the reference normal processes
+(in module <code class="docutils literal notranslate"><span class="pre">stomarginal</span></code>), including:</p>
+<ul class="simple">
+<li><p>a bounded normal distribution: all values outside the bound are reset to the
+bound,</p></li>
+<li><p>a wrapped normal distribution, which is useful for cyclic variables
+(like angles),</p></li>
+<li><p>a lognormal distribution, which is useful where positive random numbers are
+requested,</p></li>
+<li><p>a bounded distribution in a given interval, which is here obtained by a
+transformation by the arctangent function.</p></li>
+</ul>
+<p>New options can easily be included.</p>
+</section>
+<section id="random-number-generator">
+<h3><span class="section-number">11.1.4. </span>Random number generator<a class="headerlink" href="#random-number-generator" title="Link to this heading">#</a></h3>
+<p>The code includes three random number generators (shr3, kiss32, and kiss64)
+and two algorithms to transform the integer pseudo-random sequence into
+Gaussian numbers (the polar method and the ziggurat method), all included in
+the modules <code class="docutils literal notranslate"><span class="pre">storng_kiss</span></code> and <code class="docutils literal notranslate"><span class="pre">storng_ziggurat</span></code>. The default option is
+kiss32 with ziggurat, but the user is free to use any combination of them.
+Other random number generators can also easily be included.</p>
+</section>
+</section>
+<section id="stogen-code-description">
+<span id="stogen-description"></span><h2><span class="section-number">11.2. </span>STOGEN code description<a class="headerlink" href="#stogen-code-description" title="Link to this heading">#</a></h2>
+<p>The following describes the modules specific to STOGEN (<a class="reference internal" href="#stochastic-modules"><span class="std std-ref">Stochastic modules</span></a>),
+how they are interfaced with CROCO (<a class="reference internal" href="#interface-croco"><span class="std std-ref">Interface with CROCO</span></a>), and review the
+stochastic parameterizations currently implemented in the code
+(<a class="reference internal" href="#stochastic-params"><span class="std std-ref">Stochastic parameterizations in CROCO</span></a>). The figure below provides a summary view of the
+interfacing.</p>
+<figure class="align-center" id="id3">
+<img alt="../_images/stogen_diag.png" src="../_images/stogen_diag.png" />
+<figcaption>
+<p><span class="caption-text">Fig: schematic of the interfacing of STOGEN with CROCO</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<section id="stochastic-modules">
+<span id="id2"></span><h3><span class="section-number">11.2.1. </span>Stochastic modules<a class="headerlink" href="#stochastic-modules" title="Link to this heading">#</a></h3>
+<p>These modules generate maps of stochastic processes with the requested
+statistical properties (time and space correlation, marginal distribution).
+They are fully independant of CROCO and can follow updates of the stogen
+package without interference.</p>
+<ul>
+<li><p><strong>stoarray</strong> : This is the data module, where all stochastic fields are
+defined and stored:</p>
+<ul class="simple">
+<li><p>it receives the requests from the users (with routines
+<code class="docutils literal notranslate"><span class="pre">sto_array_request_size</span></code> and <code class="docutils literal notranslate"><span class="pre">sto_array_request_new</span></code>),</p></li>
+<li><p>it allocates the required arrays according to requests, and
+check the consistency of the requested features (with routine
+<code class="docutils literal notranslate"><span class="pre">sto_array_init</span></code>).</p></li>
+</ul>
+</li>
+<li><p><strong>stopar</strong> : This is the time evolution module, where all stochastic fields
+are updated at each time step:</p>
+<ul class="simple">
+<li><p>initialization phase (routine <code class="docutils literal notranslate"><span class="pre">sto_par_init</span></code>):</p>
+<ul>
+<li><p>seed random number generator (according to subdomain and member
+indices),</p></li>
+<li><p>initialize methods to generate spatially correlated random fields
+(calls to <code class="docutils literal notranslate"><span class="pre">sto_diff_init</span></code>, <code class="docutils literal notranslate"><span class="pre">sto_kernel_init</span></code>,…),</p></li>
+<li><p>initialize transformations to requested marginal distributions
+(call to <code class="docutils literal notranslate"><span class="pre">sto_marginal_init</span></code>),</p></li>
+<li><p>initialize parameters of autoregressive processes,</p></li>
+<li><p>initialize random fields (from restart or from the requested method
+to generate spatially correlated random fields: <code class="docutils literal notranslate"><span class="pre">sto_diff</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sto_kernel</span></code>,…);</p></li>
+</ul>
+</li>
+<li><p>time update (routine <code class="docutils literal notranslate"><span class="pre">sto_par</span></code>):</p>
+<ul>
+<li><p>forward the autoregressive process in time  (or interpolate between a
+past and future state of the autoregressive process),</p></li>
+<li><p>perform the transformation to the requested marginal distribution.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>stowhite</strong> : Generate a map of Gaussian white noise, with zero mean and
+unit standard deviation.</p></li>
+<li><p><strong>stodiff</strong> : Generate a map of spatially correlated noise, with zero mean
+and unit standard deviation, using the recursive application of a diffusion
+operator on a white noise.</p></li>
+<li><p><strong>stokernel</strong> : Generate a map of spatially correlated noise, with zero
+mean and unit standard deviation, using the convolution of a white noise
+with a filtering kernel.</p>
+<p>The convolution integral is computed using a Quasi Monte Carlo
+approximation, by summing over a limited number of kernel locations.</p>
+<p>The Quasi Monte Carlo sequence of kernel locations is obtained from a 2D
+random Sobol sequence (with module <code class="docutils literal notranslate"><span class="pre">stosobolseq</span></code>).</p>
+<p>Options for the filtering kernel include: Gaussian kernel, Laplacian
+kernel, box kernel, triangle kernel, Mexican hat wavelet (Ricker wavelet),
+Morlet wavelet a (with specific choice of frequency, adjust if needed).</p>
+<p>Options for computing distances include: grid coordinates, Cartesian
+coordinates, spherical coordinates (more expensive).</p>
+</li>
+<li><p><strong>stosobolseq</strong> : Module to generate mutlidimensional Sobol sequences
+(obtained from <a class="github reference external" href="https://github.com/DaanVanVugt">DaanVanVugt</a>).</p></li>
+<li><p><strong>stomarginal</strong> : Transform the Gaussian process to the requested marginal
+distribution.</p></li>
+<li><p><strong>storng_kiss</strong> : Random number generator. This includes the kiss32 and
+kiss64 random number generators and the polar method to transform the
+integer sequence into Gaussian numbers.</p></li>
+<li><p><strong>storng_ziggurat</strong> : Random number generator. This includes the shr3 random
+number generator and the ziggurat method to transform the integer sequence
+into Gaussian numbers.</p></li>
+</ul>
+</section>
+<section id="interface-with-croco">
+<span id="interface-croco"></span><h3><span class="section-number">11.2.2. </span>Interface with CROCO<a class="headerlink" href="#interface-with-croco" title="Link to this heading">#</a></h3>
+<ul>
+<li><p><strong>stomod</strong> : Main stochastic module (model dependent), embedding all
+dynamical stochastic parameterizations:</p>
+<ul>
+<li><p>initialization phase (routine <code class="docutils literal notranslate"><span class="pre">sto_mod_init</span></code>):</p>
+<ul class="simple">
+<li><p>initialization of every dynamical stochastic parameterizations
+(here only <code class="docutils literal notranslate"><span class="pre">sto_template_init</span></code>),</p></li>
+<li><p>initialization of the structure of the stochastic arrays
+(call to <code class="docutils literal notranslate"><span class="pre">sto_array_init</span></code>),</p></li>
+<li><p>initialization of the time iteration of the stochastic arrays
+(call to <code class="docutils literal notranslate"><span class="pre">sto_par_init</span></code>);</p></li>
+</ul>
+</li>
+<li><p>time update (routine <code class="docutils literal notranslate"><span class="pre">sto_mod</span></code>):</p>
+<ul class="simple">
+<li><p>update stochastic fields (call to <code class="docutils literal notranslate"><span class="pre">sto_par</span></code>),</p></li>
+<li><p>apply dynamical stochastic parameterization (call to <code class="docutils literal notranslate"><span class="pre">sto_template</span></code>).</p></li>
+</ul>
+<p>The routines may need to be organized differently depending on where the
+stochastic parameterization code must be used in CROCO.</p>
+</li>
+</ul>
+</li>
+<li><p><strong>stoexternal</strong> : This module is used by the stochastic code to collect all
+information required from CROCO: type of variables, description of the model
+grid, ensemble parameters, lateral boundary conditions (or connection
+between subdomains). This is the only place where model data go to the
+stochastic modules, so that this can be easily identified and possibly
+upgraded. This is model dependent.</p></li>
+<li><p><strong>storst</strong> : Read and write from restart file.</p></li>
+<li><p><strong>Intervention in the CROCO code</strong> :</p>
+<ul class="simple">
+<li><p>definition of the CPP keys STOGEN and ENSEMBLE in <code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code></p></li>
+<li><p>initialization of the stochastic modules in <code class="docutils literal notranslate"><span class="pre">main.F</span></code></p></li>
+<li><p>update the stochastic processes in <code class="docutils literal notranslate"><span class="pre">step.F</span></code></p></li>
+<li><p>use of the stochastic arrays if and where needed (e.g. in <code class="docutils literal notranslate"><span class="pre">bulk_flux.F</span></code>
+for drag coefficient perturbation in <code class="docutils literal notranslate"><span class="pre">REGIONAL</span></code> case ; in
+<code class="docutils literal notranslate"><span class="pre">analytical.F</span></code> for wind stress perturbations in <code class="docutils literal notranslate"><span class="pre">BASIN</span></code> test case)</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="stochastic-parameterizations-in-croco">
+<span id="stochastic-params"></span><h3><span class="section-number">11.2.3. </span>Stochastic parameterizations in CROCO<a class="headerlink" href="#stochastic-parameterizations-in-croco" title="Link to this heading">#</a></h3>
+<p>There must be an additional module for each type of paramteterization
+introduced in CROCO.</p>
+<p>At this stage, we have introduced three options:</p>
+<ul class="simple">
+<li><p><strong>stobulk.F90</strong>: Stochastic parameterization of the bulk formulation for the
+air-sea fluxes through a simple perturbations of the drag coefficient
+(multiplicative noise).
+This assumes the use of bulk formulation, where stochastic perturbations
+are applied on drag coefficient in <code class="docutils literal notranslate"><span class="pre">bulk_flux.F</span></code>, and is then more appropriate
+for <code class="docutils literal notranslate"><span class="pre">REGIONAL</span></code> configurations.</p></li>
+<li><p><strong>stostress.F90</strong>: Stochastic perturbation of zonal wind stress,
+applied directly on <code class="docutils literal notranslate"><span class="pre">sustr</span></code> in <code class="docutils literal notranslate"><span class="pre">analytical.F</span></code> for the <code class="docutils literal notranslate"><span class="pre">BASIN</span></code> test case.
+The stochastic perturbation on zonal wind stress is confined at the intergyre
+through a structure function which mimics the meridional structure of the
+deterministic zonal wind stress.</p></li>
+<li><p><strong>stogls.F90</strong>: Stochastic perturbation of production and/or destruction contribution
+of the TKE equation in the GLS vertical mixing parameterization
+(i.e. <code class="docutils literal notranslate"><span class="pre">#define</span> <span class="pre">GLS_MIXING</span></code>).
+A two dimensional map of stochastic perturbation is defined and
+then applied to production/destruction contribution in <code class="docutils literal notranslate"><span class="pre">gls_mixing.F</span></code>,
+uniformally on the vertical.
+A third option, <code class="docutils literal notranslate"><span class="pre">ln_zlevs</span></code> in <code class="docutils literal notranslate"><span class="pre">namelist_sto</span></code>, allows the introduction of
+vertical grid perturbation on both production and destruction terms.</p></li>
+</ul>
+<p>An example of <a class="reference internal" href="#stochastic-parameters"><span class="std std-ref">Parameters of the stochastic fields</span></a> associated with the <strong>stobulk</strong> case is provided below.
+These parameters are pre-defined through a <code class="docutils literal notranslate"><span class="pre">_init</span></code> subroutine for each type of perturbation
+(e.g. <code class="docutils literal notranslate"><span class="pre">sto_bulk_init</span></code> in <code class="docutils literal notranslate"><span class="pre">stobulk.F90</span></code>), and can be updated through the namelist file
+<code class="docutils literal notranslate"><span class="pre">namelist_sto</span></code> (see example below).</p>
+<p><strong>Time correlation</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>stofields(jsto)%type_t='arn'  ! Use autorgeressive processes
+stofields(jsto)%nar_order=2   ! of order 2
+stofields(jsto)%corr_t=10.0   ! with a correlation time scale of 10 days
+stofields(jsto)%nar_update=5  ! with update every 5 time steps (and interpolation in between)
+</pre></div>
+</div>
+<p>Other possibilities for <code class="docutils literal notranslate"><span class="pre">type_t</span></code> are <code class="docutils literal notranslate"><span class="pre">white</span></code> (default) and <code class="docutils literal notranslate"><span class="pre">constant</span></code>.
+The cost is proportional to <code class="docutils literal notranslate"><span class="pre">nar_order</span></code> (default=1). The cost decreases with
+<code class="docutils literal notranslate"><span class="pre">nar_update</span></code> (default=1), especially if the scheme to generate the spatially
+correlated noise is expensive.
+<code class="docutils literal notranslate"><span class="pre">nar_update</span></code> should not be larger than <code class="docutils literal notranslate"><span class="pre">corr_t</span></code>.</p>
+<p><strong>Space correlation</strong></p>
+<p>With diffusive operator</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>stofields(jsto)%type_xy='diffusive'  ! Use diffusive operator to obtain space correlation
+stofields(jsto)%diff_passes=50       ! number of passes of the diffusion operator
+stofields(jsto)%diff_type=1          ! type of diffusion operator (1=laplacian with mask)
+</pre></div>
+</div>
+<p>The cost is proportional to <code class="docutils literal notranslate"><span class="pre">diff_passes</span></code>, and may become quite large.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">diff_type=0</span></code> : Laplacian diffusion without accounting for the land mask
+(default).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">diff_type=1</span></code> : the land mask boundary conditions are applied to the
+diffusion operator.</p></li>
+</ul>
+<p>With kernel convolution</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>stofields(jsto)%type_xy='kernel'     ! Use kernel convolution to obtain space correlation
+stofields(jsto)%corr_xy=10.0         ! correlation length scale (in degrees, in spherical coordinates)
+stofields(jsto)%ker_type=0           ! type of kernel (0=gaussian, default)
+stofields(jsto)%ker_coord=2          ! type of grid coordinates (2=spherical coordinates)
+</pre></div>
+</div>
+<p>The type of kernel (<code class="docutils literal notranslate"><span class="pre">ker_type</span></code>) can be: Gaussian (0), Laplacian (1),
+Box kernel (2), Triangle kernel (3), Mexican hat wavelet (4), or Morlet
+wavelet (5).
+The type of grid coordinates can be: grid (0, default), Cartesian (1),
+spherical (2). Options 0 and 1 are much less expensive, but, if used on the
+sphere, the behaviour at the poles becomes grossly inconsistent and the
+periodicity conditions are lost.</p>
+<p><strong>Marginal distribution</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>stofields(jsto)%type_variate='lognormal'   ! Use a lognormal marginal distribution
+stofields(jsto)%ave=1.0                    ! with mean equal to 1.0
+stofields(jsto)%std=0.5                    ! with standard deviation equal to 0.5
+</pre></div>
+</div>
+<p>Or</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>stofields(jsto)%type_variate='bounded_atan' ! Use a bounded distribution with arctangent transformation
+stofields(jsto)%min=0.                     ! with the lower bound equal to 0.
+stofields(jsto)%max=1.                     ! with the upper lower bound equal to 1.
+stofields(jsto)%ave=0.7                    ! with a transformed value of the normal mean equal to 0.7
+stofields(jsto)%std=0.3                    ! with a measure of the spread around the mean equal to 0.3
+</pre></div>
+</div>
+<p>Currently available options are:</p>
+<ul class="simple">
+<li><p>a bounded normal distribution: all values outside the bound are reset to the
+bound, with <code class="docutils literal notranslate"><span class="pre">type_variate='normal'</span></code> and two different values for <code class="docutils literal notranslate"><span class="pre">min</span></code>
+and <code class="docutils literal notranslate"><span class="pre">max</span></code>;</p></li>
+<li><p>a wrapped normal distribution, which is useful for cyclic variables
+(like angles), with <code class="docutils literal notranslate"><span class="pre">type_variate='wrapped_normal'</span></code> and two different
+values for <code class="docutils literal notranslate"><span class="pre">min</span></code> and <code class="docutils literal notranslate"><span class="pre">max</span></code>;</p></li>
+<li><p>a lognormal distribution, which is useful where positive random numbers are
+requested with <code class="docutils literal notranslate"><span class="pre">type_variate='lognormal'</span></code> and explicitly specified mean
+and standard deviation;</p></li>
+<li><p>a bounded distribution in a given interval, which is here obtained by a
+transformation by the arctangent function, with
+<code class="docutils literal notranslate"><span class="pre">type_variate='bounded_atan'</span></code>.</p></li>
+</ul>
+</section>
+</section>
+<section id="ensemble-code-description">
+<h2><span class="section-number">11.3. </span>ENSEMBLE code description<a class="headerlink" href="#ensemble-code-description" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>ensmpi</strong> : Run ensemble simulations, i.e. several members in parallel using MPI.
+Several modifications have been made to deal with outputs:</p>
+<ul>
+<li><p><em>standard model outputs</em>: One model standard output file is generated per
+ensemble members, in the form <code class="docutils literal notranslate"><span class="pre">001config-name.log</span></code>.  This makes use of
+<code class="docutils literal notranslate"><span class="pre">LOGFILE</span></code> CPP option (defined in <code class="docutils literal notranslate"><span class="pre">cppdefs_dev.h</span></code>),  with a log filename
+provided in the <code class="docutils literal notranslate"><span class="pre">croco.nml</span></code>.</p></li>
+<li><p><em>diagnostic and resart</em>: one diagnostics and restart files are generated
+per ensemble memeber, in the forme <code class="docutils literal notranslate"><span class="pre">001config-name_his.nc</span></code> and
+<code class="docutils literal notranslate"><span class="pre">001config-name_rst.nc</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+<p>Note that in this case, one summary output file is generated per ensemble
+members (e.g. <code class="docutils literal notranslate"><span class="pre">001croco.log</span></code>), and standard outputs redirection
+(.e.g <code class="docutils literal notranslate"><span class="pre">&amp;&gt;</span> <span class="pre">config.out</span></code>) is disregarded.</p>
+</section>
+<section id="parameters-of-the-stochastic-fields">
+<span id="stochastic-parameters"></span><h2><span class="section-number">11.4. </span>Parameters of the stochastic fields<a class="headerlink" href="#parameters-of-the-stochastic-fields" title="Link to this heading">#</a></h2>
+<p>Edit <code class="docutils literal notranslate"><span class="pre">namelist_sto</span></code> to modify the parameters of the stochastic fields and ensemble generation:</p>
+<p><strong>general parameters for ensemble simulations</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>nn_ens_size = 1         ! ensemble size (number of members to be run in parallel)
+nn_ens_start = 1        ! index of the first ensemble member
+ln_ens_rst_in = .FALSE. ! use ensemble (T) or single (F) input restart file
+</pre></div>
+</div>
+<p><strong>general parameters for stochastic parameterization</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ln_rststo   = .false.                ! start from mean parameter (F) or from restart file (T)
+ln_rstseed  = .false.                ! read seed of RNG from restart file
+cn_storst_in  = "restart_sto_in.nc"  ! input restart file for stochastic parameters
+cn_storst_out = "restart_sto_out.nc" ! output restart file for stochastic parameters
+</pre></div>
+</div>
+<p><strong>parameters for stochastic bulk formulation</strong> (alternatively parameters can
+also be modify in the <strong>stobulk</strong> module)</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>std  = 0.1      ! standard deviation of the multiplicative noise
+tcor = 3.0      ! time correlation (in days)
+npasses = 50    ! number of passes of the horizontal Laplacian filter
+arorder = 2     ! order of the autorgeressive processes
+nupdate = 12    ! udpate frequency of the autorgeressive processes (in time steps)
+</pre></div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="model.tide.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">10. </span>Tides</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="model.wavemaker.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">12. </span>Wavemaker</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stogen-presentation">11.1. STOGEN presentation</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#space-correlation">11.1.1. Space correlation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#time-correlation">11.1.2. Time correlation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#marginal-distribution">11.1.3. Marginal distribution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#random-number-generator">11.1.4. Random number generator</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stogen-code-description">11.2. STOGEN code description</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stochastic-modules">11.2.1. Stochastic modules</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interface-with-croco">11.2.2. Interface with CROCO</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stochastic-parameterizations-in-croco">11.2.3. Stochastic parameterizations in CROCO</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ensemble-code-description">11.3. ENSEMBLE code description</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parameters-of-the-stochastic-fields">11.4. Parameters of the stochastic fields</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

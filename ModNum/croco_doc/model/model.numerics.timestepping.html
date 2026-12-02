@@ -1,0 +1,825 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4.2. Time Stepping &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=32e37178"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'model/model.numerics.timestepping';</script>
+    <link rel="icon" href="../_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4.3. Advection Schemes" href="model.numerics.advec.html" />
+    <link rel="prev" title="4.1. Overview" href="model.numerics.overview.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../model.html">Model Documentation</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="model.numerics.html">4. Numerics</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.parallel.html">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.river.html">9. Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.tide.html">10. Tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.stogen.html">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.obst.html">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.coupling.html">15. Coupling CROCO with other models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.codechart.html">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="model.diag.html">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.test.html">17. Testing CROCO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.bench.html">17.1. Test Script</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="model.test_cases.html">17.2. Review of test cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.sediment.html">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="model.appendices.html">18. Appendices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.cppdefs.h.html">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../tutos.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.07.compil.html">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.17.NBQ.html">16. NBQ Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.17.NBQ1.html">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.html">17. Coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tutos/tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos/tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos/tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos/tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos/tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/model/model.numerics.timestepping.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Time Stepping</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-momentum-and-tracers">4.2.1. 3D momentum and tracers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tracers-momentum-coupling">4.2.2. Tracers-momentum coupling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#barotropic-mode">4.2.3. Barotropic mode</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#baroclinic-barotropic-coupling">4.2.4. Baroclinic-barotropic coupling</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#m2-filter-power-option">4.2.4.1. M2_FILTER_POWER option</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#m2-filter-none-option">4.2.4.2. M2_FILTER_NONE option</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stability-constraints">4.2.5. Stability constraints</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="time-stepping">
+<h1><span class="section-number">4.2. </span>Time Stepping<a class="headerlink" href="#time-stepping" title="Link to this heading">#</a></h1>
+<p>CROCO is discretized in time using a third-order predictor-corrector scheme (referred to as LFAM3)
+for tracers and baroclinic momentum. It is a split-explicit, free-surface ocean model, where short
+time steps are used to advance the surface elevation and barotropic momentum, with a much larger time
+step used for tracers, and baroclinic momentum. The model has a 2-way time-averaging procedure for the
+barotropic mode, which satisfies the 3D continuity equation. The specially designed 3rd order predictor-corrector time
+step algorithm is described in <span id="id1">Shchepetkin and McWilliams [<a class="reference internal" href="../ref.html#id129" title="Alexander F. Shchepetkin and James C. McWilliams. The regional oceanic modeling system (ROMS): a split-explicit, free-surface, topography-following-coordinate oceanic model. Ocean Modelling, 9(4):347–404, January 2005. URL: https://linkinghub.elsevier.com/retrieve/pii/S1463500304000484 (visited on 2023-06-06), doi:10.1016/j.ocemod.2004.08.002.">2005</a>]</span> and is summarized in this subsection.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/timestepping.png"><img alt="../_images/timestepping.png" src="../_images/timestepping.png" style="width: 376.29px; height: 355.2px;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Fig: schematic view of the Croco predictor-corrector hydrostatic kernel</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>General structure of the time-stepping:</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>call prestep3D_thread()    ! Predictor step for 3D momentum and tracers
+call step2d_thread()       ! Barotropic mode
+call step3D_uv_thread()   ! Corrector step for momentum
+call step3D_t_thread()    ! Corrector step for tracers
+</pre></div>
+</div>
+<section id="d-momentum-and-tracers">
+<h2><span class="section-number">4.2.1. </span>3D momentum and tracers<a class="headerlink" href="#d-momentum-and-tracers" title="Link to this heading">#</a></h2>
+<p>Predictor-corrector approach : <strong>Leapfrog (LF) predictor with 3rd-order Adams-Moulton (AM) interpolation (LFAM3 timestepping)</strong>.
+This scheme is used to integrate 3D advection, the pressure gradient term, the continuity equation and the Coriolis term
+which are all contained in the <span class="math notranslate nohighlight">\({\rm RHS}\)</span> operator (the time tendencies).</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/timestepping_3Dequations.png"><img alt="../_images/timestepping_3Dequations.png" src="../_images/timestepping_3Dequations.png" style="width: 384.3px; height: 287.4px;" />
+</a>
+</figure>
+<p>For a given quantity <span class="math notranslate nohighlight">\(q\)</span> with <span class="math notranslate nohighlight">\(q_t = {\rm RHS}(q)\)</span> we can write</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left\{
+\begin{array}{rcll}
+\displaystyle q^{n+1,\star} &amp; = &amp; \displaystyle q^{n-1} + 2 \varDelta t \; {\rm RHS} \left\{ q^n  \right\} &amp; \qquad \qquad  {\rm (LF)}\\
+\displaystyle q^{n+\frac{1}{2}} &amp; = &amp; \displaystyle \frac{5}{12} \; q^{n+1,\star} + \frac{2}{3} \; q^n - \frac{1}{12} \; q^{n-1} &amp; \qquad \qquad  {\rm (AM3)} \\
+\displaystyle q^{n+1} &amp; = &amp; \displaystyle q^n + \varDelta t \; {\rm RHS} \left\{ q^{n+\frac{1}{2}}  \right\}&amp; \qquad \qquad  {\rm (corrector)}\\
+\end{array}
+\right.\end{split}\]</div>
+<p>which can be rewritten in a compact way as used in the Croco code :</p>
+<div class="math notranslate nohighlight">
+\begin{eqnarray*}
+q^{n+\frac{1}{2}} &amp; = &amp; \left( \frac{1}{2} - \gamma \right) q^{n-1} +  \left( \frac{1}{2} + \gamma \right) q^{n} + (1 - \gamma)\varDelta t \; {\rm RHS} \left\{ q^n  \right\}  \\
+q^{n+1} &amp; = &amp;  q^n + \varDelta t \; {\rm RHS} \left\{ q^{n+\frac{1}{2}}  \right\}
+\end{eqnarray*}</div><p>with <span class="math notranslate nohighlight">\(\gamma = \frac{1}{6}\)</span>.</p>
+<p>Physical parameterizations for vertical mixing, rotated diffusion and viscous/diffusion terms
+are computed once per time-step using an Euler step.</p>
+</section>
+<section id="tracers-momentum-coupling">
+<h2><span class="section-number">4.2.2. </span>Tracers-momentum coupling<a class="headerlink" href="#tracers-momentum-coupling" title="Link to this heading">#</a></h2>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/timestepping_veltra_cpl.png"><img alt="../_images/timestepping_veltra_cpl.png" src="../_images/timestepping_veltra_cpl.png" style="width: 372.0px; height: 288.0px;" />
+</a>
+</figure>
+<p>The numerical integration of internal waves can be studied using the following subsystem of equations</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\left\{
+\begin{array}{rcl}
+\displaystyle \partial_z w + \partial_x u &amp;=&amp; 0  \\
+\displaystyle \partial_z p + \rho g &amp;=&amp; 0  \\
+\displaystyle \partial_t u + \frac{1}{\rho_0} \partial_x p &amp;=&amp; 0 \\
+\displaystyle \partial_t \rho + \partial_z (w \rho) &amp;=&amp; 0
+\end{array}
+\right.\end{split}\]</div>
+<p>Predictor step:</p>
+<div class="math notranslate nohighlight">
+\begin{eqnarray*}
+\partial_x p^n = g \; \partial_x \left( \int_{z}^0  \rho^n dz \right)  &amp; \qquad \rightarrow \qquad &amp;  u^{n+\frac{1}{2}} = \left( \frac{1}{2} - \gamma \right) u^{n-1} +  \left( \frac{1}{2} + \gamma \right) u^{n} + (1 - \gamma) \frac{\Delta t}{\rho_0} \;   (\partial_x p^{n}) \\
+w^n = - \int_{-H}^{z} \partial_x  u^n dz'  &amp;\qquad \rightarrow \qquad&amp; \rho^{n+\frac{1}{2}} = \left( \frac{1}{2} - \gamma \right) \rho^{n-1} +  \left( \frac{1}{2} + \gamma \right) \rho^{n} + (1 - \gamma) \Delta t\;   \partial_z (w^{n} \rho^{n})
+\end{eqnarray*}</div><p>Corrector step:</p>
+<div class="math notranslate nohighlight">
+\begin{eqnarray*}
+\partial_x p^{n+\frac{1}{2}} = g \; \partial_x \left( \int_{z}^0  \rho^{n+\frac{1}{2}} dz \right)  &amp; \qquad \rightarrow \qquad &amp; u^{n+1} = u^{n} + \frac{\Delta t}{\rho_0} \;   (\partial_x p^{n+\frac{1}{2}}) \\
+w^{n+\frac{1}{2}} = - \int_{-H}^{z} \partial_x  \left\{  \frac{3 u^{n+\frac{1}{2}}}{4}  + \frac{u^n + u^{n+1}}{8}   \right\} dz'  &amp; \qquad \rightarrow \qquad &amp; \rho^{n+1} = \rho^{n} + \Delta t\;   \partial_z (w^{n+\frac{1}{2}} \rho^{n+\frac{1}{2}})
+\end{eqnarray*}</div><p>Consequences:</p>
+<ul class="simple">
+<li><p>3D-momentum integrated before the tracers in the corrector</p></li>
+<li><p>2 evaluations of the pressure gradient per time-step</p></li>
+<li><p>3 evaluations of the continuity equation per time-step</p></li>
+</ul>
+</section>
+<section id="barotropic-mode">
+<h2><span class="section-number">4.2.3. </span>Barotropic mode<a class="headerlink" href="#barotropic-mode" title="Link to this heading">#</a></h2>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/timestepping_barotropic.png"><img alt="../_images/timestepping_barotropic.png" src="../_images/timestepping_barotropic.png" style="width: 372.0px; height: 288.0px;" />
+</a>
+</figure>
+<p><strong>Generalized forward-backward (predictor-corrector)</strong></p>
+<ol class="arabic simple">
+<li><p>AB3-type extrapolation</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\begin{eqnarray*}
+D^{m+\frac{1}{2}} &amp;=&amp; H + \left( \frac{3}{2} + \beta  \right) \zeta^{m} -  \left( \frac{1}{2} + 2\beta  \right) \zeta^{m-1} + \beta \zeta^{m-2} \\
+\overline{u}^{m+\frac{1}{2}} &amp;=&amp; \left( \frac{3}{2} + \beta  \right) \overline{u}^{m} -  \left( \frac{1}{2} + 2\beta  \right) \overline{u}^{m-1} + \beta \overline{u}^{m-2}
+\end{eqnarray*}</div><ol class="arabic simple" start="2">
+<li><p>Integration of <span class="math notranslate nohighlight">\(\zeta\)</span></p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\zeta^{m+1} = \zeta^{m} - \Delta \tau \; \partial_x( D^{m+\frac{1}{2}} \overline{u}^{m+\frac{1}{2}} )\]</div>
+<ol class="arabic simple" start="3">
+<li><p>AM4 interpolation</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\zeta^{\star} =  \left(\frac{1}{2}+\gamma+2\varepsilon\right) \zeta^{m+1} + \left(\frac{1}{2}-2\gamma-3\varepsilon\right) \zeta^{m} + \gamma \zeta^{m-1} + \varepsilon \zeta^{m-2}\]</div>
+<ol class="arabic simple" start="4">
+<li><p>Integration of <span class="math notranslate nohighlight">\(\bar{u}\)</span></p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\overline{u}^{m+1} = \frac{1}{D^{m+1}} \left[  D^{m} \overline{u}^{m} + \Delta \tau \; {\rm RHS2D}(D^{m+\frac{1}{2}}, \overline{u}^{m+\frac{1}{2}}, \zeta^{\star}) \right]\]</div>
+<p>where the parameter values are <span class="math notranslate nohighlight">\((\beta,\gamma,\varepsilon)=(0.281105,0.088,0.013)\)</span> except when the filter_none option is activated (see below).</p>
+</section>
+<section id="baroclinic-barotropic-coupling">
+<h2><span class="section-number">4.2.4. </span>Baroclinic-barotropic coupling<a class="headerlink" href="#baroclinic-barotropic-coupling" title="Link to this heading">#</a></h2>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/timestepping_baro_cpl.png"><img alt="../_images/timestepping_baro_cpl.png" src="../_images/timestepping_baro_cpl.png" style="width: 372.0px; height: 288.0px;" />
+</a>
+</figure>
+<p>Slow forcing term of the barotrope by the barocline is extrapolated</p>
+<div class="math notranslate nohighlight">
+\[{\cal F}_{3D}^{n+\frac{1}{2}} = \left\{ \int {\rm rhs}(u,v) dz - {\rm rhs2D}(\bar{u},\bar{v}) \right\}^{n+\frac{1}{2}} = {\rm Extrap}(  {\cal F}_{3D}^{n}, {\cal F}_{3D}^{n-1}, {\cal F}_{3D}^{n-2})\]</div>
+<section id="m2-filter-power-option">
+<h3><span class="section-number">4.2.4.1. </span>M2_FILTER_POWER option<a class="headerlink" href="#m2-filter-power-option" title="Link to this heading">#</a></h3>
+<p>Barotropic integration from <span class="math notranslate nohighlight">\(n\)</span> to <span class="math notranslate nohighlight">\(n+M^{*} \Delta \tau\)</span>  (<span class="math notranslate nohighlight">\(M^{*} \le 1.5 M\)</span>)</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/Shortstep.png"><img alt="../_images/Shortstep.png" src="../_images/Shortstep.png" style="width: 248.5px; height: 100.0px;" />
+</a>
+</figure>
+<p>Because of predictor-corrector integration two barotropic filters are needed</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\left&lt; \zeta \right&gt;^{n+1} \rightarrow \;\)</span> update of the vertical grid</p></li>
+<li><p><span class="math notranslate nohighlight">\(\left&lt; U \right&gt;^{n+1} \rightarrow \;\)</span> correction of baroclinic velocities at time <span class="math notranslate nohighlight">\(n+1\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\left&lt;\left&lt; U \right&gt;\right&gt;^{n+\frac{1}{2}} \rightarrow \;\)</span> correction of baroclinic velocities at time <span class="math notranslate nohighlight">\(n+\frac{1}{2}\)</span></p></li>
+</ul>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/filters.png"><img alt="../_images/filters.png" src="../_images/filters.png" style="width: 640.0px; height: 130.5px;" />
+</a>
+</figure>
+</section>
+<section id="m2-filter-none-option">
+<h3><span class="section-number">4.2.4.2. </span>M2_FILTER_NONE option<a class="headerlink" href="#m2-filter-none-option" title="Link to this heading">#</a></h3>
+<p><strong>Motivation:</strong> averaging filters can lead to excessive dissipation in the barotropic mode</p>
+<p><strong>Objective:</strong> put the minimum amount of dissipation to stabilize the splitting</p>
+<p>Diffusion is introduced within the barotropic time-stepping rather than averaging filters
+by adapting the parameters in the generalized forward-backward scheme</p>
+<div class="math notranslate nohighlight">
+\[(\beta,\gamma,\varepsilon)=(0.281105,0.08344500 - 0.51358400 \alpha_{\rm d},0.00976186 - 0.13451357 \alpha_{\rm d})\]</div>
+<p>with <span class="math notranslate nohighlight">\(\alpha_{\rm d} \approx 0.5\)</span>.</p>
+<p>Remarks:</p>
+<ul class="simple">
+<li><p>This option may require to increase <span class="math notranslate nohighlight">\({\rm NDTFAST} = \varDelta t_{\rm 3D} /  \varDelta t_{\rm 2D}\)</span>
+because the stability constraint of the modified generalized forward-backward scheme is less than the one
+of the original generalized forward-backward scheme.</p></li>
+<li><p>The filter_none approach is systematically more efficient than averaging filters</p></li>
+</ul>
+</section>
+</section>
+<section id="stability-constraints">
+<h2><span class="section-number">4.2.5. </span>Stability constraints<a class="headerlink" href="#stability-constraints" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Barotropic mode</strong> (note that considering an Arakawa C-grid divides the theoretical stability limit by a factor of 2)</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\Delta t \sqrt{ g H \left( \frac{1}{\Delta x^2} + \frac{1}{\Delta y^2} \right) } \le 0.89\]</div>
+<ul class="simple">
+<li><p><strong>3D advection</strong></p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\alpha_{\rm adv}^x + \alpha_{\rm adv}^y + \beta \alpha_{\rm adv}^z \le \alpha^\star_{\rm horiz}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\alpha_{\rm adv}^x\)</span>, <span class="math notranslate nohighlight">\(\alpha_{\rm adv}^y\)</span>, and <span class="math notranslate nohighlight">\(\alpha_{\rm adv}^z\)</span> are the Courant numbers in each direction
+and <span class="math notranslate nohighlight">\(\beta = \alpha^\star_{\rm horiz} / \alpha^\star_{\rm vert}\)</span> a coefficient arising from the fact that different advection schemes with different stability criteria may be used in the horizontal and vertical directions.
+Typical CFL values for <span class="math notranslate nohighlight">\(\alpha^\star_{\rm horiz}\)</span> and <span class="math notranslate nohighlight">\(\alpha^\star_{\rm vert}\)</span> with Croco time-stepping algorithm are</p>
+<div class="pst-scrollable-table-container"><table class="table table-center">
+<thead>
+<tr class="row-odd"><th class="head"><p>Advection scheme</p></th>
+<th class="head"><p>Max Courant number (<span class="math notranslate nohighlight">\(\alpha^\star\)</span>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>C2</p></td>
+<td><p>1.587</p></td>
+</tr>
+<tr class="row-odd"><td><p>UP3</p></td>
+<td><p>0.871</p></td>
+</tr>
+<tr class="row-even"><td><p>SPLINES</p></td>
+<td><p>0.916</p></td>
+</tr>
+<tr class="row-odd"><td><p>C4</p></td>
+<td><p>1.15</p></td>
+</tr>
+<tr class="row-even"><td><p>UP5</p></td>
+<td><p>0.89</p></td>
+</tr>
+<tr class="row-odd"><td><p>C6</p></td>
+<td><p>1.00</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><strong>Internal waves</strong></p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\Delta t c_1 \sqrt{\frac{1}{\Delta x^2} + \frac{1}{\Delta y^2}  } \le 0.843686\]</div>
+<p>where <span class="math notranslate nohighlight">\(c_1\)</span> the phase speed associated with the first (fastest) baroclinic mode.</p>
+<ul class="simple">
+<li><p><strong>Coriolis</strong></p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[f \Delta t \le 1.58\]</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="model.numerics.overview.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">4.1. </span>Overview</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="model.numerics.advec.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">4.3. </span>Advection Schemes</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-momentum-and-tracers">4.2.1. 3D momentum and tracers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tracers-momentum-coupling">4.2.2. Tracers-momentum coupling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#barotropic-mode">4.2.3. Barotropic mode</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#baroclinic-barotropic-coupling">4.2.4. Baroclinic-barotropic coupling</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#m2-filter-power-option">4.2.4.1. M2_FILTER_POWER option</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#m2-filter-none-option">4.2.4.2. M2_FILTER_NONE option</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stability-constraints">4.2.5. Stability constraints</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

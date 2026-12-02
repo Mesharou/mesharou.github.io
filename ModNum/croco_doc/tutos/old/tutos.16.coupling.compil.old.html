@@ -1,0 +1,1025 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Compiling in coupled mode &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=32e37178"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutos/old/tutos.16.coupling.compil.old';</script>
+    <link rel="icon" href="../../_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../../_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../model.html">Model Documentation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.numerics.html">4. Numerics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.timestepping.html">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.parallel.html">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.river.html">9. Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.tide.html">10. Tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.stogen.html">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../model/model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.modules.obst.html">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.coupling.html">15. Coupling CROCO with other models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.coupling.codechart.html">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.diag.html">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.test.html">17. Testing CROCO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.bench.html">17.1. Test Script</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../model/model.test_cases.html">17.2. Review of test cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.sediment.html">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.appendices.html">18. Appendices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.appendices.cppdefs.h.html">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutos.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.07.compil.html">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.17.NBQ.html">16. NBQ Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.17.NBQ1.html">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.18.coupling.html">17. Coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../ref.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/tutos/old/tutos.16.coupling.compil.old.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Compiling in coupled mode</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compiling-oasis">Compiling OASIS</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compiling-croco">Compiling CROCO</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compiling-wrf">Compiling WRF</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compiling-ww3">Compiling WW3</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tips-in-case-of-errors-during-compilation">Tips in case of errors during compilation</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="compiling-in-coupled-mode">
+<h1>Compiling in coupled mode<a class="headerlink" href="#compiling-in-coupled-mode" title="Link to this heading">#</a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>You need to compile OASIS <strong>before</strong> compiling the models</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In case of error during compilation, refer to the “Tips in case or error during compilation” below</p>
+</div>
+<section id="compiling-oasis">
+<h2>Compiling OASIS<a class="headerlink" href="#compiling-oasis" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p>You need to have dowloaded the OASIS sources (see Download section)
+They are assumed, in the following, to be under: <code class="docutils literal notranslate"><span class="pre">~/oasis/OASIS3-MCT_3.0_branch/oasis3-mct</span></code></p></li>
+<li><p>Then, explore the <code class="docutils literal notranslate"><span class="pre">oasis3-mct</span></code> directory, you will find:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">doc</span></code>: oasis documentation</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lib</span></code>: <code class="docutils literal notranslate"><span class="pre">mct</span></code>, <code class="docutils literal notranslate"><span class="pre">psmile</span></code>, and <code class="docutils literal notranslate"><span class="pre">scrip</span></code> libraries folders</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">util</span></code>: with notably <code class="docutils literal notranslate"><span class="pre">make_dir</span></code> folder containing <code class="docutils literal notranslate"><span class="pre">TopMakefileOasis3</span></code>, <code class="docutils literal notranslate"><span class="pre">make.inc</span></code>, and several <code class="docutils literal notranslate"><span class="pre">make.*</span></code> for different machines</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">examples</span></code></p></li>
+</ul>
+</li>
+<li><p>Enter the <code class="docutils literal notranslate"><span class="pre">make_dir</span></code> directory</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="o">~/</span><span class="n">oasis</span><span class="o">/</span><span class="n">OASIS3</span><span class="o">-</span><span class="n">MCT_3</span><span class="mf">.0</span><span class="n">_branch</span><span class="o">/</span><span class="n">oasis3</span><span class="o">-</span><span class="n">mct</span><span class="o">/</span><span class="n">util</span><span class="o">/</span><span class="n">make_dir</span>
+</pre></div>
+</div>
+</li>
+<li><p>Edit the configure file for your machine <code class="docutils literal notranslate"><span class="pre">make.*</span></code>.</p></li>
+<li><p>Edit the <code class="docutils literal notranslate"><span class="pre">make.inc</span></code> file to point to your <code class="docutils literal notranslate"><span class="pre">make.yourmachine</span></code> (example: <code class="docutils literal notranslate"><span class="pre">make.datarmor</span></code> for DATARMOR cluster)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>include  $(home)/oasis/OASIS3-MCT_3.0_branch/oasis3-mct/util/make_dir/make.datarmor
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Absolute paths are mandatory in <code class="docutils literal notranslate"><span class="pre">make.*</span></code> files!</p>
+</div>
+</li>
+<li><p>Clean your directory and launch compilation</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">make</span> <span class="n">realclean</span> <span class="o">-</span><span class="n">f</span> <span class="n">TopMakefileOasis3</span> <span class="o">&gt;</span> <span class="n">oasis_clean</span><span class="o">.</span><span class="n">out</span>
+<span class="n">make</span> <span class="o">-</span><span class="n">f</span> <span class="n">TopMakefileOasis3</span> <span class="o">&gt;</span> <span class="n">oasis_make</span><span class="o">.</span><span class="n">out</span>
+</pre></div>
+</div>
+<p>If compilation is successful, you should find in <code class="docutils literal notranslate"><span class="pre">~/oasis/OASIS3-MCT_3.0_branch/</span></code> a <code class="docutils literal notranslate"><span class="pre">compile_oasis3-mct</span></code> directory including:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lib</span></code> containing <code class="docutils literal notranslate"><span class="pre">libmct.a</span>&#160; <span class="pre">libmpeu.a</span>&#160; <span class="pre">libpsmile.MPI1.a</span>&#160; <span class="pre">libscrip.a</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">build</span></code></p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In case of error during compilation, note that classical errors are associated to:</p>
+</div>
+<ul class="simple">
+<li><p>files missing executable permission</p></li>
+<li><p>issues in the paths given in <code class="docutils literal notranslate"><span class="pre">make.yourmachine</span></code></p></li>
+<li><p>compilation options that have to be set carefully (in <code class="docutils literal notranslate"><span class="pre">make.yourmachine</span></code>)</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="compiling-croco">
+<h2>Compiling CROCO<a class="headerlink" href="#compiling-croco" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p>Go to <code class="docutils literal notranslate"><span class="pre">croco_in</span></code> to compile CROCO:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>cd $confs/BENGUELA/croco_in
+</pre></div>
+</div>
+<p>A script is provided to help you: <code class="docutils literal notranslate"><span class="pre">make_CROCO_compil</span></code> as well as <code class="docutils literal notranslate"><span class="pre">cppdefs.h.*</span></code> files for the different cases. You can edit <code class="docutils literal notranslate"><span class="pre">make_CROCO_compil</span></code> or follow the instructions below to compile:</p>
+<p>To work in coupled mode you need to activate the following cppkeys in <code class="docutils literal notranslate"><span class="pre">cppdefs.h</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define OA_COUPLING</span>
+<span class="c1">#define MPI</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">MPI</span></code> is mandatory for coupling, even if the run is launched on 1 CPU. Indeed the MPI communicator is used to communicate with OASIS.</p>
+</div>
+</li>
+<li><p>Edit all the paths in <code class="docutils literal notranslate"><span class="pre">jobcomp</span></code> and notably OASIS path <code class="docutils literal notranslate"><span class="pre">PRISM_ROOT_DIR</span></code>:</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For running this tutorial on DATARMOR, first, you need  to add a line to source the environment file:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># add environment file</span>
+<span class="c1">#</span>
+<span class="n">source</span> <span class="o">~/</span><span class="n">croco_env</span><span class="o">.</span><span class="n">sh</span>
+</pre></div>
+</div>
+</div>
+<p>Then, edit the other paths:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># set source, compilation and run directories
+#
+SOURCE=$croco/OCEAN
+SCRDIR=./Compile
+RUNDIR=`pwd`
+ROOT_DIR=$SOURCE/..
+#
+# determine operating system
+#
+OS=`uname`
+echo "OPERATING SYSTEM IS: $OS"
+
+#
+# compiler options
+#
+FC=$FC
+
+#
+# set MPI directories if needed
+#
+MPIF90=$MPIF90
+MPIDIR=$(dirname $(dirname $(which $MPIF90) ))
+MPILIB="-L$MPIDIR/lib -lmpi -limf -lm"
+MPIINC="-I$MPIDIR/include"
+
+# set NETCDF directories
+#
+#-----------------------------------------------------------
+# Use :
+#-lnetcdf           : version netcdf-3.6.3                --
+#-lnetcdff -lnetcdf : version netcdf-4.1.2                --
+#-lnetcdff          : version netcdf-fortran-4.2-gfortran --
+#-----------------------------------------------------------
+#
+#NETCDFLIB="-L/usr/local/lib -lnetcdf"
+#NETCDFINC="-I/usr/local/include"
+NETCDFLIB=$(nf-config --flibs)
+NETCDFINC=-I$(nf-config --includedir)
+
+# set OASIS-MCT (or OASIS3) directories if needed
+#
+PRISM_ROOT_DIR=$OASISDIR
+</pre></div>
+</div>
+</li>
+<li><p>And compile:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">./</span><span class="n">jobcomp</span> <span class="o">&gt;&amp;</span> <span class="n">compile_coupled</span><span class="o">.</span><span class="n">log</span>
+</pre></div>
+</div>
+<p>If compilation aborts (netcdf errors in oasis functions), you may need to change the following lines to:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LDFLAGS1</span><span class="o">=</span><span class="s2">"$LDFLAGS1 $LIBPSMILE $NETCDFLIB"</span>
+<span class="n">CPPFLAGS1</span><span class="o">=</span><span class="s2">"$CPPFLAGS1 $</span><span class="si">{PSMILE_INCDIR}</span><span class="s2"> $NETCDFINC"</span>
+<span class="n">FFLAGS1</span><span class="o">=</span><span class="s2">"$FFLAGS1 $</span><span class="si">{PSMILE_INCDIR}</span><span class="s2"> $NETCDFINC"</span>
+</pre></div>
+</div>
+<p>Then try to compile again.</p>
+</li>
+</ol>
+</section>
+<section id="compiling-wrf">
+<h2>Compiling WRF<a class="headerlink" href="#compiling-wrf" title="Link to this heading">#</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>We are using WRF3.7.1 version in this tutorial + some modified routines for coupling (with waves notably).
+These modified routines are not part of the WRF distributed version yet, but will soon be included.
+Meanwhile, we provide these modified routines along with the compatible WRF3.7.1 version.
+<em>One can adapt these modified routines to a more recent version of WRF if needed.</em></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>WRF needs to be compiled both in forced and coupled modes.</p>
+</div>
+<p>For DATARMOR training, WRF has been compiled, and you can just copy the source and compiled files</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>mkdir -p $work/TRAINING_2019/wrf
+cp -r $CROCO_DIR/SOURCE_CODES/WRF/WRFV3.7.1_compiled $work/TRAINING_2019/wrf/WRFV3.7.1
+</pre></div>
+</div>
+<p>Otherwise, if you want to compile by yourself, here are the instructions:</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">$confs/BENGUELA/wrf_in</span></code> a script is provided to help you compile WRF: <code class="docutils literal notranslate"><span class="pre">make_WRF_compil</span></code> as well as <code class="docutils literal notranslate"><span class="pre">configure.wrf.*</span></code> examples for the different cases. You can edit it and run it, or follow the instructions below.</p>
+</div>
+<ol class="arabic">
+<li><p>First copy the WRFV3.7.1 sources, <strong>and the modified routines for coupling</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>mkdir $work/TRAINING_2019/wrf
+cp -r $CROCO_DIR/SOURCE_CODES/WRF/WRFV3.7.1 $work/TRAINING_2019/wrf/.
+rsync -av $CROCO_DIR/SOURCE_CODES/WRF/modified_routines/* $work/TRAINING_2019/wrf/WRFV3.7.1/.
+</pre></div>
+</div>
+</li>
+<li><p>Enter WRF directory, and configure your compilation</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>cd $work/TRAINING_2019/wrf/WRFV3.7.1
+# cleaning before configure (must be done if you re-compile)
+./clean -a
+# Then launch configure
+./configure
+</pre></div>
+</div>
+<p>Choose distributed memory option (dm) and compiler option in adequation with your machine setup (in our case it will be #24).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul>
+<li><p>For creating model output files larger than 2Go, you should consider using netcdf large file support function. It is activated through the <code class="docutils literal notranslate"><span class="pre">WRFIO_NCD_LARGE_FILE_SUPPORT</span></code> environment variable (set to 1). This is done in the present tutorial in croco_env.csh.</p></li>
+<li><p>WRF is strict on netcdf dependencies, meaning that problems during compilation are often due to netcdf settings. WRF uses:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NETCDF</span></code> environment variable that can be set before launching configure, otherwise configure will ask you to provide your netcdf full path</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NETCDF4</span></code> environment variable that can be set to 1 if you want to use netcdf 4 facilities (if your netcdf library allows it). When using netcdf4 library, check if all dependencies are properly set, they are usually found with <code class="docutils literal notranslate"><span class="pre">nf-</span> <span class="pre">config</span> <span class="pre">--flibs</span></code> command</p></li>
+<li><p>always check all the lines associated to netcdf library and dependencies in the generated <code class="docutils literal notranslate"><span class="pre">configure.wrf</span></code>: <code class="docutils literal notranslate"><span class="pre">NETCDF4_IO_OPTS</span></code>, <code class="docutils literal notranslate"><span class="pre">NETCDF4_DEP_LIB</span></code>, <code class="docutils literal notranslate"><span class="pre">INCLUDE_MODULES</span></code> (last line should be netcdf inlcude path), <code class="docutils literal notranslate"><span class="pre">LIB_EXTERNAL</span></code> (last line should be netcdf library and its dependencies).</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</div>
+</li>
+<li><p>Check and edit the generated <code class="docutils literal notranslate"><span class="pre">configure.wrf</span></code> file. Notably edit the parallel compiler lines</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">DM_FC</span>           <span class="o">=</span>       <span class="n">mpiifort</span>
+<span class="n">DM_CC</span>           <span class="o">=</span>       <span class="n">mpiicc</span>
+</pre></div>
+</div>
+</li>
+<li><p>First compile in uncoupled mode</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">./</span><span class="nb">compile</span> <span class="n">em_real</span> <span class="o">&gt;&amp;</span> <span class="n">compile_uncoupled</span><span class="o">.</span><span class="n">log</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>WRF supports using multiple processors for compilation. The default number of processors used is 2. But you can compile with more processors by using the <code class="docutils literal notranslate"><span class="pre">J</span></code> environment variable set (example for 8 processors: <code class="docutils literal notranslate"><span class="pre">J=-j</span> <span class="pre">8</span></code>).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>WRF compilation will take a while (about 1h) and may take a lot of memory. You may need to launch compilation in a job. For DATARMOR training, a job is provided:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>cp $CROCO_DIR/job_compile_wrf.pbs .
+</pre></div>
+</div>
+</div>
+<p>If compilation is successful, you will find in <code class="docutils literal notranslate"><span class="pre">main</span></code> the following executables:</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">wrf.exe</span></code>
+<code class="docutils literal notranslate"><span class="pre">real.exe</span></code>
+<code class="docutils literal notranslate"><span class="pre">ndown.exe</span></code>
+<code class="docutils literal notranslate"><span class="pre">tc.exe</span></code></p>
+</div></blockquote>
+</li>
+<li><p>Copy them to dedicated directory (as well as your configure.wrf, in case you need to recompile)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>cd $work/TRAINING_2019/wrf/WRFV3.7.1
+mkdir exe_uncoupled
+cp configure.wrf exe_uncoupled/.
+cp main/*.exe exe_uncoupled/.
+cp compile_uncoupled.log exe_uncoupled/.
+</pre></div>
+</div>
+</li>
+<li><p>To compile in coupled mode, you need to edit <code class="docutils literal notranslate"><span class="pre">configure.wrf</span></code>, first copy it to <code class="docutils literal notranslate"><span class="pre">configure.wrf.coupled</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="n">configure</span><span class="o">.</span><span class="n">wrf</span> <span class="n">configure</span><span class="o">.</span><span class="n">wrf</span><span class="o">.</span><span class="n">coupled</span>
+</pre></div>
+</div>
+<p>And then edit <code class="docutils literal notranslate"><span class="pre">configure.wrf.coupled</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># Just before: #### Architecture specific settings ####, add for OASIS:
+OA3MCT_ROOT_DIR = $(OASISDIR)
+
+# In: #### Architecture specific settings ####, add -Dkey_cpp_oasis3 :
+ARCH_LOCAL      =       -DNONSTANDARD_SYSTEM_FUNC -DWRF_USE_CLM $(NETCDF4_IO_OPTS) -Dkey_cpp_oasis3
+
+# In: # POSTAMBLE, add includes and libraries associated to OASIS before netcdf ones, as follows:
+INCLUDE_MODULES =   $(MODULE_SRCH_FLAG) \
+      $(ESMF_MOD_INC) $(ESMF_LIB_FLAGS) \
+      -I$(WRF_SRC_ROOT_DIR)/main \
+      -I$(WRF_SRC_ROOT_DIR)/external/io_netcdf \
+      -I$(WRF_SRC_ROOT_DIR)/external/io_int \
+      -I$(WRF_SRC_ROOT_DIR)/frame \
+      -I$(WRF_SRC_ROOT_DIR)/share \
+      -I$(WRF_SRC_ROOT_DIR)/phys \
+      -I$(WRF_SRC_ROOT_DIR)/chem -I$(WRF_SRC_ROOT_DIR)/inc \
+      -I$(OA3MCT_ROOT_DIR)/build/lib/mct \
+      -I$(OA3MCT_ROOT_DIR)/build/lib/psmile.MPI1 \
+      -I$(NETCDFPATH)/include \
+
+   LIB_EXTERNAL    = \
+                        -L$(WRF_SRC_ROOT_DIR)/external/io_netcdf -lwrfio_nf \
+                        -L$(OA3MCT_ROOT_DIR)/lib -lpsmile.MPI1 -lmct -lmpeu -lscrip \
+                        -L/home/datawork-croco/datarmor-only/SOURCE_CODES/NETCDF/INTEL/lib -lnetcdff -lnetcdf
+</pre></div>
+</div>
+<p>Examples of <code class="docutils literal notranslate"><span class="pre">configure.wrf.uncoupled</span></code> and <code class="docutils literal notranslate"><span class="pre">configure.wrf.coupled</span></code> are provided in <code class="docutils literal notranslate"><span class="pre">croco_tools/Coupling_tools</span></code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Compiling WRF in coupled mode required a lot of memory (&gt;3.5Go). If needed, submit a job with extra-memory to compile.</p>
+</div>
+</li>
+<li><p>To compile</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">./</span><span class="n">clean</span> <span class="o">-</span><span class="n">a</span> <span class="c1"># clean before compilation</span>
+<span class="n">cp</span> <span class="n">configure</span><span class="o">.</span><span class="n">wrf</span><span class="o">.</span><span class="n">coupled</span> <span class="n">configure</span><span class="o">.</span><span class="n">wrf</span>
+<span class="o">./</span><span class="nb">compile</span> <span class="n">em_real</span> <span class="o">&gt;&amp;</span> <span class="nb">compile</span><span class="o">.</span><span class="n">coupled</span><span class="o">.</span><span class="n">log</span>
+</pre></div>
+</div>
+<p>If compilation is successful, you will find in <code class="docutils literal notranslate"><span class="pre">main</span></code> the following executables:</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">wrf.exe</span></code>
+<code class="docutils literal notranslate"><span class="pre">real.exe</span></code>
+<code class="docutils literal notranslate"><span class="pre">ndown.exe</span></code>
+<code class="docutils literal notranslate"><span class="pre">tc.exe</span></code></p>
+</div></blockquote>
+</li>
+<li><p>Copy them to dedicated directory (as well as your configure.wrf, in case you need to recompile)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>cd $work/TRAINING_2019/wrf/WRFV3.7.1
+mkdir exe_coupled
+cp configure.wrf exe_coupled/.
+cp main/*.exe exe_coupled/.
+cp compile.coupled.log exe_coupled/.
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="compiling-ww3">
+<h2>Compiling WW3<a class="headerlink" href="#compiling-ww3" title="Link to this heading">#</a></h2>
+<p>For DATARMOR training, WW3 has been compiled, and you can just copy the source and compiled files</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>mkdir -p $work/TRAINING_2019/ww3
+cp -r $CROCO_DIR/SOURCE_CODES/WW3/github/WW3_compiled/* $work/TRAINING_2019/ww3/.
+</pre></div>
+</div>
+<p>Otherwise, if you want to compile by yourself, here are the instructions:</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">ww3_in</span></code> a script is provided to help you compiling: <code class="docutils literal notranslate"><span class="pre">make_WW3_compil</span></code>. You can edit it and use it, or follow the instructions below.</p>
+</div>
+<ol class="arabic">
+<li><p>First copy the WW3 sources</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>mkdir $work/TRAINING_2019/ww3
+cp -r $CROCO_DIR/SOURCE_CODES/WW3/github/WW3/* $work/TRAINING_2019/ww3/.
+</pre></div>
+</div>
+</li>
+<li><p>Go to the model bin directory to perform the compilation:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>cd $work/TRAINING_2019/ww3/model/bin
+</pre></div>
+</div>
+<p>WW3 compilation requests 3 files:</p>
+<ul class="simple">
+<li><p>a switch file which contains the parallelisation, and the numerical parameterization setting. These swhiches are keywords listed in a so-called switch file. Many templates are provided by institutions with a suffix <code class="docutils literal notranslate"><span class="pre">switch_*</span></code>. This file is used during compilation. Open one of the coupled example switch file: <code class="docutils literal notranslate"><span class="pre">switch_OASOCM</span></code> (for coupling with an ocean model) or <code class="docutils literal notranslate"><span class="pre">switch_OASACM</span></code> (for coupling with an atmospheric model)</p>
+<ul>
+<li><p>For running in coupled mode, some switches are mandatory:
+<code class="docutils literal notranslate"><span class="pre">DIST</span> <span class="pre">MPI</span> <span class="pre">COU</span> <span class="pre">OASIS</span></code> and <code class="docutils literal notranslate"><span class="pre">OASOCM</span></code> (for coupling with an ocean model) and/or <code class="docutils literal notranslate"><span class="pre">OASACM</span></code> (for coupling with an atmospheric model)</p></li>
+<li><p>Also, the switches to interpolate in time current or wind need to be set to 0 in coupled case mode (and forced cases used to compare to coupled mode):
+<code class="docutils literal notranslate"><span class="pre">CRT0</span></code> <code class="docutils literal notranslate"><span class="pre">WNT0</span></code></p></li>
+</ul>
+</li>
+<li><p>a comp.COMPILER file</p></li>
+<li><p>a link.COMPILER file</p></li>
+</ul>
+<p>The 2 later files contain useful options and links for compilation. You therefore need to check the ones that you will use depending on you compiler and machine settings.</p>
+<p>In DATARMOR training, we will use <code class="docutils literal notranslate"><span class="pre">comp.Intel</span></code> and <code class="docutils literal notranslate"><span class="pre">link.Intel</span></code> files.</p>
+</li>
+<li><p>Edit the compilation options in <code class="docutils literal notranslate"><span class="pre">comp.Intel</span></code> as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">opt</span><span class="o">=</span><span class="s2">"-c $list -O3 -ip -xHost -no-fma -fp-model precise -assume byterecl -fno-alias -fno-fnalias -module $path_m"</span>
+</pre></div>
+</div>
+</li>
+<li><p>First we will compile WW3 in uncoupled mode. To do that, create an equivalent switch file than <code class="docutils literal notranslate"><span class="pre">switch_OASOCM</span></code> but without coupling switches:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="n">switch_OASOCM</span> <span class="n">switch_UNCOUPLED</span>
+</pre></div>
+</div>
+<p>In <code class="docutils literal notranslate"><span class="pre">switch_UNCOUPLED</span></code>, erase the following switches: <code class="docutils literal notranslate"><span class="pre">COU</span></code> <code class="docutils literal notranslate"><span class="pre">OASIS</span></code> <code class="docutils literal notranslate"><span class="pre">OASOCM</span></code></p>
+</li>
+<li><p>Now you are ready to setup and compile WW3:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">./</span><span class="n">w3_setup</span> <span class="o">..</span> <span class="o">-</span><span class="n">c</span> <span class="n">Intel</span> <span class="o">-</span><span class="n">s</span> <span class="n">UNCOUPLED</span>
+<span class="o">./</span><span class="n">w3_automake</span>
+</pre></div>
+</div>
+<p>If compilation is successful, you will find your executables in <code class="docutils literal notranslate"><span class="pre">../exe</span></code>, you should move these executables to a dedicated directory:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mkdir</span> <span class="o">../</span><span class="n">exe_UNCOUPLED</span>
+<span class="n">mv</span> <span class="o">../</span><span class="n">exe</span><span class="o">/*</span> <span class="o">../</span><span class="n">exe_UNCOUPLED</span><span class="o">/.</span>
+</pre></div>
+</div>
+</li>
+<li><p>To compile in coupled mode, check that the <code class="docutils literal notranslate"><span class="pre">$OASISDIR</span></code> variable correctly refers to your OASIS compile directory, and re-setup and re-launch your compilation:</p>
+<p>For coupling with the ocean</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">./</span><span class="n">w3_clean</span> <span class="o">-</span><span class="n">c</span>
+<span class="o">./</span><span class="n">w3_setup</span> <span class="o">..</span> <span class="o">-</span><span class="n">c</span> <span class="n">Intel</span> <span class="o">-</span><span class="n">s</span> <span class="n">OASOCM</span>
+<span class="o">./</span><span class="n">w3_automake</span>
+</pre></div>
+</div>
+<p>If compilation is successful, you should move your executable to a proper directory</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mkdir</span> <span class="o">../</span><span class="n">exe_OASOCM</span>
+<span class="n">mv</span> <span class="o">../</span><span class="n">exe</span><span class="o">/*</span> <span class="o">../</span><span class="n">exe_OASOCM</span><span class="o">/.</span>
+</pre></div>
+</div>
+<p>For coupling with the atmosphere</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">./</span><span class="n">w3_clean</span> <span class="o">-</span><span class="n">c</span>
+<span class="o">./</span><span class="n">w3_setup</span> <span class="o">..</span> <span class="o">-</span><span class="n">c</span> <span class="n">Intel</span> <span class="o">-</span><span class="n">s</span> <span class="n">OASACM</span>
+<span class="o">./</span><span class="n">w3_automake</span>
+</pre></div>
+</div>
+<p>If compilation is successful, you should move your executable to a proper directory</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mkdir</span> <span class="o">../</span><span class="n">exe_OASACM</span>
+<span class="n">mv</span> <span class="o">../</span><span class="n">exe</span><span class="o">/*</span> <span class="o">../</span><span class="n">exe_OASACM</span><span class="o">/.</span>
+</pre></div>
+</div>
+<p>For coupling with both the ocean and the atmosphere, first create a <code class="docutils literal notranslate"><span class="pre">switch_OASOCM_OASACM</span></code></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="n">switch_OASOCM</span> <span class="n">switch_OASOCM_OASACM</span>
+</pre></div>
+</div>
+<p>Edit it to have both OASOCM and OASACM switches</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">F90</span> <span class="n">NOGRB</span> <span class="n">NC4</span> <span class="n">TRKNC</span> <span class="n">DIST</span> <span class="n">MPI</span> <span class="n">PR3</span> <span class="n">UQ</span> <span class="n">FLX0</span> <span class="n">LN1</span> <span class="n">ST4</span> <span class="n">STAB0</span> <span class="n">NL1</span> <span class="n">BT4</span> <span class="n">DB1</span> <span class="n">MLIM</span> <span class="n">TR0</span> <span class="n">BS0</span> <span class="n">IC2</span> <span class="n">IS0</span> <span class="n">REF1</span> <span class="n">XX0</span> <span class="n">WNT2</span> <span class="n">WNX1</span> <span class="n">RWND</span> <span class="n">CRT0</span> <span class="n">CRX1</span> <span class="n">TIDE</span> <span class="n">COU</span> <span class="n">OASIS</span> <span class="n">OASOCM</span> <span class="n">OASACM</span> <span class="n">O0</span> <span class="n">O1</span> <span class="n">O2</span> <span class="n">O2a</span> <span class="n">O2b</span> <span class="n">O2c</span> <span class="n">O3</span> <span class="n">O4</span> <span class="n">O5</span> <span class="n">O6</span> <span class="n">O7</span>
+</pre></div>
+</div>
+<p>And compile</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">./</span><span class="n">w3_clean</span> <span class="o">-</span><span class="n">c</span>
+<span class="o">./</span><span class="n">w3_setup</span> <span class="o">..</span> <span class="o">-</span><span class="n">c</span> <span class="n">Intel</span> <span class="o">-</span><span class="n">s</span> <span class="n">OASOCM_OASACM</span>
+<span class="o">./</span><span class="n">w3_automake</span>
+</pre></div>
+</div>
+<p>If compilation is successful, you should move your executable to a proper directory</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mkdir</span> <span class="o">../</span><span class="n">exe_OASOCM_OASACM</span>
+<span class="n">mv</span> <span class="o">../</span><span class="n">exe</span><span class="o">/*</span> <span class="o">../</span><span class="n">exe_OASOCM_OASACM</span><span class="o">/.</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="tips-in-case-of-errors-during-compilation">
+<h2>Tips in case of errors during compilation<a class="headerlink" href="#tips-in-case-of-errors-during-compilation" title="Link to this heading">#</a></h2>
+<p>In case of strange errors during compilation (<em>e.g.</em> “catastrophic error: could not find …”), try one of these solutions:</p>
+<ul class="simple">
+<li><p>check your home space is not full ;-)</p></li>
+<li><p>check your paths to compilers and libraries (especially Netcdf library)</p></li>
+<li><p>check that you have the good permissions, and check that your executable files (configure, make…) do are executable</p></li>
+<li><p>check that your shell scripts headers are correct or add them if necessary (<em>e.g.</em> for bash: <code class="docutils literal notranslate"><span class="pre">#!/bin/bash</span></code>)</p></li>
+<li><p>try to exit/log out the machine, log in back, clean and restart compilation</p></li>
+</ul>
+<p>Errors and tips related to netcdf library:</p>
+<ul>
+<li><p>with netcdf 4.3.3.1: need to add the following compilation flag for all models:  <code class="docutils literal notranslate"><span class="pre">-mt_mpi</span></code></p>
+<p>The error associated to a missing <code class="docutils literal notranslate"><span class="pre">-mt_mpi</span></code> flag is of this type: “ /opt/intel//impi/4.1.1.036/intel64/lib/libmpi_mt.so.4: could not read symbols: Bad value “</p>
+</li>
+<li><p>with netcdf 4.1.3: do NOT add <code class="docutils literal notranslate"><span class="pre">-mt_mpi</span></code> flag</p></li>
+<li><p>with netcdf4, need to place hdf5 library path in your environment:</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>export LD_LIBRARY_PATH=YOUR_HDF5_DIR/lib:$LD_LIBRARY_PATH
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>with netcdf 4, if you use the library splitted in 2: C part and Fortran part, you need to place links to C library before links to Fortran library and need to put both path in this same order in your LD_LIBRARY_PATH</p></li>
+</ul>
+<p>In case of ‘segmentation fault’ error:</p>
+<ul class="simple">
+<li><p>try  to allocate more memory with “unlimited -s unlimited”</p></li>
+<li><p>try to launch the compilation as a job (batch) with more allocated memory</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compiling-oasis">Compiling OASIS</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compiling-croco">Compiling CROCO</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compiling-wrf">Compiling WRF</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compiling-ww3">Compiling WW3</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tips-in-case-of-errors-during-compilation">Tips in case of errors during compilation</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

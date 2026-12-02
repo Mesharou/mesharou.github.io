@@ -1,0 +1,1359 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Preparation of forcing files &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=32e37178"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutos/datarmor/tutorial_new_config';</script>
+    <link rel="icon" href="../../_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../../_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../model.html">Model Documentation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.numerics.html">4. Numerics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.timestepping.html">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.parallel.html">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.river.html">9. Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.tide.html">10. Tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.stogen.html">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../model/model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.modules.obst.html">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.coupling.html">15. Coupling CROCO with other models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.coupling.codechart.html">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../model/model.diag.html">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.test.html">17. Testing CROCO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.bench.html">17.1. Test Script</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../model/model.test_cases.html">17.2. Review of test cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.sediment.html">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../model/model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../model/model.appendices.html">18. Appendices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.appendices.cppdefs.h.html">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../model/model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutos.html">Tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.07.compil.html">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.17.NBQ.html">16. NBQ Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.17.NBQ1.html">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.18.coupling.html">17. Coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../ref.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/tutos/datarmor/tutorial_new_config.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Preparation of forcing files</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Preparation of forcing files</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-building-with-bmgtools">Mesh building with BMGTOOLS</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-tidal-atlas-on-croco-grid">Build tidal atlas on CROCO grid</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-initial-and-boundary-conditions">3D Initial and Boundary conditions</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#build-a-new-configuration-with-croco">Build a new configuration  with CROCO</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-and-source-code">Environment and source code</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#edit-your-configuration-parameters-files">Edit your configuration parameters files</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#custom-you-configuration">Custom you configuration</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-a-source-for-a-river-discharge">Add a source for a river discharge</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-a-real-atmospheric-forcing">Add a real Atmospheric forcing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-3d-ic-and-obc">Add 3D IC and OBC</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="preparation-of-forcing-files">
+<h1>Preparation of forcing files<a class="headerlink" href="#preparation-of-forcing-files" title="Link to this heading">#</a></h1>
+<section id="mesh-building-with-bmgtools">
+<h2>Mesh building with BMGTOOLS<a class="headerlink" href="#mesh-building-with-bmgtools" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p>Get BMGTOOLS here</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mkdir</span> <span class="n">BMG</span>
+<span class="n">cp</span> <span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">datawork</span><span class="o">-</span><span class="n">mars</span><span class="o">/</span><span class="n">TOOLS</span><span class="o">/</span><span class="n">BATHY</span><span class="o">/</span><span class="n">BMGTOOLS</span><span class="o">/</span><span class="n">bmg</span><span class="o">-</span><span class="n">linux64b</span><span class="o">-</span><span class="n">rev1489</span><span class="o">.</span><span class="n">tar</span><span class="o">.</span><span class="n">gz</span> <span class="o">.</span>
+<span class="n">tar</span> <span class="o">-</span><span class="n">xzvf</span> <span class="n">bmg</span><span class="o">-</span><span class="n">linux64b</span><span class="o">-</span><span class="n">rev1489</span><span class="o">.</span><span class="n">tar</span><span class="o">.</span><span class="n">gz</span>
+</pre></div>
+</div>
+</li>
+<li><p>Open the <strong>Create module</strong> in a terminal</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="n">create_bmg</span><span class="o">-</span><span class="mf">5.0.0</span>
+<span class="o">./</span><span class="n">CreateBMG</span><span class="o">.</span><span class="n">sh</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If a memory is requested put 4GO</p>
+</div>
+</li>
+<li><p>Get the appropriate coastline to build your configuration here</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">datawork</span><span class="o">-</span><span class="n">croco</span><span class="o">/</span><span class="n">datarmor</span><span class="o">-</span><span class="n">only</span><span class="o">/</span><span class="n">DATA</span><span class="o">/</span><span class="n">COASTLINE</span><span class="o">/</span><span class="n">BMGTOOLS_FORMAT</span><span class="o">/</span><span class="n">france</span><span class="o">.</span><span class="n">line</span>
+<span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">datawork</span><span class="o">-</span><span class="n">croco</span><span class="o">/</span><span class="n">datarmor</span><span class="o">-</span><span class="n">only</span><span class="o">/</span><span class="n">DATA</span><span class="o">/</span><span class="n">COASTLINE</span><span class="o">/</span><span class="n">BMGTOOLS_FORMAT</span><span class="o">/</span><span class="n">europa</span><span class="o">.</span><span class="n">closed</span><span class="o">.</span><span class="n">line</span>
+<span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">datawork</span><span class="o">-</span><span class="n">croco</span><span class="o">/</span><span class="n">datarmor</span><span class="o">-</span><span class="n">only</span><span class="o">/</span><span class="n">DATA</span><span class="o">/</span><span class="n">COASTLINE</span><span class="o">/</span><span class="n">BMGTOOLS_FORMAT</span><span class="o">/</span><span class="n">med_sea</span><span class="o">.</span><span class="n">line</span>
+</pre></div>
+</div>
+</li>
+<li><p>Create a new project (Top left button)</p></li>
+<li><p>Create a grid with the following features (Button on the top right bar) and follow the instructions</p>
+<ul class="simple">
+<li><p>Click and drag on the map to define approximatively your domain</p></li>
+<li><p>In the popup window you can define :</p>
+<ul>
+<li><p>The limits of your area of interest</p></li>
+<li><p>If you want to choose your grid resolution by meters choose the option <strong>Grid defined by curvilinear mesh size</strong></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Save your project and check in the directory that you have a file head.TEST with the features of your grid</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">TEST0</span>  <span class="mf">65.0000000</span>  <span class="mf">40.0000000</span>  <span class="mf">15.0000000</span> <span class="o">-</span><span class="mf">20.0000000</span>   <span class="mf">0.0500000</span>   <span class="mf">0.0833333</span>        <span class="mf">5662.40</span>   <span class="mf">5563.84</span> <span class="mi">421</span> <span class="mi">501</span> <span class="mi">167</span> <span class="mi">158</span> <span class="mi">190</span> <span class="mi">180</span> <span class="n">TEST</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../_images/formation_bmg1.png"><img alt="../../_images/formation_bmg1.png" src="../../_images/formation_bmg1.png" style="width: 800px; height: 600px;" />
+</a>
+</li>
+<li><p>Interpolation of the bathymetry on the grid</p>
+<ul>
+<li><p>Get the fortran executable, the associated namelist and the batch</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">datawork</span><span class="o">-</span><span class="n">mars</span><span class="o">/</span><span class="n">TOOLS</span><span class="o">/</span><span class="n">BATHY</span><span class="o">/</span><span class="n">INTERP</span><span class="o">/</span><span class="n">interp_bathy</span><span class="o">/</span><span class="n">INTERP_BATHY</span><span class="o">.</span><span class="n">exe</span>
+<span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">datawork</span><span class="o">-</span><span class="n">mars</span><span class="o">/</span><span class="n">TOOLS</span><span class="o">/</span><span class="n">BATHY</span><span class="o">/</span><span class="n">INTERP</span><span class="o">/</span><span class="n">interp_bathy</span><span class="o">/</span><span class="n">namelist</span>
+<span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">datawork</span><span class="o">-</span><span class="n">mars</span><span class="o">/</span><span class="n">TOOLS</span><span class="o">/</span><span class="n">BATHY</span><span class="o">/</span><span class="n">INTERP</span><span class="o">/</span><span class="n">interp_bathy</span><span class="o">/</span><span class="n">batch_interp</span>
+</pre></div>
+</div>
+</li>
+<li><p>Build a text file which list the MNT files you want to use and pickup from here</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cat</span> <span class="n">catalog</span><span class="o">.</span><span class="n">dat</span> <span class="p">:</span>
+<span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">datawork</span><span class="o">-</span><span class="n">croco</span><span class="o">/</span><span class="n">datarmor</span><span class="o">-</span><span class="n">only</span><span class="o">/</span><span class="n">DATA</span><span class="o">/</span><span class="n">MNT_HOMONIM</span><span class="o">/</span><span class="n">MNT_ATL100m_HOMONIM_WGS84_NM</span><span class="o">.</span><span class="n">nc</span>
+</pre></div>
+</div>
+</li>
+<li><p>Edit the namelist</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Choose</span> <span class="n">the</span> <span class="n">grid2grid</span> <span class="n">mode</span>
+<span class="o">&amp;</span><span class="n">flags</span>
+<span class="n">l_interp_soundings2grid</span><span class="o">=.</span><span class="n">false</span><span class="o">.</span>
+<span class="n">l_interp_grid2grid</span><span class="o">=.</span><span class="n">true</span><span class="o">.</span>
+<span class="n">l_smooth</span><span class="o">=.</span><span class="n">false</span><span class="o">.</span>
+<span class="n">l_connect</span><span class="o">=.</span><span class="n">false</span><span class="o">.</span> <span class="o">/</span>
+
+<span class="o">&amp;</span><span class="n">interp_soundings2grid</span>
+<span class="n">coastfile</span><span class="o">=</span><span class="s1">'/home/datawork-croco/datarmor-only/DATA/TDC/france.line'</span>
+
+<span class="o">&amp;</span><span class="n">interp_grid2grid</span>
+<span class="n">data_catalog</span><span class="o">=</span><span class="s1">'catalog.cat'</span>
+<span class="n">l_bathy_bmg</span><span class="o">=.</span><span class="n">true</span><span class="o">.</span>
+<span class="n">l_closed_line</span><span class="o">=.</span><span class="n">true</span><span class="o">.</span>
+<span class="n">landvalue</span><span class="o">=-</span><span class="mi">999</span>
+<span class="n">grid_file</span><span class="o">=</span><span class="s1">'RootGrid.nc'</span>
+<span class="n">nivmoypath</span><span class="o">=</span><span class="s1">''</span>
+<span class="n">l_bathy_threshold</span><span class="o">=.</span><span class="n">true</span><span class="o">.</span>
+<span class="n">bathy_threshold</span><span class="o">=</span><span class="mf">2.0</span>
+<span class="n">mask_method</span><span class="o">=</span><span class="s1">'HXHY'</span> <span class="o">/</span>
+</pre></div>
+</div>
+</li>
+<li><p>Launch the executable</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">qsub</span> <span class="n">batch_interp</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Open in another terminal the <strong>Check BMG</strong> module to view and edit (if needed) your bathymetry</p>
+<ul>
+<li><p>Open</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cd</span> <span class="n">check_bmg</span><span class="o">-</span><span class="mf">5.0.0</span>
+<span class="o">./</span><span class="n">CheckBMG</span><span class="o">.</span><span class="n">sh</span>
+</pre></div>
+</div>
+</li>
+<li><p>Load your grid file (<em>RootGrid.nc</em>) and your coastline file</p></li>
+<li><p>You can edit your grid with the button in the top right pannel with different ways</p>
+<ul class="simple">
+<li><p>Single (one mesh )</p></li>
+<li><p>Sequential (several meshes in sequential)</p></li>
+<li><p>Polygon (group of meshes within a polygon)</p></li>
+<li><p>Rectangle (groupe meshes within a rectangle)</p></li>
+</ul>
+<p>You juste have to select the nodes and edit the bathymetry values</p>
+</li>
+</ul>
+<a class="reference internal image-reference" href="../../_images/formation_bmg2.png"><img alt="../../_images/formation_bmg2.png" src="../../_images/formation_bmg2.png" style="width: 600px; height: 400px;" />
+</a>
+<a class="reference internal image-reference" href="../../_images/formation_bmg3.png"><img alt="../../_images/formation_bmg3.png" src="../../_images/formation_bmg3.png" style="width: 600px; height: 400px;" />
+</a>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>dont forget to save your project to take into acount your modifications</p>
+</div>
+</li>
+<li><p>Convert the bathymetry and the grid to CROCO framework</p>
+<p>Preprocessing of files are based on a set of python scripts.</p>
+<p>On Datarmor you can get a python with vacumm</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">module</span> <span class="n">load</span> <span class="n">vacumm</span><span class="o">/</span><span class="mf">3.4.0</span>
+</pre></div>
+</div>
+<ul>
+<li><p>Get the python script from CROCO directory</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="o">-</span><span class="n">r</span> <span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">datawork</span><span class="o">-</span><span class="n">croco</span><span class="o">/</span><span class="n">datarmor</span><span class="o">-</span><span class="n">only</span><span class="o">/</span><span class="n">TRAININGS</span><span class="o">/</span><span class="n">TRAINING_2021</span><span class="o">/</span><span class="n">MARS2CROCO</span><span class="o">/</span><span class="n">BATHY</span> <span class="o">.</span>
+<span class="n">cd</span> <span class="n">BATHY</span>
+</pre></div>
+</div>
+</li>
+<li><p>Edit the python script <strong>convert_bathymars2croco.py</strong> and set user parameters</p></li>
+<li><p>Launch the script</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">convert_bathymars2croco</span><span class="o">.</span><span class="n">py</span> <span class="n">bathy_file</span><span class="o">.</span><span class="n">nc</span>
+</pre></div>
+</div>
+<p>==&gt; You get croco_grd.nc</p>
+</li>
+<li><p>Check if your bathy seems ok</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ncview</span> <span class="n">croco_grd</span><span class="o">.</span><span class="n">nc</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="build-tidal-atlas-on-croco-grid">
+<h2>Build tidal atlas on CROCO grid<a class="headerlink" href="#build-tidal-atlas-on-croco-grid" title="Link to this heading">#</a></h2>
+<p>To get tide on your OBC, you need an atlas with harmonic constituents on your model grid <strong>croco_grd.nc</strong></p>
+<ul>
+<li><p>First you also need the following script</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">datawork</span><span class="o">-</span><span class="n">croco</span><span class="o">/</span><span class="n">datarmor</span><span class="o">-</span><span class="n">only</span><span class="o">/</span><span class="n">TRAININGS</span><span class="o">/</span><span class="n">TRAINING_2021</span><span class="o">/</span><span class="n">MARS2CROCO</span><span class="o">/</span><span class="n">TIDES</span><span class="o">/</span><span class="n">convert_fes2croco</span><span class="o">.</span><span class="n">py</span> <span class="o">.</span>
+<span class="n">cp</span> <span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">datawork</span><span class="o">-</span><span class="n">croco</span><span class="o">/</span><span class="n">datarmor</span><span class="o">-</span><span class="n">only</span><span class="o">/</span><span class="n">TRAININGS</span><span class="o">/</span><span class="n">TRAINING_2021</span><span class="o">/</span><span class="n">MARS2CROCO</span><span class="o">/</span><span class="n">TIDES</span><span class="o">/</span><span class="n">tides</span><span class="o">.</span><span class="n">txt</span> <span class="o">.</span>
+<span class="n">cp</span> <span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">datawork</span><span class="o">-</span><span class="n">croco</span><span class="o">/</span><span class="n">datarmor</span><span class="o">-</span><span class="n">only</span><span class="o">/</span><span class="n">TRAININGS</span><span class="o">/</span><span class="n">TRAINING_2021</span><span class="o">/</span><span class="n">batch_python</span> <span class="o">.</span>
+</pre></div>
+</div>
+</li>
+<li><p>Edit the python script to set the list of constituents you want in your Atlas</p></li>
+<li><p>The script need the <strong>croco_grd.nc</strong> file so you need to link it the directory</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ln</span> <span class="o">-</span><span class="n">s</span> <span class="o">../</span><span class="n">BATHY</span><span class="o">/</span><span class="n">croco_grd</span><span class="o">.</span><span class="n">nc</span> <span class="o">.</span>
+</pre></div>
+</div>
+</li>
+<li><p>Run the script</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">qsub</span> <span class="n">batch_python</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="d-initial-and-boundary-conditions">
+<span id="obcic"></span><h2>3D Initial and Boundary conditions<a class="headerlink" href="#d-initial-and-boundary-conditions" title="Link to this heading">#</a></h2>
+<p>This part deals with generation of OBC and IC for your grid, from an Ocean General Circulation Model (exemple :MERCATOR, HYCOM ..)</p>
+<ol class="arabic">
+<li><p>First you have to get the numerical solution which covers your grid and your period of simulation</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">datawork</span><span class="o">-</span><span class="n">croco</span><span class="o">/</span><span class="n">datarmor</span><span class="o">-</span><span class="n">only</span><span class="o">/</span><span class="n">DATA</span><span class="o">/</span><span class="n">MERCATOR_SOLUTION</span>
+</pre></div>
+</div>
+</li>
+<li><p>The second step is to interpolate this file on your grid. We use a fortran programm for this :</p>
+<ul>
+<li><p>Get the following directory</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">cp</span> <span class="o">-</span><span class="n">r</span> <span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">datawork</span><span class="o">-</span><span class="n">croco</span><span class="o">/</span><span class="n">datarmor</span><span class="o">-</span><span class="n">only</span><span class="o">/</span><span class="n">TRAININGS</span><span class="o">/</span><span class="n">TRAINING_2021</span><span class="o">/</span><span class="n">EXTRACT_CROCO</span> <span class="o">.</span>
+<span class="n">cd</span> <span class="n">EXTRACT</span>
+</pre></div>
+</div>
+</li>
+<li><p>Edit the namelist</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">vi</span> <span class="n">IN</span><span class="o">/</span><span class="n">namelist</span>
+</pre></div>
+</div>
+</li>
+<li><p>Change the mode (IC or OBC at once)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&amp;extractmode
+   l_extract_obc=.false.        ! compute Open Boundaries Conditions (set to true)
+   l_extract_ic=.false. /       ! compute Initial Conditions         (set to true)
+</pre></div>
+</div>
+</li>
+<li><p>Change the name of the input file with the MERCATOR file</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&amp;namcoarse
+   file_coarse = 'MERCATOR_PSY2V4.nc'   ! name of file containing data to be interpolated
+</pre></div>
+</div>
+</li>
+<li><p>In this section set the name of init and obc file, input bathy file and activate
+which obc you want to extract</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&amp;namfine
+   head_fine = 'head.useless'        ! head.CONF file (a line of the one used in MARS)
+   file_ic='init.nc'          ! name of ic  output file
+   file_fine_w = 'obc_west.nc'       ! name of west  obc output file
+   file_fine_e = 'obc_east.nc'       ! name of east  obc output file
+   file_fine_s = 'obc_south.nc'      ! name of south obc output file
+   file_fine_n = 'obc_north.nc'      ! name of north obc output file
+   l_obc_west  = .false.                  ! Interpolate west  obc ?
+   l_obc_east  = .false.                 ! Interpolate east  obc ?
+   l_obc_south = .false.                 ! Interpolate south obc ?
+   l_obc_north = .false.                 ! Interpolate north obc ?
+   obc_width = 2                        ! width of obc domain, must the same than in MARS
+   file_bathy_fine = 'bathy_rang1_2500_final.nc'
+</pre></div>
+</div>
+</li>
+<li><p>Adpat the parameters for interpolation :</p>
+<ul>
+<li><p>Set l_interpxyz to .false. ==&gt; it enables 2D interpolation with SCRIP and vertical interpolation with splines</p></li>
+<li><p>If your OGCM model is in SIGMA coordinates set your own intermediate Z vertical profile (used for vertical interpolation sigma to sigma)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Z</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">:</span><span class="n">immersion1</span><span class="p">:</span><span class="n">dh1_ref</span><span class="p">,</span><span class="n">immersion1</span><span class="p">:</span><span class="n">immersion2</span><span class="p">:</span><span class="n">dh2_ref</span><span class="p">,</span><span class="n">immersion2</span><span class="p">:</span><span class="n">immersion3</span><span class="p">:</span><span class="n">dh3_ref</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&amp;param_interp
+   l_interpxyz = .false.     !
+   rapdist = 6.0             ! only if l_interpxyz=.true. must be &lt;= 6
+   radius  = 20.0e+3         ! only if l_interpxyz=.true.
+   aspect_ratio = 10         !  only if l_interpxyz=.true.
+   dh1_ref=1.0               ! only if OGCM in Sigma (dz between 0 and immersion1)
+   immersion1 =40.0          ! only if OGCM in Sigma (first immersion below 0 in z profil)
+   dh2_ref= 2.0              ! only if OGCM in Sigma (dz between immersion1 and immersion2)
+   immersion2 =60.0          ! only if OGCM in Sigma (second immersion in z profil)
+   dh3_ref=5.0               ! only if OGCM in Sigma (dz between immersion2 and immersion3)
+   immersion3=200.0          ! only if OGCM in Sigma (last immersion in z profil : must be &gt;= MAX(H0) !!!)
+   nextrap = 10              ! 2D spatial extrapolation iteration
+   l_correct_rho=.false.          ! correct vertical density instabilities
+   l_complete_prof_first=.false.   ! extrapolate Z profils before doing interpolation
+   l_interp_conserv=.true.  /     ! perform conservative vericale interpolation instead of splines
+</pre></div>
+</div>
+</li>
+<li><p>Launch the executable in batch mode</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">qsub</span> <span class="n">batch_extract</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+<section id="build-a-new-configuration-with-croco">
+<h1>Build a new configuration  with CROCO<a class="headerlink" href="#build-a-new-configuration-with-croco" title="Link to this heading">#</a></h1>
+<p>Open a terminal and login to Datarmor</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span> <span class="o">-</span><span class="n">X</span> <span class="n">login</span><span class="nd">@datarmor</span>
+</pre></div>
+</div>
+<section id="environment-and-source-code">
+<h2>Environment and source code<a class="headerlink" href="#environment-and-source-code" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p>Setup environment</p>
+<ul>
+<li><p>Source this file to set some environment variables</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>cd $HOME
+cp /home/datawork-croco/datarmor-only/TRAININGS/TRAINING_2021/croco_env.* .
+source croco_env.csh
+</pre></div>
+</div>
+</li>
+<li><p>Build a “CROCO” directory on your $DATAWORK</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>cd $work
+mkdir TRAINING_2021
+cd TRAINING_2021
+mkdir croco
+mkdir CONFIGS
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Get the source code</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>cp -r $CROCO_DIR/../../SOURCE_CODES/CROCO/croco_git/croco_master/croco croco/.
+cp -r $CROCO_DIR/../../SOURCE_CODES/CROCO/croco_git/croco_tools croco/.
+</pre></div>
+</div>
+</li>
+<li><p>Create a new config</p>
+<ul>
+<li><p>Build a directory for your new configuration and get the following scripts
+from the source code directory</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>cd $confs
+mkdir my_config
+cd my_config
+mkdir CROCO_FILES
+cp $croco/OCEAN/param.h .
+cp $croco/OCEAN/cppdefs.h .
+cp $croco/OCEAN/jobcomp .
+cp $CROCO_DIR/job* .
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="edit-your-configuration-parameters-files">
+<h2>Edit your configuration parameters files<a class="headerlink" href="#edit-your-configuration-parameters-files" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p>Setup <strong>param.h</strong></p>
+<ul>
+<li><p>First section : define your domain dimensions (get xi_rho and eta_rho from <strong>croco_grd.nc</strong>)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>LLm0 = xi_rho-2 ; MMm0=eta_rho-2
+
+
+#elif defined REGIONAL
+# elif defined SEINE
+     parameter (LLm0=410,  MMm0=180,  N=20)   ! SEINE
+</pre></div>
+</div>
+</li>
+<li><p>Second section : define your MPI decomposition</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Choose</span> <span class="n">your</span> <span class="n">decomposition</span> <span class="n">so</span> <span class="n">number_procs</span><span class="o">=</span><span class="n">NP_XI</span><span class="o">*</span><span class="n">NP_ETA</span>
+
+<span class="c1">#ifdef MPI</span>
+  <span class="n">integer</span> <span class="n">NP_XI</span><span class="p">,</span> <span class="n">NP_ETA</span><span class="p">,</span> <span class="n">NNODES</span>
+  <span class="n">parameter</span> <span class="p">(</span><span class="n">NP_XI</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">NP_ETA</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>  <span class="n">NNODES</span><span class="o">=</span><span class="n">NP_XI</span><span class="o">*</span><span class="n">NP_ETA</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>If you are using WET_DRY set the critical depth</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>#ifdef WET_DRY
+      real D_wetdry             ! Critical Depth for Drying cells
+# else
+      parameter (D_wetdry=0.4)
+</pre></div>
+</div>
+</li>
+<li><p>Third section :: Number of harmonic components</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#else</span>
+  <span class="n">parameter</span> <span class="p">(</span><span class="n">Ntides</span><span class="o">=</span><span class="mi">114</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>Fourth section :: Number of river</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>#if defined PSOURCE || defined PSOURCE_NCFILE
+      integer Msrc               ! Number of point sources
+      parameter (Msrc=9)        ! ====== == ===== =======
+#endif
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Edit <strong>cppdef.h</strong> : Simple config with only tides at boundaries</p>
+<ul>
+<li><p>Activate <em>REGIONAL</em> case</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define REGIONAL        /* REGIONAL Applications */</span>
+</pre></div>
+</div>
+</li>
+<li><p>Set configuration name (same as <strong>param.h</strong>)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Configuration</span> <span class="n">Name</span> <span class="o">*/</span>
+<span class="c1"># define  MEDI5KM</span>
+</pre></div>
+</div>
+</li>
+<li><p>Set MPI parallelisation</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># define  MPI</span>
+</pre></div>
+</div>
+</li>
+<li><p>Activate TIDES and define Open boundary conditions according to your domain</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Open</span> <span class="n">Boundary</span> <span class="n">Conditions</span> <span class="o">*/</span>
+<span class="c1"># define  TIDES</span>
+<span class="c1"># undef  OBC_EAST</span>
+<span class="c1"># define  OBC_WEST</span>
+<span class="c1"># define  OBC_NORTH</span>
+<span class="c1"># undef   OBC_SOUTH</span>
+</pre></div>
+</div>
+</li>
+<li><p>In <strong>preselected options</strong> only change these ones :</p>
+<ul>
+<li><p>vertical mixing</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Vertical</span> <span class="n">Mixing</span> <span class="o">*/</span>
+<span class="c1"># define GLS_MIXING</span>
+</pre></div>
+</div>
+</li>
+<li><p>Analytical surface fluxes</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Surface</span> <span class="n">Forcing</span> <span class="o">*/</span>
+<span class="c1"># undef  BULK_FLUX</span>
+<span class="o">/*</span> <span class="n">Suppression</span> <span class="n">des</span> <span class="n">termes</span> <span class="n">atmospheriques</span> <span class="o">*/</span>
+<span class="c1"># define ANA_SSFLUX   /* analytical salinity flux */</span>
+<span class="c1"># define ANA_STFLUX   /* analytical Latent and Sensible flux */</span>
+<span class="c1"># define ANA_SMFLUX   /* surface momentum flux = wind */</span>
+<span class="c1"># define ANA_SRFLUX   /* surface short surface radiative */</span>
+<span class="c1"># define ANA_SST     /* climatological surface temperature */</span>
+<span class="c1"># define ANA_SSS      /* climatological surface salinity */</span>
+<span class="c1"># undef ANA_TCLIMA   /* climatological surface for others tracers */</span>
+</pre></div>
+</div>
+</li>
+<li><p>Lateral Forcing</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Lateral</span> <span class="n">Forcing</span> <span class="o">*/</span>
+<span class="c1"># undef CLIMATOLOGY</span>
+<span class="c1"># define ANA_INITIAL</span>
+<span class="c1"># define ANA_BRY</span>
+<span class="c1"># define FRC_BRY</span>
+<span class="c1"># ifdef FRC_BRY</span>
+<span class="c1">#  define Z_FRC_BRY</span>
+<span class="c1">#  define M2_FRC_BRY</span>
+<span class="c1">#  undef M3_FRC_BRY</span>
+<span class="c1">#  undef T_FRC_BRY</span>
+<span class="c1"># endif</span>
+</pre></div>
+</div>
+</li>
+<li><p>Bottom Forcing</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Bottom</span> <span class="n">Forcing</span> <span class="o">*/</span>
+<span class="c1"># define ANA_BSFLUX</span>
+<span class="c1"># define ANA_BTFLUX</span>
+</pre></div>
+</div>
+</li>
+<li><p>Desactivate source</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Point</span> <span class="n">Sources</span> <span class="o">-</span> <span class="n">Rivers</span> <span class="o">*/</span>
+<span class="c1"># undef PSOURCE</span>
+<span class="c1"># undef PSOURCE_NCFILE</span>
+<span class="c1"># ifdef PSOURCE_NCFILE</span>
+<span class="c1">#   define PSOURCE_NCFILE_TS</span>
+<span class="c1"># endif</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Compile the model in batch mode</p>
+<ul>
+<li><p>Edit your job comp and set the source code path</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>SOURCE=$croco/OCEAN
+</pre></div>
+</div>
+</li>
+<li><p>Launch the compilation</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">qsub</span> <span class="n">job_comp_datarmor</span><span class="o">.</span><span class="n">pbs</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>you should get a <strong>croco</strong> executable file</p>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Edit the config input file <strong>croco.in</strong></p>
+<ul>
+<li><p>Time stepping</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">time_stepping</span><span class="p">:</span> <span class="n">NTIMES</span>   <span class="n">dt</span><span class="p">[</span><span class="n">sec</span><span class="p">]</span>  <span class="n">NDTFAST</span>  <span class="n">NINFO</span>
+               <span class="mi">594000</span>      <span class="mi">40</span>     <span class="mi">10</span>      <span class="mi">1</span>
+</pre></div>
+</div>
+<ul>
+<li><p><strong>NTIMES</strong> : Number of global time step (dt)</p>
+<p>you can use this script to get NTIMES given your start and end date</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">datawork</span><span class="o">-</span><span class="n">croco</span><span class="o">/</span><span class="n">datarmor</span><span class="o">-</span><span class="n">only</span><span class="o">/</span><span class="n">FORMATION</span><span class="o">/</span><span class="n">PREPROC</span><span class="o">/</span><span class="n">calc_steps</span><span class="o">.</span><span class="n">py</span>
+<span class="n">Duration</span> <span class="n">of</span> <span class="n">your</span> <span class="n">simulation</span> <span class="o">==</span> <span class="n">NTIMES</span><span class="o">*</span><span class="n">dt</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>dt</strong> : baroclinic time step (depend on your mesh grid size)</p></li>
+<li><p><strong>NDTFAST</strong> : number of fast time step in one baroclinic time step</p></li>
+</ul>
+</li>
+<li><p>Sigma distribution</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">S</span><span class="o">-</span><span class="n">coord</span><span class="p">:</span> <span class="n">THETA_S</span><span class="p">,</span>   <span class="n">THETA_B</span><span class="p">,</span>    <span class="n">Hc</span> <span class="p">(</span><span class="n">m</span><span class="p">)</span>
+          <span class="mf">0.0</span><span class="n">d0</span>      <span class="mf">0.0</span><span class="n">d0</span>      <span class="mf">2000.0</span><span class="n">d0</span>
+</pre></div>
+</div>
+</li>
+<li><p>Origin date (only) for Netcdf</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">start_date</span><span class="p">:</span>
+ <span class="mi">01</span><span class="o">-</span><span class="mi">01</span><span class="o">-</span><span class="mi">1900</span> <span class="mi">00</span><span class="p">:</span><span class="mi">00</span><span class="p">:</span><span class="mi">00</span>
+</pre></div>
+</div>
+</li>
+<li><p>Set the path to your inputs files which should be in a <strong>CROCO_FILES</strong> directory</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span><span class="p">:</span>  <span class="n">filename</span>
+                 <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_grd</span><span class="o">.</span><span class="n">nc</span>
+<span class="n">forcing</span><span class="p">:</span> <span class="n">filename</span>
+                 <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_frc_manga16</span><span class="o">.</span><span class="n">nc</span>
+<span class="n">bulk_forcing</span><span class="p">:</span> <span class="n">filename</span>
+                 <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">bidon</span><span class="o">.</span><span class="n">nc</span>
+<span class="n">climatology</span><span class="p">:</span> <span class="n">filename</span>
+                 <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_clm</span><span class="o">.</span><span class="n">nc</span>
+<span class="n">boundary</span><span class="p">:</span> <span class="n">filename</span>
+                 <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_bry</span><span class="o">.</span><span class="n">nc</span>
+<span class="n">initial</span><span class="p">:</span> <span class="n">NRREC</span>  <span class="n">filename</span>
+          <span class="o">-</span><span class="mi">1</span>
+                 <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_ini</span><span class="o">.</span><span class="n">nc</span>
+<span class="n">restart</span><span class="p">:</span>          <span class="n">NRST</span><span class="p">,</span> <span class="n">NRPFRST</span> <span class="o">/</span> <span class="n">filename</span>
+                 <span class="mi">9000</span>     <span class="o">-</span><span class="mi">2</span>
+                 <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_rst</span><span class="o">.</span><span class="n">nc</span>
+<span class="n">history</span><span class="p">:</span> <span class="n">LDEFHIS</span><span class="p">,</span> <span class="n">NWRT</span><span class="p">,</span> <span class="n">NRPFHIS</span> <span class="o">/</span> <span class="n">filename</span>
+           <span class="n">T</span>      <span class="mi">90</span>       <span class="mi">0</span>
+                 <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_his</span><span class="o">.</span><span class="n">nc</span>
+<span class="n">averages</span><span class="p">:</span> <span class="n">NTSAVG</span><span class="p">,</span> <span class="n">NAVG</span><span class="p">,</span> <span class="n">NRPFAVG</span> <span class="o">/</span> <span class="n">filename</span>
+            <span class="mi">1</span>     <span class="mi">2140</span>     <span class="mi">0</span>
+                  <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_avg</span><span class="o">.</span><span class="n">nc</span>
+</pre></div>
+</div>
+</li>
+<li><p>Choose which variables you want to save in your output (T/F to activate/desactivate)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">primary_history_fields</span><span class="p">:</span> <span class="n">zeta</span> <span class="n">UBAR</span> <span class="n">VBAR</span>  <span class="n">U</span>  <span class="n">V</span>   <span class="n">wrtT</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">NT</span><span class="p">)</span>
+                   <span class="n">T</span>    <span class="n">F</span>   <span class="n">F</span>   <span class="n">T</span>  <span class="n">T</span>    <span class="mi">30</span><span class="o">*</span><span class="n">T</span>
+<span class="n">auxiliary_history_fields</span><span class="p">:</span>   <span class="n">rho</span> <span class="n">Omega</span>  <span class="n">W</span>  <span class="n">Akv</span>  <span class="n">Akt</span>  <span class="n">Aks</span> <span class="n">Visc3d</span> <span class="n">Diff3d</span>  <span class="n">HBL</span> <span class="n">HBBL</span> <span class="n">Bostr</span> <span class="n">Wstr</span> <span class="n">Ustr</span> <span class="n">Vstr</span> <span class="n">Shfl</span> <span class="n">Swfl</span> <span class="n">rsw</span> <span class="n">rlw</span> <span class="n">lat</span> <span class="n">sen</span>  <span class="n">HEL</span>
+                             <span class="n">F</span>   <span class="n">F</span>     <span class="n">F</span>   <span class="n">F</span>    <span class="n">F</span>    <span class="n">F</span>    <span class="n">F</span>     <span class="n">F</span>       <span class="n">F</span>   <span class="n">F</span>    <span class="n">F</span>     <span class="n">F</span>    <span class="n">F</span>    <span class="n">F</span>    <span class="n">F</span>    <span class="n">F</span>   <span class="mi">10</span><span class="o">*</span><span class="n">F</span>
+<span class="n">gls_history_fields</span><span class="p">:</span>   <span class="n">TKE</span>  <span class="n">GLS</span>  <span class="n">Lscale</span>
+                       <span class="n">F</span>     <span class="n">F</span>    <span class="n">F</span>
+
+<span class="n">primary_averages</span><span class="p">:</span> <span class="n">zeta</span> <span class="n">UBAR</span> <span class="n">VBAR</span>  <span class="n">U</span>  <span class="n">V</span>   <span class="n">wrtT</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">NT</span><span class="p">)</span>
+                   <span class="n">F</span>    <span class="n">F</span>    <span class="n">F</span>    <span class="n">F</span>  <span class="n">F</span>   <span class="mi">30</span><span class="o">*</span><span class="n">T</span>
+<span class="n">auxiliary_averages</span><span class="p">:</span> <span class="n">rho</span> <span class="n">Omega</span>  <span class="n">W</span>  <span class="n">Akv</span>  <span class="n">Akt</span>  <span class="n">Aks</span>  <span class="n">Visc3d</span> <span class="n">Diff3d</span> <span class="n">HBL</span> <span class="n">HBBL</span> <span class="n">Bostr</span> <span class="n">Wstr</span> <span class="n">Ustr</span> <span class="n">Vstr</span> <span class="n">Shfl</span> <span class="n">Swfl</span> <span class="n">rsw</span> <span class="n">rlw</span> <span class="n">lat</span> <span class="n">sen</span> <span class="n">HEL</span>
+                     <span class="n">F</span>   <span class="n">F</span>     <span class="n">F</span>   <span class="n">F</span>    <span class="n">F</span>    <span class="n">F</span>     <span class="n">F</span>     <span class="n">F</span>      <span class="n">F</span>   <span class="n">F</span>    <span class="n">F</span>     <span class="n">F</span>   <span class="n">F</span>    <span class="n">F</span>     <span class="n">F</span>    <span class="n">F</span>   <span class="mi">10</span><span class="o">*</span><span class="n">F</span>
+<span class="n">gls_averages</span><span class="p">:</span>   <span class="n">TKE</span>  <span class="n">GLS</span>  <span class="n">Lscale</span>
+                 <span class="n">F</span>     <span class="n">F</span>    <span class="n">F</span>
+</pre></div>
+</div>
+</li>
+<li><p>Set lateral viscosity (ONLY if UV_VIS2 or UV_VIS4 cpp key are  enabled)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">lateral_visc</span><span class="p">:</span>   <span class="n">VISC2</span><span class="p">,</span>    <span class="n">VISC4</span>    <span class="p">[</span><span class="n">m</span><span class="o">^</span><span class="mi">2</span><span class="o">/</span><span class="n">sec</span> <span class="k">for</span> <span class="nb">all</span><span class="p">]</span>
+                <span class="mf">6.34</span>       <span class="mf">0.</span>
+</pre></div>
+</div>
+</li>
+<li><p>Set lateral diffusivity (ONLY if UV_DIFF2 or UV_DIFF4 cpp key are  enabled)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">tracer_diff2</span><span class="p">:</span> <span class="n">TNU2</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">NT</span><span class="p">)</span>           <span class="p">[</span><span class="n">m</span><span class="o">^</span><span class="mi">2</span><span class="o">/</span><span class="n">sec</span> <span class="k">for</span> <span class="nb">all</span><span class="p">]</span>
+            <span class="mi">30</span><span class="o">*</span><span class="mf">1.</span><span class="n">d</span><span class="o">-</span><span class="mi">2</span>
+
+<span class="n">tracer_diff4</span><span class="p">:</span> <span class="n">TNU4</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="n">NT</span><span class="p">)</span>           <span class="p">[</span><span class="n">m</span><span class="o">^</span><span class="mi">4</span><span class="o">/</span><span class="n">sec</span> <span class="k">for</span> <span class="nb">all</span><span class="p">]</span>
+            <span class="mi">30</span><span class="o">*</span><span class="mf">0.</span><span class="n">d11</span>
+</pre></div>
+</div>
+</li>
+<li><p>Set bottom drag</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">bottom_drag</span><span class="p">:</span>     <span class="n">RDRG</span> <span class="p">[</span><span class="n">m</span><span class="o">/</span><span class="n">s</span><span class="p">],</span>  <span class="n">RDRG2</span><span class="p">,</span>  <span class="n">Zob</span> <span class="p">[</span><span class="n">m</span><span class="p">],</span>  <span class="n">Cdb_min</span><span class="p">,</span> <span class="n">Cdb_max</span>
+                <span class="mf">0.0</span><span class="n">d</span><span class="o">-</span><span class="mi">4</span>      <span class="mf">5.</span><span class="n">d</span><span class="o">-</span><span class="mi">3</span>    <span class="mf">3.5</span><span class="n">d</span><span class="o">-</span><span class="mi">3</span>     <span class="mf">1.</span><span class="n">d</span><span class="o">-</span><span class="mi">4</span>    <span class="mf">1.</span><span class="n">d</span><span class="o">-</span><span class="mi">1</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Barotropic mode :: RDRG superseded by RDRG2</p></li>
+<li><p>Baroclinc mode ::  RDRG superseded by RDRG2 superseded by Z0B</p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Edit <strong>batch_mpt</strong> to set the right number of nodes and walltime (1node=28 procs)</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#PBS -q mpi_3</span>
+<span class="c1">#PBS -l mem=8gb</span>
+<span class="c1">#PBS -l walltime=10:00:00</span>
+<span class="c1">#PBS -N CROCO_SEINE</span>
+</pre></div>
+</div>
+</li>
+<li><p>Launch the model</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">qsub</span> <span class="n">batch_mpt</span>
+</pre></div>
+</div>
+</li>
+<li><p>Visualize</p>
+<ul>
+<li><p>First use ncview</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">module</span> <span class="n">load</span> <span class="n">ncview</span>
+<span class="n">ncview</span> <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croc_his</span><span class="o">.</span><span class="n">nc</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+<section id="custom-you-configuration">
+<h1>Custom you configuration<a class="headerlink" href="#custom-you-configuration" title="Link to this heading">#</a></h1>
+<section id="add-a-source-for-a-river-discharge">
+<h2>Add a source for a river discharge<a class="headerlink" href="#add-a-source-for-a-river-discharge" title="Link to this heading">#</a></h2>
+<ul>
+<li><p>In <strong>cppdefs.h</strong> you should activate</p>
+<ul class="simple">
+<li><p><em>PSOURCE</em> : activate tracer for sources</p></li>
+<li><p>PSOURCE_NCFILE : if you want to use a chronological discharge (dont use it for now)</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Point</span> <span class="n">Sources</span> <span class="o">-</span> <span class="n">Rivers</span> <span class="o">*/</span>
+<span class="c1"># define PSOURCE</span>
+<span class="c1"># undef PSOURCE_NCFILE</span>
+<span class="c1"># ifdef PSOURCE_NCFILE</span>
+<span class="c1">#   define PSOURCE_NCFILE_TS</span>
+<span class="c1"># endif</span>
+</pre></div>
+</div>
+</li>
+<li><p>In <strong>param.h</strong> set the number of source points</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>#if defined PSOURCE || defined PSOURCE_NCFILE
+   integer Msrc               ! Number of point sources
+   parameter (Msrc=5)        ! ====== == ===== =======
+#endif
+</pre></div>
+</div>
+</li>
+<li><p>Compile your model</p></li>
+<li><p>Edit <strong>croco.in</strong> file</p>
+<p>First line is for the number of sources then there should be one line by source</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">psource</span><span class="p">:</span>   <span class="n">Nsrc</span>  <span class="n">Isrc</span>  <span class="n">Jsrc</span>  <span class="n">Dsrc</span>  <span class="n">Qbar</span> <span class="p">[</span><span class="n">m3</span><span class="o">/</span><span class="n">s</span><span class="p">]</span>    <span class="n">Lsrc</span>        <span class="n">Tsrc</span>
+            <span class="mi">1</span>
+                  <span class="mi">310</span>  <span class="mi">23</span>     <span class="mi">0</span>    <span class="o">-</span><span class="mf">900.</span>            <span class="n">T</span> <span class="n">T</span>      <span class="mf">0.</span> <span class="mf">0.</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Isrc,Jsrc</strong> : Coordinates of point sources</p></li>
+<li><p><strong>Dsrc</strong> : Direction of outflow (0 along u, 1 along v)</p></li>
+<li><p><strong>Qbar</strong> : Average discharge in m3/s (positive to the North/East, negative to the South/West)</p></li>
+<li><p><strong>Lsrc</strong> : Logical for associate tracers to the source (here Temp,Sal)</p></li>
+<li><p><strong>Tsrc</strong> : Tracer value (here Temp,Sal)</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="add-a-real-atmospheric-forcing">
+<h2>Add a real Atmospheric forcing<a class="headerlink" href="#add-a-real-atmospheric-forcing" title="Link to this heading">#</a></h2>
+<ul>
+<li><p>In <strong>cppdefs.h</strong> you should activate
+* <em>ONLINE</em> : Use online interpolation (spatial and temporal) from an meteo model on different grid
+* <em>AROME</em>  : data are formatted in MeteoFrance framework
+* <em>BULK_FLUX</em> : Compute bulk fluxes</p>
+<ul class="simple">
+<li><p><em>BULK_FAIRALL</em> : use FAIRALL formulation for bulk</p></li>
+<li><p><em>BULK_SMFLUX</em>  : compute surface momentum flux (from wind stress)</p></li>
+<li><p><em>READ_PATM</em> : Read atmospherical pressure in atm file and use it in the code for bulk and surface pressure gradient</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># define  BULK_FLUX</span>
+<span class="c1"># ifdef BULK_FLUX</span>
+<span class="c1">#  define BULK_FAIRALL</span>
+<span class="c1">#  undef BULK_LW</span>
+<span class="c1">#  undef BULK_EP</span>
+<span class="c1">#  define BULK_SMFLUX</span>
+<span class="c1">#  ifdef BULK_SMFLUX</span>
+<span class="c1">#   define BULK_SM_UPDATE</span>
+<span class="c1">#  endif</span>
+<span class="c1">#  undef  SST_SKIN</span>
+<span class="c1">#  undef  ANA_DIURNAL_SW</span>
+<span class="c1">#  define  ONLINE</span>
+<span class="c1">#  define AROME</span>
+<span class="c1">#  define READ_PATM</span>
+<span class="c1">#  undef  ERA_ECMWF</span>
+<span class="c1">#  undef  RELATIVE_WIND</span>
+<span class="c1"># else</span>
+<span class="c1">#  undef QCORRECTION</span>
+<span class="c1">#  undef SFLX_CORR</span>
+<span class="c1">#  undef ANA_DIURNAL_SW</span>
+<span class="c1"># endif</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Dont forget to remove analytical bulk fluxes</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/*</span> <span class="n">Suppression</span> <span class="n">des</span> <span class="n">termes</span> <span class="n">atmospheriques</span> <span class="o">*/</span>
+<span class="c1"># define ANA_SSFLUX   /* surface salinity */</span>
+<span class="c1"># define ANA_STFLUX   /* surface temperature */</span>
+<span class="c1"># undef ANA_SMFLUX   /* surface momentum flux = wind */</span>
+<span class="c1"># undef ANA_SRFLUX   /* surface short surface radiative */</span>
+<span class="c1"># define ANA_SST</span>
+<span class="c1"># define ANA_SSS</span>
+</pre></div>
+</div>
+</li>
+<li><p>Recompile the model</p></li>
+<li><p>Go to your configuration directory and make a link to this file</p></li>
+</ul>
+<dl class="simple">
+<dt>::</dt><dd><p>cd /home1/datawork/login/CROCO/config
+cd CROCO_FILES
+ln -s /home/datawork-croco/datarmor-only/DATA/METEOROLOGICAL_FORCINGS/ARPEGE-HR_2017_final.nc .</p>
+</dd>
+</dl>
+<ul>
+<li><p>Now edit the <strong>croco.in</strong> file  (see bottom of file)</p>
+<p>Set begin year, end year and mont, number of records per day in your dataset and the path of the file</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">online</span><span class="p">:</span>    <span class="n">byear</span>  <span class="n">bmonth</span> <span class="n">recordsperday</span> <span class="n">byearend</span> <span class="n">bmonthend</span> <span class="o">/</span> <span class="n">data</span> <span class="n">path</span>
+           <span class="mi">2017</span>   <span class="mi">1</span>      <span class="mi">24</span>             <span class="mi">2017</span>     <span class="mi">12</span>
+           <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">ARPEGE</span><span class="o">-</span><span class="n">HR_2017_final</span><span class="o">.</span><span class="n">nc</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="add-3d-ic-and-obc">
+<h2>Add 3D IC and OBC<a class="headerlink" href="#add-3d-ic-and-obc" title="Link to this heading">#</a></h2>
+<ul>
+<li><p>First you need to get your IC and OBC files see <a class="reference internal" href="#obcic"><span class="std std-ref">3D Initial and Boundary conditions</span></a></p></li>
+<li><p>Edit <strong>cppdefs.h</strong> to activate BRY conditions:</p>
+<ul class="simple">
+<li><p>undefine analytical Init and boundary conditions</p></li>
+<li><p>activate BRY for Tracers (T_FRC_BRY)</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># undef ANA_INITIAL</span>
+<span class="c1"># undef ANA_BRY</span>
+<span class="c1"># define FRC_BRY</span>
+<span class="c1"># ifdef FRC_BRY</span>
+<span class="c1">#  define Z_FRC_BRY</span>
+<span class="c1">#  define M2_FRC_BRY</span>
+<span class="c1">#  undef M3_FRC_BRY</span>
+<span class="c1">#  undef T_FRC_BRY</span>
+<span class="c1"># endif</span>
+</pre></div>
+</div>
+</li>
+<li><p>Compile the model</p></li>
+<li><p>Copy you croco_ic.nc and croco_bry.nc files in the CROCO_FILES diretory</p></li>
+<li><p>Edit <strong>croco.in</strong> file</p>
+<p>Set the path to your IC/OBC files</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">boundary</span><span class="p">:</span> <span class="n">filename</span>
+            <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_bry</span><span class="o">.</span><span class="n">nc</span>
+ <span class="n">initial</span><span class="p">:</span> <span class="n">NRREC</span>  <span class="n">filename</span>
+     <span class="o">-</span><span class="mi">1</span>
+            <span class="n">CROCO_FILES</span><span class="o">/</span><span class="n">croco_ini</span><span class="o">.</span><span class="n">nc</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When you start from an init file the start date of your simulation is the date of the file</p>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Preparation of forcing files</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-building-with-bmgtools">Mesh building with BMGTOOLS</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-tidal-atlas-on-croco-grid">Build tidal atlas on CROCO grid</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#d-initial-and-boundary-conditions">3D Initial and Boundary conditions</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#build-a-new-configuration-with-croco">Build a new configuration  with CROCO</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environment-and-source-code">Environment and source code</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#edit-your-configuration-parameters-files">Edit your configuration parameters files</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#custom-you-configuration">Custom you configuration</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-a-source-for-a-river-discharge">Add a source for a river discharge</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-a-real-atmospheric-forcing">Add a real Atmospheric forcing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#add-3d-ic-and-obc">Add 3D IC and OBC</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

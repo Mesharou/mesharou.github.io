@@ -1,0 +1,933 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>17.4.5.4. CROCO-WW3-WRF &#8212; Croco Doc 2.1.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=32e37178"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutos/tutos.18.coupling.run.owa';</script>
+    <link rel="icon" href="../_static/favicon_CROCO.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="17.4.6. Outputs, logs" href="tutos.18.coupling.output.html" />
+    <link rel="prev" title="17.4.5.3. CROCO-WW3" href="tutos.18.coupling.run.ow.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">⚠️ You're on a development branch of CROCO documentation. Work in progress! ⚠️</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_CROCO_2.png" class="logo__image only-light" alt="Croco Doc 2.1.0 documentation - Home"/>
+    <script>document.write(`<img src="../_static/logo_CROCO_2.png" class="logo__image only-dark" alt="Croco Doc 2.1.0 documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../model.html">Model Documentation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.equations.html">1. Governing Equations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.equations.hydro.html">1.1. Primitive Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.equations.qh.html">1.2. Quasi-Hydrostatic Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.equations.wci.html">1.3. Wave-averaged Equations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.equations.nbq.html">1.4. Non-Hydrostatic, Non-Boussinesq Equations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.variables.html">2. Model variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.grid.html">3. Grid and Coordinates</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.numerics.html">4. Numerics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.overview.html">4.1. Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.timestepping.html">4.2. Time Stepping</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.advec.html">4.3. Advection Schemes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.presgrad.html">4.4. Pressure gradient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.eos.html">4.5. Equation of State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.wet-dry.html">4.6. Wetting and Drying</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.numerics.nbq.html">4.7. Non-Boussinesq Solver</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.parametrizations.html">5. Parametrizations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.parametrizations.vmix.html">5.1. Vertical mixing parametrizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.parametrizations.diffusion.html">5.2. Horizontal diffusion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.parametrizations.friction.html">5.3. Bottom friction</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.parallel.html">6. Parallelisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.forcing.html">7. Atmospheric Surface Boundary Layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.bdy.obc.html">8. Open boundaries conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.river.html">9. Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.tide.html">10. Tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.stogen.html">11. Ensemble simulations and Stochastic processes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.wavemaker.html">12. Wavemaker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.nesting.html">13. Nesting Capabilities</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.modules.html">14. Other modules : sediment models, flow-obstruction models, biology models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.modules.bbl.html">14.1. Bottom Boundary Layer model</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../model/model.modules.sediment.html">14.2. Sediment models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.modules.sediment_usgs.html">14.2.1. USGS Sediment Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.modules.sediment_mustang.html">14.2.2. MUSTANG Sediment model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.modules.obst.html">14.3. OBSTRUCTIONS module : flow in presence of various obstructions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.modules.biogeo.html">14.4. Biogeochemical models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.coupling.html">15. Coupling CROCO with other models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.coupling.general.html">15.1. OASIS philosophy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.coupling.codechart.html">15.2. Detailed OASIS implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.coupling.variables.html">15.3. Coupled variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.coupling.grids.html">15.4. Grids</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../model/model.diag.html">16. I/O and Online Diagnostics</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.test.html">17. Testing CROCO</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.bench.html">17.1. Test Script</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../model/model.test_cases.html">17.2. Review of test cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.basin.html">17.2.1. Basin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.canyon.html">17.2.2. Canyon</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.equator.html">17.2.3. Equator</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.innershelf.html">17.2.4. Inner Shelf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.river.html">17.2.5. River Runoff</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.overflow.html">17.2.6. Gravitational/Overflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.seamount.html">17.2.7. Seamount</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.shelfront.html">17.2.8. Shelf front</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.soliton.html">17.2.9. Equatorial Rossby Wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.thacker.html">17.2.10. Thacker</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.upwelling.html">17.2.11. Upwelling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.vortex.html">17.2.12. Baroclinic Vortex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.internal.html">17.2.13. Internal Tide</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.igw.html">17.2.14. Internal Tide (COMODO)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.jet.html">17.2.15. Baroclinic Jet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.shoreface.html">17.2.16. Planar Beach</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.rip.html">17.2.17. Rip Current</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.flashrip.html">17.2.18. Flash Rips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.sandbar.html">17.2.19. Sandbar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.swash.html">17.2.20. Swash</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.tank.html">17.2.21. Tank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.acoustic.html">17.2.22. Acoustic wave</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.grav_adj.html">17.2.23. Gravitational Adjustment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.isoliton.html">17.2.24. Internal Soliton</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.kh_inst.html">17.2.25. Kelvin-Helmoltz Instability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.ts_hadv_test.html">17.2.26. Horizontal tracer advection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.sediment.html">17.2.27. Sediment test cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.kilpatrick.html">17.2.28. Kilpatrick</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../model/model.test_cases.seagrass.html">17.2.29. Seagrass</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../model/model.appendices.html">18. Appendices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.appendices.cppdefs.h.html">18.1. CPP keys files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.appendices.param.h.html">18.2. Parameter files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.appendices.croco.nml.html">18.3. Namelist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../model/model.appendices.romscompare.html">18.4. Comparison of ROMS and CROCO versions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../tutos.html">Tutorials</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="tutos.00.env.html">1. System requirements</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos.01.download.html">2. Download</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos.01.download.croco.html">2.1. Downloading CROCO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.01.download.others.html">2.2. Getting other codes (coupling)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.02.contents.html">3. Contents &amp; Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.03.summary.html">4. Summary of essential steps</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos.04.test_cases.html">5. Test Cases</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos.04.test_cases.basin.html">5.1. BASIN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.04.test_cases.own.html">5.2. Set up you own test case</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.05.config.html">6. Preparing a regional configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.06.prepro.html">7. Preprocessing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.07.compil.html">8. Compiling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.08.run.html">9. Running the model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.09.benguela.vhr.html">10. Increasing the resolution: BENGUELA_VHR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.10.run.inter.html">11. Running with interannual forcing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.12.nesting.html">12. Nesting Tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.13.rivers.html">13. Adding Rivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.14.tides.html">14. Adding tides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.15.postpro.html">15. Post processing</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos.17.NBQ.html">16. NBQ Tutorial</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos.17.NBQ1.html">16.1. Some important points about Large-Eddy Simulations (LES)</a></li>
+
+
+
+
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="tutos.18.coupling.html">17. Coupling tutorial</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="tutos.18.coupling.summary.html">17.1. Summary of steps for coupling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.18.coupling.compil.html">17.2. Compiling in coupled mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.18.coupling.simple.html">17.3. Simple CROCO-TOY coupled example</a></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="tutos.18.coupling.advanced.html">17.4. Advanced coupling tutorial</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="tutos.18.coupling.tools.html">17.4.1. Coupling tools contents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos.18.coupling.workflow.html">17.4.2. Coupling tools philosophy and workflow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos.18.coupling.config.html">17.4.3. Create your configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos.18.coupling.prepro.html">17.4.4. Pre-processing for coupled run</a></li>
+<li class="toctree-l4 current active"><a class="reference internal" href="tutos.18.coupling.run.html">17.4.5. Running in COUPLED mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="tutos.18.coupling.output.html">17.4.6. Outputs, logs</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.19.littoral.html">18. Littoral tutorial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.20.coastal.html">19. Realistic coastal configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutos.21.xios.html">20. XIOS</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="tutos.22.tips.html">21. Tips</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutos.22.tips.compil.html">21.1. Tips in case of errors during compilation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.22.tips.run.error.html">21.2. TIPS for errors at runtime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.22.tips.analytical.frc.html">21.3. Analytical forcing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutos.22.tips.MUSTANG.html">21.4. MUSTANG tips</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://gitlab.inria.fr/croco-ocean/croco_doc" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-gitlab"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/tutos/tutos.18.coupling.run.owa.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>CROCO-WW3-WRF</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="croco-ww3-wrf">
+<h1><span class="section-number">17.4.5.4. </span>CROCO-WW3-WRF<a class="headerlink" href="#croco-ww3-wrf" title="Link to this heading">#</a></h1>
+<p>In your ${CHOME} repository you should have already filled in <code class="docutils literal notranslate"><span class="pre">myenv_mypath.sh</span></code>.</p>
+<p>To prepare the run you need to modify the files <code class="docutils literal notranslate"><span class="pre">myjob.sh</span></code> and <code class="docutils literal notranslate"><span class="pre">mynamelist.sh</span></code>.</p>
+<ul>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">myjob.sh</span></code> , you will have to fill in information about dates, job sequence:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Real job duration in sec (converted to MACHINE format in submit job)</span>
+<span class="n">export</span> <span class="n">TIMEJOB</span><span class="o">=</span><span class="mi">1800</span>
+
+<span class="c1">#-------------------------------------------------------------------------------</span>
+<span class="c1"># Run date settings</span>
+<span class="c1">#-------------------------------------------------------------------------------</span>
+<span class="c1"># Your run can be divided into several jobs (e.g.: 1 year run into 12 jobs of 1 month)</span>
+
+<span class="c1"># Start date of the first Job</span>
+<span class="n">export</span> <span class="n">YEAR_BEGIN_JOB</span><span class="o">=</span><span class="mi">2005</span>
+<span class="n">export</span> <span class="n">MONTH_BEGIN_JOB</span><span class="o">=</span><span class="mi">1</span>
+<span class="n">export</span> <span class="n">DAY_BEGIN_JOB</span><span class="o">=</span><span class="mi">1</span>
+
+<span class="c1"># Duration of each Job</span>
+<span class="n">export</span> <span class="n">JOB_DUR_MTH</span><span class="o">=</span><span class="mi">1</span>
+<span class="n">export</span> <span class="n">JOB_DUR_DAY</span><span class="o">=</span><span class="mi">0</span>
+
+<span class="c1"># How many jobs do you want to launch?</span>
+<span class="n">export</span> <span class="n">NBJOB</span><span class="o">=</span><span class="mi">1</span>
+
+<span class="c1"># Do we start from a restart?</span>
+<span class="n">export</span> <span class="n">RESTART_FLAG</span><span class="o">=</span><span class="s2">"FALSE"</span>
+</pre></div>
+</div>
+<p>Along with the number of cpu you will use for each model</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># nb of CPUs for each model</span>
+<span class="n">export</span> <span class="n">NP_OCEX</span><span class="o">=</span><span class="mi">2</span>
+<span class="n">export</span> <span class="n">NP_OCEY</span><span class="o">=</span><span class="mi">2</span>
+<span class="n">export</span> <span class="n">NP_ATM</span><span class="o">=</span><span class="mi">14</span>
+<span class="n">export</span> <span class="n">NP_WAV</span><span class="o">=</span><span class="mi">4</span>
+</pre></div>
+</div>
+</li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">mynamelist.sh</span></code>, first specify the run type, and the name of the experiment:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># Run type (o/a/w, w.Afrc, oa, 2o1a, owa, owa.full...)
+#  - Will select the models to use reading letters o/w/a/toywav/toyoce/toyatm
+#  - Will select the executables, and some options (see in the following sections)
+#  - In coupled mode corresponds to the suffix of the OASIS_IN/namcouple.base.$RUNtype to use
+export RUNtype=owa
+export MOD=`echo $RUNtype | cut -d . -f 1`
+
+#  Name of the experiment you are about to launch (max 30. CHAR)
+export CEXPER=BENGUELA_example_${RUNtype}
+</pre></div>
+</div>
+<p>Then, there is a section indicating where the run will be executed and where
+the outputs and restarts will be stored:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>#-------------------------------------------------------------------------------
+# RUN_DIR
+#-------------------------------------------------------------------------------
+
+export EXEDIR_ROOT="$CWORK/rundir/${CEXPER}_execute"
+export OUTPUTDIR_ROOT="$CWORK/rundir/${CEXPER}_outputs"
+export RESTDIR_ROOT="$CWORK/rundir/${CEXPER}_restarts"
+
+export  JOBDIR_ROOT=${CHOME}/jobs_${CEXPER}
+</pre></div>
+</div>
+<p>Then, there are sections for the different components.</p>
+<p>For the coupler settings:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>#-------------------------------------------------------------------------------
+# CPL
+#-------------------------------------------------------------------------------
+
+# Namelist
+#---------
+# Note: namelist example files are provided in OASIS_IN/
+# if you want to use a pre-built weight file for grid interpolations, point to
+# e.g. namcouple.base.oa.smtho2a
+export namcouplename=namcouple.base.${RUNtype}
+
+# Coupling frequency
+#-------------------
+export CPL_FREQ=21600
+
+# Restart files for OASIS
+#------------------------
+# If TRUE: create OASIS restart files from pre-existing atm/oce/wav outputs.
+# If FALSE: create OASIS restart files from calm conditions (need to read at least the grid for each model)
+export CPL_restart="FALSE"
+export oce_rst_file="${OCE_FILES_DIR}/croco_grd.nc"
+export oce_rst_timeind=-1 # time index (-1 is last) in the file to extract as restart
+export atm_rst_file="${ATM_FILES_DIR}/wrfinput_dXX_2005_01_01_00" # the domain dXX will be automatically replaced
+export atm_rst_timeind=-1 # time index (-1 is last) in the file to extract as restart
+export wav_rst_file="${WAV_FILES_DIR}/ww3.200501.nc"
+export wav_rst_timeind=-1 # time index (-1 is last) in the file to extract as restart
+</pre></div>
+</div>
+<p>You should check the coupling frequency, the restart flag and path towards
+model files to use to create oasis restart files.</p>
+<p>For CROCO settings, first indicate if you request CROCO compilation:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>#-------------------------------------------------------------------------------
+# OCE
+#-------------------------------------------------------------------------------
+
+# Where to find or put the croco execuatble
+export OCE_EXE_DIR=${CHOME}/CROCO_IN
+
+# Online Compilation
+#-------------------
+#!!!!!!! IMPORTANT NOTE !!!!!!!
+# If activated, creates croco executable depending on this namelist.
+#   - In param.h it modifies the grid size, the number of procs in x and y direction with those given in myjob.sh
+#   - In cppdefs.h it modifies the following options with informations given below
+#       MPI, OA_COUPLING, OW_COUPLING, MRL_WCI,
+#       XIOS, LOGFILE, MPI_NOLAND,
+#       AGRIF, AGRIF_2WAY,
+#       BULK_FLUX, ONLINE, AROME, ARPEGE, ERA_ECMWF
+#       FRC_BRY, CLIMATOLOGY
+#       TIDES, PSOURCE, PSOURCE_NCFILE, PSOURCE_NCFILE_TS
+# Other changes of parameterizations, numerical schemes, etc should be made "by hand" in CROCO_IN/cppdefs.h.base
+#!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+export ONLINE_COMP=1
+</pre></div>
+</div>
+<p>Then, edit model time steps:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Time steps</span>
+<span class="c1">#-----------</span>
+<span class="n">export</span> <span class="n">DT_OCE</span><span class="o">=</span><span class="mi">3600</span>
+<span class="n">export</span> <span class="n">NDTFAST</span><span class="o">=</span><span class="mi">60</span>
+</pre></div>
+</div>
+<p>Then several options for zooms, wave coupling are provided.
+They are generally automatically set-up depending on the <code class="docutils literal notranslate"><span class="pre">RUNtype</span></code> defined
+at the beginning.</p>
+<p>Then, edit the options regarding the forcing files:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># Forcings
+#---------
+export ini_ext='ini_SODA' # ini extension file (ini_SODA,...)
+export bdy_ext='bry_SODA' # bry extension file (clm_SODA,bry_SODA,...)
+
+# flag for surface forcing should be true except in the case of atm coupling
+if [[ $MOD =~ .*a.* ]] ; then
+    export surfrc_flag="FALSE"
+else
+    export surfrc_flag="TRUE"
+fi
+export interponline=0 # switch (1=on, 0=off) for online surface interpolation. Only works with MONTHLY input files!
+export frc_ext='blk_ERA5' # surface forcing extension(blk_ERA5, frc_ERA5,...). If interponline=1 precise the type (ERA_ECMWF or AROME,  [CFSR by default], names as cppkey name in croco)
+
+export tide_flag="FALSE" # the forcing extension must be blk_??? otherwise tide forcing overwrites it
+export river_flag="FALSE"
+</pre></div>
+</div>
+<p>Finally edit CROCO output settings:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Output settings</span>
+<span class="c1">#----------------</span>
+<span class="c1">#!!! WARNING: when XIOS is activated the following values (for the model) are not taken into account</span>
+<span class="n">export</span> <span class="n">oce_his_sec</span><span class="o">=</span><span class="mi">86400</span>     <span class="c1"># history output interval (in number of second)</span>
+<span class="n">export</span> <span class="n">oce_avg_sec</span><span class="o">=</span><span class="mi">86400</span>     <span class="c1"># average output interval (in number of second)</span>
+</pre></div>
+</div>
+<p>Then continue with the atmospheric model section:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>#-------------------------------------------------------------------------------
+# ATM
+#-------------------------------------------------------------------------------
+
+# Where to find the atm exectuable
+if [[ $RUNtype =~ .*a.* &amp;&amp; ( $RUNtype =~ .*o.* || $RUNtype =~ .*w.* ) ]] ; then
+    export ATM_EXE_DIR=${ATM}/exe_coupled
+else
+    export ATM_EXE_DIR=${ATM}/exe_uncoupled
+fi
+</pre></div>
+</div>
+<p>First the paths for the executable are defined.
+Those are generally set-up with the <code class="docutils literal notranslate"><span class="pre">RUNtype</span></code> but can be changed if necessary.</p>
+<p>Then choose the namelist file, and namelist options: model time step, forcing
+files informations,
+Cd formulation (coupling with waves requires isftcflx=5), domains informations.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Other changes in the WRF namelist should be made “by hand” in the
+<code class="docutils literal notranslate"><span class="pre">WRF_IN/namelist.input.base.complete</span></code>.
+Only settings into  &lt;…&gt; in the namelist are automatically changed by
+the scripts</p>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># Namelist
+#---------
+#!!!!!!! IMPORTANT NOTE !!!!!!!
+# Changes of parameterizations, numerical schemes, etc in atmnamelist
+# should be made "by hand" in the WRF_IN/namelist.input.base.complete file
+# Only settings into &lt;...&gt; in WRF_IN/namelist.input.base.complete are automatically
+# filled in by the present mynamelist settings
+#!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+export atmnamelist=namelist.input.base.complete
+
+# Time steps
+#-----------
+export DT_ATM=150
+
+# Boundaries
+#-----------
+export interval_seconds=21600 # interval ( in sec ) of the lateral input
+export auxinput4_interval=360 # interval ( in min ) of bottom input
+export nbmetsoil=4
+export nbmetlevel=38
+
+# Physics
+#--------
+ # Cd formulation (default = 0, wave cpl needs = 5)
+if [[ $RUNtype =~ .*aw.* || $RUNtype =~ .*owa.* ]] ; then
+    export isftcflx=5
+else
+    export isftcflx=1
+fi
+
+# Domains
+#--------
+export NB_dom=1 # Number of coupled domains
+export wrfcpldom='d01' # which WRF domain to couple
+export nestfeedback="TRUE" # 1 way (FALSE) or 2 Way (TRUE) nesting
+export onlinecplmask="TRUE" # Erase existing CPLMASK and build default mask (depending on the nb of atm and oce domains)
+</pre></div>
+</div>
+<p>Then a section when using moving nest is available. It is important to note
+that to use the moving nest WRF has to be compiled with the moving nest option.
+In addition, in coupled mode, the moving nest can be used, but only the parent
+static model can be coupled through OASIS.
+A dedicated <code class="docutils literal notranslate"><span class="pre">Registry.EM</span></code> is available in <code class="docutils literal notranslate"><span class="pre">WRF_IN</span></code> to compile WRF with
+moving nest + coupling so that the moving nest receive surface updates from
+the parent static domain, that is coupled to the ocean or wave model.
+The following section is used only if the moving nest is activated
+<code class="docutils literal notranslate"><span class="pre">ATM_CASE=&quot;MOVING_NEST&quot;</span></code>. In other case keep <code class="docutils literal notranslate"><span class="pre">ATM_CASE=&quot;DEFAULT&quot;</span></code>,
+and ignore the rest of the section.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Moving nest</span>
+<span class="c1">#------------</span>
+<span class="n">export</span> <span class="n">ATM_CASE</span><span class="o">=</span><span class="s2">"DEFAULT"</span>  <span class="c1"># no moving nest: DEFAULT or with: MOVING_NEST</span>
+<span class="c1"># if ATM_CASE=DEFAULT, the following is not used</span>
+<span class="n">export</span> <span class="n">num_mv_nest</span><span class="o">=</span><span class="mi">1</span> <span class="c1"># number of moving nests</span>
+<span class="c1"># if several nest, the following variables need to have the format "1st_nest 2nd_nest"</span>
+<span class="n">export</span> <span class="n">ref_coef</span><span class="o">=</span><span class="s2">"3"</span> <span class="c1"># refinement coef for nest</span>
+<span class="n">export</span> <span class="n">ew_size</span><span class="o">=</span><span class="s2">"283"</span> <span class="c1"># nest size in east-west dim ([multiple of ref_coef] + 1)</span>
+<span class="n">export</span> <span class="n">ns_size</span><span class="o">=</span><span class="s2">"295"</span> <span class="c1"># nest size in north-south dim ([multiple of ref_coef] + 1)</span>
+<span class="n">export</span> <span class="n">i_prt_strt</span><span class="o">=</span><span class="s2">"580"</span> <span class="c1"># where nest is starting in parent's grid x-dim</span>
+<span class="n">export</span> <span class="n">j_prt_strt</span><span class="o">=</span><span class="s2">"59"</span> <span class="c1"># where nest is starting in parent's grid y-dim</span>
+<span class="c1"># Tracking parameters</span>
+<span class="n">export</span> <span class="n">vortex_interval</span><span class="o">=</span><span class="mi">5</span> <span class="c1"># When to update vortex position</span>
+<span class="n">export</span> <span class="n">max_vortex_speed</span><span class="o">=</span><span class="mi">40</span> <span class="c1"># Used to compute the search radius for the new vortex center position</span>
+<span class="n">export</span> <span class="n">corral_dist</span><span class="o">=</span><span class="mi">8</span> <span class="c1"># The closest distance between child and parend boundary (in parent grid cell)</span>
+<span class="n">export</span> <span class="n">track_level</span><span class="o">=</span><span class="mi">50000</span> <span class="c1"># The pressure level (in Pa) where the vortex is tracked</span>
+<span class="n">export</span> <span class="n">time_to_move</span><span class="o">=</span><span class="mi">0</span> <span class="c1"># The time (in minutes) until the nest is moved (at the beginning)</span>
+</pre></div>
+</div>
+<p>Then a section when using nudging (assimilation) is available. If not using
+nudging, ignore this section.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Nudging (assimilation) options</span>
+<span class="c1">#-------------------------------</span>
+<span class="n">export</span> <span class="n">switch_fdda</span><span class="o">=</span><span class="mi">0</span> <span class="c1"># To activate fdda nudging</span>
+<span class="n">export</span> <span class="n">nudgedom</span><span class="o">=</span><span class="s2">"1"</span> <span class="c1"># select which kind of nudging you want (1=grid-nudging, 2=spectral nudging) for each domain. Example for spectral nudging over parent only "2 0"</span>
+<span class="n">export</span> <span class="n">nudge_coef</span><span class="o">=</span><span class="s2">"0.0003"</span> <span class="c1"># nudge coef. Need to be the same size than nudge</span>
+<span class="n">export</span> <span class="n">nudge_interval_m</span><span class="o">=</span><span class="s2">"360"</span> <span class="c1"># time interval (in min) between analysis times</span>
+<span class="n">export</span> <span class="n">nudge_end_h</span><span class="o">=</span><span class="s2">"144"</span> <span class="c1"># time (in hours) to stop nudging after start of forecast</span>
+</pre></div>
+</div>
+<p>Finally, set the ouptut settings:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># Output settings
+#----------------
+#!!! WARNING: when XIOS is activated the following values (for the model) are not taken into account
+export atm_his_h=6                          # output interval (h)
+export atm_his_frames=1000 # $((31*24))     # nb of outputs per file
+export atm_diag_int_m=$((${atm_his_h}*60))  # diag output interval (m)
+export atm_diag_frames=1000                 # nb of diag outputs per file
+# file for specifying different than default output variables: OPTIONAL, leave empty if not used
+export atm_iofields='myoutfields.txt'
+</pre></div>
+</div>
+<p>Then continue with the wave model section:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>#-------------------------------------------------------------------------------
+# WAV
+#-------------------------------------------------------------------------------
+
+# Where to find the wav executable
+if [[ $RUNtype =~ .*owa.* ]] ; then
+    export WAV_EXE_DIR=${WAV}/exe_owa
+elif [[ $RUNtype =~ .*ow.* ]] ; then
+    export WAV_EXE_DIR=${WAV}/exe_ow
+elif [[ $RUNtype =~ .*aw.* ]] ; then
+    export WAV_EXE_DIR=${WAV}/exe_aw
+else
+    export WAV_EXE_DIR=${WAV}/exe_frc
+fi
+
+# Namelist
+#---------
+# Chosing the ww3_shel.inp.base.SHELL_EXT (see options in WW3_IN)
+if [[ $RUNtype =~ .*toy.* ]] ; then
+    export SHELL_EXT=$MOD
+else
+    export SHELL_EXT=$RUNtype
+fi
+</pre></div>
+</div>
+<p>First the paths for the executable are defined, and the ww3_shel namelist to use is defined.
+Those are generally set-up with the <code class="docutils literal notranslate"><span class="pre">RUNtupe</span></code> but can be changed if necessary.</p>
+<p>Then edit the ww3 time steps and grid settings (these will be updated in ww3_grid.inp):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Time steps</span>
+<span class="c1">#-----------</span>
+<span class="n">export</span> <span class="n">DT_WAV</span><span class="o">=</span><span class="mi">3600</span>     <span class="c1"># TMAX = 3*TCFL</span>
+<span class="n">export</span> <span class="n">DT_WW_PRO</span><span class="o">=</span><span class="mi">1200</span>  <span class="c1"># TCFL = 0.8 x dx/(g/fmin4pi) with fmin=0.0373 =&gt; 3-4 % of dx</span>
+<span class="n">export</span> <span class="n">DT_WW_REF</span><span class="o">=</span><span class="mi">1800</span>  <span class="c1"># TMAX / 2</span>
+<span class="n">export</span> <span class="n">DT_WW_SRC</span><span class="o">=</span><span class="mi">10</span>    <span class="c1"># TSRC = usually 10s  (could be between 5s and 60s)</span>
+
+<span class="c1"># Grid size</span>
+<span class="c1">#----------</span>
+<span class="n">export</span> <span class="n">wavnx</span><span class="o">=</span><span class="mi">41</span> <span class="p">;</span> <span class="n">export</span> <span class="n">wavny</span><span class="o">=</span><span class="mi">42</span>
+
+<span class="c1"># Parameter</span>
+<span class="c1">#----------</span>
+<span class="n">export</span> <span class="n">hmin</span><span class="o">=</span><span class="mi">75</span><span class="p">;</span> <span class="c1"># e.g. minimum water depth in CROCO (will be used to delimit coastline in WW3)</span>
+</pre></div>
+</div>
+<p>Then, choose the forcing to use for ww3:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># Forcing files
+#--------------
+# forcin: forcing file(s) PREFIX list (input file are supposed to be in the form: PREFIX_Y????M??.nc)
+# forcww3: name of ww3_prnc.inp extension, e.g current or wind/era5, see in WW3_IN directory
+if [[ $RUNtype =~ .*owa.* ]]; then
+    export forcin=()
+    export forcww3=()
+elif [[ $RUNtype =~ .*Afrc.* || $RUNtype =~ .*ow.* ]] ; then
+    export forcin=(ERA5_wind)
+    export forcww3=(wind.era5)
+elif [[ $RUNtype =~ .*Ofrc.* ]] ; then
+    export forcin=(CROCO_current CROCO_level)
+    export forcww3=(current level)
+elif [[ $RUNtype =~ .*frc.* ]] ; then
+    export forcin=(ERA5_wind CROCO_current CROCO_level)
+    export forcww3=(wind.era5 current level)
+fi
+</pre></div>
+</div>
+<p>As well as the boundary data (can be left empty):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Boundary files</span>
+<span class="c1">#---------------</span>
+<span class="c1"># prefix for boundary files (leave empty is none), there are supposed to be in WAV_FILES_DIR</span>
+<span class="n">export</span> <span class="n">bouncin</span><span class="o">=</span>
+</pre></div>
+</div>
+<p>Finally, set output settings:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># Output settings
+#----------------
+export wav_int=21600  # output interval (s)
+export wav_pnt=0  # point output interval. Put 0 if no point output
+export point_output_list=${WAV_FILES_DIR}/my_point_output_test.txt # file where to find list of point (format: lon lat name) to output spectrum
+export wav_trck=0     # track output interval. Put 0 if no track output
+export flagout="TRUE" # Keep (TRUE) or not (FALSE) the ww3 output binary files (e.g. out_grd.ww3)
+</pre></div>
+</div>
+</li>
+<li><p>Now that you have completed the necessary files, you are ready to run your
+simulation. To do so, simply do</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">./</span><span class="n">submitjob</span><span class="o">.</span><span class="n">sh</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="tutos.18.coupling.run.ow.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">17.4.5.3. </span>CROCO-WW3</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="tutos.18.coupling.output.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">17.4.6. </span>Outputs, logs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By S. Jullien, M. Caillaud, R. Benshila, L. Bordois, G. Cambon, F. Dufois, F. Dumas, J. Gula, M. Le Corre, S. Le Gac, S. Le Gentil, F. Lemarié, P. Marchesiello, G. Morvan, J. Pianezze, L. Renault, A.L. Schaefer, M. Schreiber, S. Theetten, S. Valat
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
