@@ -5,11 +5,13 @@
 ##  Presentations
 
 
-<!---
+
 
 **[Presentation #1 ][p1]**  
 
   [p1]: 1_Numerical_modeling.pdf
+
+<!---
 
 **[Presentation #2 ][p2]**  
 
@@ -63,12 +65,13 @@
 
   [t1]: Activity1.html
 
-<!---
   
 **[Activity #2 ][t2]**  
 
   [t2]: Activity2.html
 
+
+<!---
 
 **[Activity #3 ][t3]**  
 
@@ -138,6 +141,12 @@
 
 ###  Doc
 
+
+**[Documentation Croco ][p30]**  
+
+  [p30]: croco_doc/model.html
+  
+  
 **[Diagnostics Croco ][p31]**  
 
   [p31]: diagnostics_barotropic_vorticity.pdf
