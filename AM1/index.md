@@ -21,7 +21,8 @@
   
   [as1]: TD1_AM1_2627_Solution.pdf 
 
-**[td #2 ][a2]**
+**[td #2 ][a2]** and **[solution][as2]**
+
 
 
   [a2]: TD2_AM1_2627.pdf
