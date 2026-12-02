@@ -5,19 +5,31 @@
 ##  Presentations
 
 
-**[#1 Introduction ][c1]**  
+**[#1 Introduction (history)][c1]**  
 
-  [c1]: Cours/1_introduction.pdf
+  [c1]: Cours/1_introduction_history.pdf
   
-**[#1 Introduction suite][c1bis]**  
+**[#2 Introduction (writing today)][c2]**  
 
-  [c1bis]: Cours/1_introduction_part2.pdf
+  [c2]: Cours/2_introduction_writing_today.pdf
+  
+  
+**[#3 Introduction (writing today)][c3]**  
+
+  [c3]: Cours/3_introduction_AI.pdf
   
 
-**[#2 Scientific Paper ][c2]**  
+**[#4 Scientific Paper ][c4]**  
 
-  [c2]: Cours/2_Scientific_paper.pdf
+  [c4]: Cours/4_Scientific_paper.pdf
+  
+  
+**[#5 Effective writing ][c5]**  
 
+  [c5]: Cours/5_Effective_writing_part1.pdf
+  
+  
+  
 <!---
 
 
