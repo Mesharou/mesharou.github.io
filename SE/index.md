@@ -29,36 +29,6 @@
   [c5]: Cours/5_Effective_writing_part1.pdf
   
   
-  
-<!---
-
-
-**[#3 Scientific Report ][c3]**  
-
-  [c3]: Cours/3_Scientific_report.pdf
-  
-  
-**[#4 Effective writing ][c4]**  
-
-  [c4]: Cours/4_Effective_writing.pdf
-  
-  
-**[#5 Effective writing ][c5]**  
-
-  [c5]: Cours/5_Effective_writing.pdf
-  
-   
-**[#6 Effective writing ][c6]**  
-
-  [c6]: Cours/6_Effective_writing.pdf
-  
-  
-**[#7 Writing and revising ][c7]**  
-
-  [c7]: Cours/7_Writing_and_revising.pdf
-  
---->
-
 ##  Reviews
 <!---
 **Document for reviews ([pdf][r1]/[doc][r2])**  
