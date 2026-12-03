@@ -29,6 +29,18 @@
   [c5]: Cours/5_Effective_writing_part1.pdf
   
   
+**[#6 Effective writing ][c6]**  
+
+  [c6]: Cours/6_Effective_writing_part2.pdf
+  
+    
+**[#7 Effective writing ][c7]**  
+
+  [c7]: Cours/7_Effective_writing_Tips.pdf
+  
+  
+  
+  
 ##  Reviews
 <!---
 **Document for reviews ([pdf][r1]/[doc][r2])**  
