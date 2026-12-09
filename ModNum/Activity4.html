@@ -331,175 +331,112 @@ kbd {
 
 <body>
 
-<h1 id="toc_0">IV - Set up and run a regional configuration</h1>
+<h1 id="toc_0">Run an idealized ocean basin IV</h1>
 
-<p>We are going to use the Python version of the Croco tools to generate a grid, initial and boundary files, as well as atmospheric data to run a regional simulation in the region of Benguela.</p>
+<h2 id="toc_1">Impact of explicit/implicit viscosity</h2>
 
-<p>The detailed explanations are available <a href="https://croco-ocean.gitlabpages.inria.fr/croco_pytools/">here</a>. The main steps and the instructions specific to the IUEM computers are explained below.</p>
+<p>We will re-run the previous turbulent case (with or without topography) using different numerical choices. We will then compare how the gyre evolves, along with its barotropic vorticity and kinetic energy budgets.</p>
 
-<p>It is also possible to do everything in matlab (see <a href="Activity4_matlab.pdf">Activity</a>)</p>
+<p>More information on the available advection schemes is in the <a href="https://croco-ocean.gitlabpages.inria.fr/croco_doc/model/model.numerics.advec.html">CROCO documentation</a>.</p>
 
-<h2 id="toc_1">Download the croco tools</h2>
+<h3 id="toc_2">Setup</h3>
 
-<p>see <a href="https://croco-ocean.gitlabpages.inria.fr/croco_pytools/prepro/tuto.env.html">tuto.env.html</a></p>
+<ol>
+<li><p>Start from the turbulent BASIN case at the end of Activity 2, with the vorticity diagnostics switched on (<code>DIAGNOSTICS_VRT</code>).</p></li>
+<li><p>Turn on the kinetic energy diagnostics by adding this line to <code>cppdefs.h</code>:</p>
 
-<ul>
-<li>Create a folder where you will run the model and a folder where you will put the grd, ini and bry files.</li>
-</ul>
+<div><pre><code class="language-c"># define DIAGNOSTICS_KE</code></pre></div></li>
+<li><p>Add the following blocks to <code>croco_BASIN.nml</code> (see <code>~/ModNum/croco/croco_full.nml</code> for reference):</p>
 
-<div><pre><code class="language-none">mkdir -p ~/ModNum/case_regional/CROCO_FILES</code></pre></div>
+<div><pre><code class="language-fortran">! --- Kinetic energy diagnostics (CPP: DIAGNOSTICS_KE) ---
 
-<ul>
-<li>Download the croco pytools:</li>
-</ul>
+&amp;croco_diags_ek
+ ldefdiags_ek  = .true.
+ nwrtdiags_ek  = 0
+ nrpfdiags_ek  = 0
+ diags_ekname  = &quot;croco_diags_ek.nc&quot;
+/
 
-<div><pre><code class="language-none">cd ~/ModNum/case_regional/
-git clone https://gitlab.inria.fr/croco-ocean/croco_pytools.git</code></pre></div>
+&amp;croco_diags_ek_avg
+ ! requires DIAGNOSTICS_KE and AVERAGES
+ ldefdiags_ek_avg = .true.
+ ntsdiags_ek_avg  = 1
+ nwrtdiags_ek_avg = 0
+ nrpfdiags_ek_avg = 0
+ diags_ekname_avg = &quot;croco_diags_ek_avg.nc&quot;
+/</code></pre></div></li>
+</ol>
 
-<ul>
-<li>Create a python environment (for example with mamba):</li>
-</ul>
+<h3 id="toc_3">Simulations</h3>
 
-<div><pre><code class="language-none">cd ./croco_pytools
-module purge; module load mamba
-mamba create -p ~/.mamba/croco_pyenv -f env.yml
-mamba activate ~.mamba/croco_pyenv</code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left">Simulation</th>
+<th style="text-align: center">Implicit viscosity/diffusion</th>
+<th style="text-align: center">Explicit viscosity/diffusion</th>
+</tr>
+</thead>
 
-<ul>
-<li>Compile Fortran dependencies:</li>
-</ul>
+<tbody>
+<tr>
+<td style="text-align: left">1</td>
+<td style="text-align: center">No</td>
+<td style="text-align: center">Yes (10,000 m²/s)</td>
+</tr>
+<tr>
+<td style="text-align: left">2</td>
+<td style="text-align: center">Yes</td>
+<td style="text-align: center">No</td>
+</tr>
+<tr>
+<td style="text-align: left">3</td>
+<td style="text-align: center">No</td>
+<td style="text-align: center">No</td>
+</tr>
+</tbody>
+</table>
 
-<div><pre><code class="language-none">cd prepro/Modules/tools_fort_routines
-make clean
-make</code></pre></div>
-
-<h2 id="toc_2">Download the datasets</h2>
-
-<p>see <a href="https://croco-ocean.gitlabpages.inria.fr/croco_pytools/prepro/tuto.download.html">tuto.download.html</a></p>
-
-<p>We will need topography data, an ocean reanalysis (GLORYS form Mercator), and atmospheric data (ERA5).</p>
-
-<p>The data for the Benguela region have already been downloaded and are available here <code>/forums/public/pub/Data/</code>.</p>
-
-<p>For your project, you will have to re-download GLORYS and ERA5 data for your specific region using the scripts <code>download_mercator.py</code> and <code>download_era5.py</code>. Instructions are available in <a href="https://croco-ocean.gitlabpages.inria.fr/croco_pytools/prepro/tuto.download.html">tuto.download.html</a>. In particular, it will require you to create CMEMS and Copernicus accounts online.</p>
-
-<h2 id="toc_3">Create the files</h2>
-
-<div><pre><code class="language-none">cd ~/ModNum/case_regional/croco_pytools/prepro</code></pre></div>
-
-<ul>
-<li>Download the file benguela.ini containing the requested user-defined parameters:</li>
-</ul>
-
-<div><pre><code class="language-none">wget jgula.fr/ModNum/benguela.ini</code></pre></div>
-
-<ul>
-<li>Create the grid:</li>
-</ul>
-
-<div><pre><code class="language-none">python make_grid.py benguela.ini</code></pre></div>
-
-<ul>
-<li>Create the initial file:</li>
-</ul>
-
-<div><pre><code class="language-none">python make_ini.py benguela.ini</code></pre></div>
+<h4 id="toc_4">Simulation 1: explicit viscosity only</h4>
 
 <ul>
-<li>Create the boundary file:</li>
+<li><p>To avoid implicit viscosity/diffusion, choose a centred advection scheme (C2, C4 or C6), e.g.:</p>
+
+<div><pre><code class="language-c"># define UV_HADV_C4
+# define TS_HADV_C4</code></pre></div></li>
+<li><p>To add explicit viscosity/diffusion, define:</p>
+
+<div><pre><code class="language-c"># define UV_VIS2
+# define TS_DIF2</code></pre></div>
+
+<p>Then set the values in <code>croco.in</code> (<code>lateral_visc</code> and <code>tracer_diff2</code>).</p></li>
 </ul>
 
-<div><pre><code class="language-none">python make_bry.py benguela.ini</code></pre></div>
+<h4 id="toc_5">Simulation 2: implicit viscosity only</h4>
 
 <ul>
-<li>You should now see the corresponding files:</li>
+<li>Use an upwind-biased advection scheme (e.g. UP3), and switch off explicit viscosity/diffusion.</li>
 </ul>
 
-<div><pre><code class="language-none">ls ~/ModNum/case_regional/CROCO_FILES
-
-croco_grd.nc
-croco_ini_mercator_Y2024M01.nc
-croco_bry_mercator_Y2024M01.nc</code></pre></div>
-
-<h2 id="toc_4">Compile and run the BENGUELA_LR case</h2>
+<h4 id="toc_6">Simulation 3: no viscosity</h4>
 
 <ul>
-<li><p>Download and untar the croco code if you don’t have it (see <a href="https://www.jgula.fr/ModNum/Activity1.html">Activity 1</a>).</p></li>
-<li><p>We need the following files: <code>jobcomp</code>, <code>cppdefs.h</code>, <code>param.h</code>, <code>croco.in</code> so copy them into the folder you just created:</p>
-
-<div><pre><code class="language-none">cp ~/ModNum/croco/OCEAN/jobcomp ~/ModNum/case_regional/
-cp ~/ModNum/croco/OCEAN/cppdefs.h ~/ModNum/case_regional/
-cp ~/ModNum/croco/OCEAN/param.h ~/ModNum/case_regional/
-cp ~/ModNum/croco/OCEAN/croco.in ~/ModNum/case_regional/</code></pre></div></li>
-<li><p>You might need to edit the <code>jobcomp</code> to specify the location of the source code and edit the <code>cppdefs.h</code> and <code>param.h</code> to run the model using openMP (see <a href="https://www.jgula.fr/ModNum/Activity1.html">Activity 1</a>).</p></li>
-<li><p>We also need to modify <code>cppdefs.h</code> to use the ERA5 dataset:</p></li>
+<li>Use neither implicit nor explicit horizontal viscosity/diffusion.</li>
 </ul>
 
-<div><pre><code class="language-none">#  define  ONLINE
-#  define  ERA_ECMWF</code></pre></div>
+<blockquote>
+<p><strong>Note:</strong> Expect grid-scale noise, or possibly the run blowing up.</p>
+</blockquote>
 
-<ul>
-<li>Compile the code:</li>
-</ul>
+<h3 id="toc_7">Analysis</h3>
 
-<div><pre><code class="language-none">module load intel/12.1 netcdf/c-4.4.1.1-intel12 netcdf/fortran-4.4.4-intel12
-./jobcomp</code></pre></div>
+<p>For each simulation:</p>
 
-<ul>
-<li>We finally need to modify <code>croco.in</code> to specify the location of the grd/bry/ini files and the ERA5 dataset, increase the duration of the run to 1 year and specify a larger output frequency for history and average files:</li>
-</ul>
-
-<div><pre><code class="language-none">time_stepping: NTIMES   dt[sec]  NDTFAST  NINFO
-                8760      3600      60      1
-
-...
-
-
-boundary: filename
-    CROCO_FILES/croco_bry_mercator_.nc
-initial: NRREC / filename
-          1
-    CROCO_FILES/croco_ini_mercator_Y2024M01.nc
-restart:          NRST, NRPFRST / filename
-                   8760    -1
-    CROCO_FILES/croco_rst.nc
-
-history: LDEFHIS, NWRT, NRPFHIS / filename
-            T      240     0
-    CROCO_FILES/croco_his.nc
-averages: NTSAVG, NAVG, NRPFAVG / filename
-            1      720     0
-    CROCO_FILES/croco_avg.nc
-...
-
-online:    byear  bmonth recordsperday byearend bmonthend / data path
-           2024   1      4             2025     3
-/forums/public/pub/Data/DATA_METEO/ERA5/
-
-</code></pre></div>
-
-<ul>
-<li><p>run the model:
-<code>
-./croco croco.in
-</code></p></li>
-<li><p>You should now see:</p></li>
-</ul>
-
-<div><pre><code class="language-none">ls ~/ModNum/case_regional/CROCO_FILES
-
-croco_his.nc
-croco_avg.nc</code></pre></div>
-
-<h2 id="toc_5">Analyze the simulation:</h2>
-
-<p>As previously done in <a href="https://www.jgula.fr/ModNum/Activity3.html">Activity 3</a>:</p>
-
-<ul>
-<li><p>Plot a vertical section of temperature across the domain. You can find basic example scripts <a href="https://github.com/Mesharou/mesharou.github.io/blob/master/ModNum/example_croco.ipynb">here</a> and <a href="https://github.com/Mesharou/mesharou.github.io/blob/master/ModNum/example_croco_array.ipynb">here</a></p></li>
-<li><p>Plot the relative vorticity at the surface at different times of the simulation.</p></li>
-<li><p>Plot the time evolution of the domain integral of surface kinetic energy over the duration of the simulation.</p></li>
-</ul>
+<ol>
+<li>Compare the velocity or vorticity fields. What differences do you see?</li>
+<li>Plot the terms of the barotropic vorticity budget.</li>
+<li>Plot the terms of the kinetic energy budget, averaged over the last year of the simulation. The terms are described <a href="https://www.jgula.fr/ModNum/croco_doc/model/model.diag.html#kinetic-energy-budget-terms">here</a>.</li>
+</ol>
 
 
 

@@ -11,13 +11,13 @@
 
   [p1]: 1_Numerical_modeling.pdf
 
-<!---
+
 
 **[Presentation #2 ][p2]**  
 
   [p2]: 2_Numerical_modeling.pdf
 
-
+<!---
 
 **[Presentation #3 ][p3]**  
 
@@ -71,12 +71,11 @@
   [t2]: Activity2.html
 
 
-<!---
-
 **[Activity #3 ][t3]**  
 
   [t3]: Activity3.html
   
+<!---
 
 **[Activity #4 ][t4]**  
 

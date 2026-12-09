@@ -333,75 +333,90 @@ kbd {
 
 <h1 id="toc_0">Run an idealized ocean basin III</h1>
 
-<h2 id="toc_1">Impact of a topographic slope</h2>
+<h2 id="toc_1">Analysis of the simulation</h2>
 
-<p>Building on the previous case (the turbulent gyre at the end of Activity 2):</p>
+<p>Example scripts to get started:</p>
 
 <ul>
-<li>Edit the file <code>ana_grid.F</code> and add a zonal topographic slope at the western boundary. </li>
+<li><a href="https://github.com/Mesharou/mesharou.github.io/blob/master/ModNum/example_croco.ipynb">example_croco.ipynb</a>: needs <a href="https://jgula.fr/ModNum/tools.py">tools.py</a>, placed in the same folder as the notebook.</li>
+<li><a href="https://github.com/Mesharou/mesharou.github.io/blob/master/ModNum/example_croco_xarray.ipynb">example_croco_xarray.ipynb</a>: needs <a href="https://jgula.fr/ModNum/xcroco.py">xcroco.py</a>, placed in the same folder as the notebook, and the <code>xarray</code> package (<code>pip install xarray</code> or <code>conda install xarray</code>).</li>
 </ul>
 
-<div><pre><code class="language-none"># elif defined BASIN
-      do j=JstrR,JendR
-        do i=IstrR,IendR
-          h(i,j)=depth * ( 1. -  exp(-10.*(xr(i,j)/xl)))
-        enddo
-      enddo
-</code></pre></div>
+<h3 id="toc_2">Surface kinetic energy</h3>
 
-<ul>
-<li><p>Check the barotropic vorticity balance. What is now the dominant balance at the western boundary? </p></li>
-<li><p>Check http://jgula.fr/ModNum/HughesDeCuevas01.pdf for the interpretation of the results. Is the dominant vorticity balance you obtain consistent with their results?</p></li>
-<li><p>Plot a vertical section of temperature or density across the domain. You can find basic example scripts <a href="https://github.com/Mesharou/mesharou.github.io/blob/master/ModNum/example_croco.ipynb">here</a> and <a href="https://github.com/Mesharou/mesharou.github.io/blob/master/ModNum/example_croco_array.ipynb">here</a></p></li>
-<li><p>Plot the kinetic energy at the surface at the last time-step of the simulation. </p></li>
-<li><p>Plot the time evolution of the domain integral of kinetic energy over the duration of the simulation.</p></li>
-</ul>
+<ol>
+<li>Plot the surface kinetic energy per unit mass, \(KE = \tfrac{1}{2}(u^2 + v^2)\), at several times during the simulation (e.g. early, middle and final time steps). Pay attention to the grid used in the model.</li>
+</ol>
 
-<h2 id="toc_2">Impact of seamounts</h2>
+<blockquote>
+<p><strong>Grid hint:</strong> The model uses an Arakawa C-grid, so \(u\) and \(v\) are not stored at the same location.</p>
+</blockquote>
 
-<ul>
-<li><p>Edit the file <code>ana_grid.F</code> and add a seamount (or a chain of seamounts) in the middle of your domain. </p></li>
-<li><p>Edit the file <code>param.h</code> and increase the number of points in the vertical:</p>
+<h3 id="toc_3">Surface relative vorticity</h3>
 
-<div><pre><code class="language-none">  #if defined BASIN
-  parameter (LLm0=120,   MMm0=100,   N=20)</code></pre></div></li>
-<li><p>Plot a vertical section of temperature or density across the domain</p></li>
-<li><p>Plot the relative vorticity at the surface.</p></li>
-<li><p>Plot a horizontal section of relative vorticity at the seamount mid-depth.</p></li>
-</ul>
+<ol>
+<li>Plot the surface relative vorticity, \(\zeta = \partial_x v - \partial_y u\), at the same times as above. Again, pay attention to where the u- and v-points sit on the grid.</li>
+</ol>
 
-<h2 id="toc_3">Impact of explicit/implicit viscosity</h2>
+<blockquote>
+<p><strong>Grid hint:</strong> Use the grid metrics (<code>pm = 1/dx</code>, <code>pn = 1/dy</code>) at the right points.</p>
+</blockquote>
 
-<p>We will re-run the turbulent case (with or without without topography) with different numerical choices and compare the evolution of the gyre and the barotropic vorticity budget. You can find more info on the available advective schemes <a href="https://croco-ocean.gitlabpages.inria.fr/croco_doc/model/model.numerics.advec.html">here</a></p>
+<h3 id="toc_4">Vertical sections</h3>
 
-<ul>
-<li>Start from the turbulent BASIN case at the end of Activity 2 (with vorticity diagnostics included)</li>
-<li><p>Run the following setups:</p>
+<ol>
+<li>Plot zonal and meridional sections of temperature and kinetic energy across an interesting part of your domain at the final time step.</li>
+</ol>
 
-<ul>
-<li>Simulation 1: choose numerical options to have no implicit horizontal viscosity/diffusion and an explicit horizontal viscosity/diffusion of 10000 m2/s</li>
-</ul>
+<h2 id="toc_5">Impact of a topographic slope</h2>
 
-<p>To have no implicit  horizontal viscosity/diffusion, you need to pick a centered advective scheme (C2, C4, or C6). For example:</p>
+<h3 id="toc_6">Setup</h3>
 
-<div><pre><code class="language-none"># define  UV_HADV_C4
-# define  TS_HADV_C4</code></pre></div>
+<ol>
+<li><p>Start from the turbulent gyre at the end of Activity 2.</p></li>
+<li><p>Edit <code>ana_grid.F</code> to add a zonal topographic slope at the western boundary, for example:</p>
 
-<p>To use explicit horizontal viscosity/diffusion, you need to define:</p>
+<div><pre><code class="language-fortran"># elif defined BASIN
+     do j=JstrR,JendR
+       do i=IstrR,IendR
+         h(i,j) = hmin + (depth-hmin) * (1. - exp(-10.*xr(i,j)/xl))
+       enddo
+     enddo</code></pre></div></li>
+</ol>
 
-<div><pre><code class="language-none"># define  UV_VIS2
-# define  TS_DIF2</code></pre></div>
+<blockquote>
+<p><strong>Note:</strong> Define <code>hmin</code> (e.g. 100 m) so the depth never reaches zero at the wall.</p>
+</blockquote>
 
-<p>And choose viscosity/diffusion values in the croco.in.</p>
+<h3 id="toc_7">Analysis</h3>
 
-<ul>
-<li><p>Simulation 2: choose numerical options to have only implicit horizontal viscosity/diffusion and no explicit horizontal viscosity/diffusion</p></li>
-<li><p>Simulation 3: choose numerical options to have no horizontal implicit nor explicit viscosity/diffusion </p></li>
-</ul></li>
-<li><p>For each simulation, compare the velocity (or vorticity) field. Do you see any differences?</p></li>
-<li><p>Plot the different terms of the barotropic vorticity budget</p></li>
-<li><p>Eventually plot the different terms of the kinetic energy budget averaged over the last year of the simulation. </p></li>
-</ul>
+<ol>
+<li>Check the barotropic vorticity balance. What is the dominant balance at the western boundary now?</li>
+<li>Compare with <a href="http://jgula.fr/ModNum/HughesDeCuevas01.pdf">Hughes &amp; De Cuevas (2001)</a>. Is your dominant balance consistent with their results?</li>
+<li>Plot zonal and meridional sections of temperature and kinetic energy across an interesting part of your domain at the final time step.</li>
+</ol>
+
+<h2 id="toc_8">Impact of seamounts</h2>
+
+<h3 id="toc_9">Setup</h3>
+
+<ol>
+<li><p>Start again from the turbulent gyre at the end of Activity 2.</p></li>
+<li><p>Edit <code>ana_grid.F</code> to add a seamount (or a chain of seamounts) in the middle of the domain.</p></li>
+<li><p>Edit <code>param.h</code> to increase the number of vertical levels:</p>
+
+<div><pre><code class="language-fortran">#  if defined BASIN
+     parameter (LLm0=120, MMm0=100, N=20)</code></pre></div></li>
+</ol>
+
+<h3 id="toc_10">Analysis</h3>
+
+<ol>
+<li>Plot zonal and meridional sections of temperature and kinetic energy across the seamount at the final time step.</li>
+<li>Plot the surface relative vorticity.</li>
+<li>Plot a horizontal section of relative vorticity at the seamount&#39;s mid-depth.</li>
+<li>How does the seamount change the circulation and the eddy field?</li>
+</ol>
 
 
 
