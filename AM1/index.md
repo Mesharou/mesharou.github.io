@@ -6,11 +6,11 @@
 ##  Course
 
 
-**[Course ][c1]**  
+**[Course notes][c1]**  
 
   [c1]: Course_AM1_2627.pdf
-
-
+  
+  
 ##  Presentations
 
 
