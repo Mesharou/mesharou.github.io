@@ -8,7 +8,7 @@
 
 **[Course ][c1]**  
 
-  [c1]: Course_AM1_2627
+  [c1]: Course_AM1_2627.pdf
 
 
 ##  Presentations
