@@ -6,9 +6,10 @@
 ##  Course
 
 
-**[all parts ][c1]**  
+**[Course ][c1]**  
 
-  [c1]: POLY_AM1_2526.pdf
+  [c1]: Course_AM1_2627
+
 
 ##  Presentations
 
