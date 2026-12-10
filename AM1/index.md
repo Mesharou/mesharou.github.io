@@ -2,15 +2,21 @@
 
 #  Applied Mathematics
 
-<!---
+
 ##  Course
 
 
 **[all parts ][c1]**  
 
   [c1]: POLY_AM1_2526.pdf
-  
--->
+
+##  Presentations
+
+
+**[WKB applications ][p1]**  
+
+  [p1]: WKB_applications_GFD.pdf
+
 
 ##  Activities (TD)
 
@@ -49,5 +55,10 @@
   [es2]: Solution_CC_2024_LAST_LAST.pdf
 
    
+ **[CC 2026][e3]** and **[solution][es3]**
+
+  [e3]: M1PM_C_2026-2027_Part2.pdf
+
+  [es3]: M1PM_C_2026-2027_Part2_solutions.pdf
   
   
