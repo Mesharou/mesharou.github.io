@@ -45,7 +45,7 @@ def adjust_coords(ds):
         ds = ds.set_coords(_coords) 
 
         # rename coordinates 
-        for c in ds.coords:
+        for c in [c for c in ds.coords if 'nav_lat' in c or 'nav_lon' in c]:
             new_c = c.replace('nav_lat','lat').replace('nav_lon','lon')
             ds = ds.rename({c:new_c})
             # reset names and units
@@ -84,7 +84,7 @@ def add_vertical_coord(ds):
             ds['Vtransform'] = 2
         else:
             ds['Vtransform'] = 1
-    elif 'NEW_S_COORD' in ds.attrs[cpp]:
+    elif 'NEW_S_COORD' in ds.attrs.get(cpp, ''):
         ds['Vtransform'] = 2
     else:
         ds['Vtransform'] = 1
@@ -137,6 +137,18 @@ def add_vertical_coord(ds):
 ""
 
 
+def _make_grid(ds, coords, metrics=None):
+    """xgcm Grid, non periodic, extended at the boundaries.
+    xgcm >= 0.9 replaced the 'periodic'/'boundary' arguments by 'padding'."""
+    try:
+        # xgcm >= 0.9
+        return Grid(ds, coords=coords, metrics=metrics, padding='extend',
+                    autoparse_metadata=False)
+    except TypeError:
+        # xgcm <= 0.8
+        return Grid(ds, coords=coords, metrics=metrics, periodic=False, boundary='extend')
+
+
 def _compute_metrics_curvilinear(ds):
     """
     Create a xgcm grid and set it in the dataset as a attribute
@@ -154,16 +166,14 @@ def _compute_metrics_curvilinear(ds):
             'y':{'center':'eta_rho', 'inner':'eta_v'}, 
             'z':{'center':'s_rho',   'outer':'s_w'}}
 
-    grid = Grid(ds, 
-              coords=coords,
-              boundary='extend')
+    grid = _make_grid(ds, coords)
     
     if 'CPP-options' in ds.attrs:
         cpp = 'CPP-options'
     else:
         cpp = 'CPPS'
     
-    if 'SPHERICAL' in ds.attrs[cpp]:
+    if 'SPHERICAL' in ds.attrs.get(cpp, ''):
 
         ##########################
         # Computes lon/lat at u,v and psi points, and assign to the dataset as coordinates
@@ -209,16 +219,27 @@ def _compute_metrics_curvilinear(ds):
     
     # add vertical metrics for u, v, rho and psi points
     ds['dz_rho'] = grid.diff(ds.z_w,'z')
-    ds['dz_w']   = grid.diff(ds.z_rho,'z')
+    # dz_w: with boundary='extend', grid.diff gives 0 at the bottom and top w-levels
+    #       -> use the half-cell thickness there instead
+    dz_w = grid.diff(ds.z_rho,'z')
+    dims = dz_w.dims
+    bot = (ds.z_rho.isel(s_rho=0, drop=True) - ds.z_w.isel(s_w=0, drop=True))
+    top = (ds.z_w.isel(s_w=-1, drop=True) - ds.z_rho.isel(s_rho=-1, drop=True))
+    pieces = [bot.reset_coords(drop=True).expand_dims('s_w'),
+              dz_w.isel(s_w=slice(1,-1)).reset_coords(drop=True).drop_vars('s_w', errors='ignore'),
+              top.reset_coords(drop=True).expand_dims('s_w')]
+    dz_w = xr.concat(pieces, dim='s_w').transpose(*dims)
+    if 's_w' in ds.coords: dz_w = dz_w.assign_coords(s_w=ds.s_w)
+    ds['dz_w']   = dz_w
     ds['dz_u']   = grid.interp(ds.dz_rho,'x')
     ds['dz_v']   = grid.interp(ds.dz_rho,'y')
     ds['dz_psi'] = grid.interp(ds.dz_v,'x')
 
     # add areas metrics for rho,u,v and psi points
-    ds['rArho'] = ds.dx_psi * ds.dy_psi
-    ds['rAu']   = ds.dx_v   * ds.dy_v
-    ds['rAv']   = ds.dx_u   * ds.dy_u
-    ds['rApsi'] = ds.dx_rho * ds.dy_rho
+    ds['rArho'] = ds.dx_rho * ds.dy_rho
+    ds['rAu']   = ds.dx_u   * ds.dy_u
+    ds['rAv']   = ds.dx_v   * ds.dy_v
+    ds['rApsi'] = ds.dx_psi * ds.dy_psi
 
     metrics = {
            ('x',): ['dx_rho', 'dx_u', 'dx_v', 'dx_psi'], # X distances
@@ -227,11 +248,7 @@ def _compute_metrics_curvilinear(ds):
            ('x', 'y'): ['rArho', 'rAu', 'rAv', 'rApsi'] # Areas
           }
 
-    ds.attrs['xgcm-Grid'] = Grid(ds, 
-              coords=coords,
-              metrics = metrics,
-              periodic=False,
-              boundary='extend')
+    ds.attrs['xgcm-Grid'] = _make_grid(ds, coords, metrics=metrics)
 
     return ds
 

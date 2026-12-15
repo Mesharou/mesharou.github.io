@@ -17,14 +17,13 @@
 
   [p2]: 2_Numerical_modeling.pdf
 
-<!---
+
 
 **[Presentation #3 ][p3]**  
 
   [p3]: 3_Numerical_modeling.pdf
 
-
-
+<!---
 **[Presentation #4 ][p4]**  
 
   [p4]: 4_Numerical_modeling.pdf
