@@ -374,19 +374,15 @@ kbd {
 
 <ol>
 <li><p>Start from the turbulent gyre at the end of Activity 2.</p></li>
-<li><p>Edit <code>ana_grid.F</code> to add a zonal topographic slope at the western boundary, for example:</p>
+<li><p>Edit the function <code>ana_grid_bathy</code> in <code>ana_grid.F</code> to add a zonal topographic slope at the western boundary, for example add:</p>
 
-<div><pre><code class="language-fortran"># elif defined BASIN
-     do j=JstrR,JendR
-       do i=IstrR,IendR
-         h(i,j) = hmin + (depth-hmin) * (1. - exp(-10.*xr(i,j)/xl))
+<div><pre><code class="language-fortran">   case (&#39;BASIN&#39;)
+    do j=JstrR,JendR
+      do i=IstrR,IendR
+         h(i,j) = 100. + (depth-100. * (1. - exp(-10.*xr(i,j)/xl))
        enddo
      enddo</code></pre></div></li>
 </ol>
-
-<blockquote>
-<p><strong>Note:</strong> Define <code>hmin</code> (e.g. 100 m) so the depth never reaches zero at the wall.</p>
-</blockquote>
 
 <h3 id="toc_7">Analysis</h3>
 
